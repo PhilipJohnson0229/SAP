@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Hazards : MonoBehaviour
+public class Hazard : MonoBehaviour
 {
     private void OnTriggerEnter(Collider collision)
     {

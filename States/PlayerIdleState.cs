@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.IO.LowLevel.Unsafe;
 using UnityEngine;
+using static Player;
 
 public class PlayerIdleState : PlayerGroundedState
 {
@@ -11,7 +13,6 @@ public class PlayerIdleState : PlayerGroundedState
     public override void Enter()
     {
         base.Enter();
-        //player.SetZeroVelocity();
     }
 
     public override void Exit()
@@ -23,15 +24,24 @@ public class PlayerIdleState : PlayerGroundedState
     {
         base.Update();
 
-       /* if (xInput == player.facingDir && player.IsWallDetected())
-        {
-            return;
-        }
+        /* if (xInput == player.facingDir && player.IsWallDetected())
+         {
+             return;
+         }*/
 
         //Handle movement
-        if (xInput != 0 && !player.isBusy)
+        if (InputMagnitude == 1)
         {
-            stateMachine.ChangeState(player.moveState);
-        }*/
+            stateMachine.ChangeState(player.MoveState);
+        }
+
     }
+
+    public override void FixedUpdate()
+    {
+        base.FixedUpdate();
+
+    }
+
+    
 }

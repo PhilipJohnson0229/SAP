@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.IO.LowLevel.Unsafe;
 using UnityEngine;
 
 public class PlayerDeathState : PlayerState
@@ -30,5 +31,19 @@ public class PlayerDeathState : PlayerState
         base.Update();
 
         //player.SetZeroVelocity();
+    }
+
+    public override void FixedUpdate()
+    {
+        base.FixedUpdate();
+        //we are dead, reduce the death timer
+        player.RespawnTimer -= Del;
+
+        if (player.RespawnTimer <= 0)
+        {
+            player.RespawnPlayer();
+
+            player.StateMachine.ChangeState(player.IdleState);
+        }
     }
 }

@@ -1,6 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
+using static Player;
 
 public class PlayerAirState : PlayerState
 {
@@ -12,10 +14,15 @@ public class PlayerAirState : PlayerState
     {
         base.Enter();
 
-        /*if (rb.velocity.y < 0)
-        {
-            player.SetVelocity(rb.velocity.x, -3);
-        }*/
+        if (player.Crouch)
+            player.StopCrouching(); //cannot crouch in airosh
+
+        //remove any extra downwards momentum
+        Vector3 VelAmt = new Vector3(player.Rigid.velocity.x, 0, player.Rigid.velocity.z);
+        player.Rigid.velocity = VelAmt;
+
+        player.OnGroundTimer = 0; //remove the on ground timer
+        player.CurrentState = PlayerStates.InAir;
     }
 
     public override void Exit()
@@ -26,21 +33,115 @@ public class PlayerAirState : PlayerState
     public override void Update()
     {
         base.Update();
-
-        /*if (player.IsWallDetected())
+        //check for ledge grabs
+        if (player.Rigid.velocity.y < 4)
         {
-            stateMachine.ChangeState(player.wallSlideState);
+            if (xInput != 0 || yInput != 0)
+            {
+                Vector3 LedgePos = player.Coli.CheckLedges(player.transform.forward, Vector3.up);
+                if (LedgePos != Vector3.zero)
+                {
+                    player.LedgeGrab(LedgePos);
+                }
+            }
         }
 
-        if (player.IsGroundDetected())
+        //Check if there is a wall to run on
+        Vector3 Wall = player.CheckWalls(MoveDir);
+
+        //we are on the wall
+        if (Wall != Vector3.zero)
         {
-            stateMachine.ChangeState(player.idleState);
+            /*if (player.InAirTimer > player.TimeBeforeWallRun)
+            {
+                //we will enter the wall state from here
+               
+            }*/
+
+            stateMachine.ChangeState(player.WallRunState);
+            return;
         }
+
+        //check for the ground 
+        Vector3 Grounded = player.Coli.CheckFloor(-Vector3.up);
+
+        //we are on the ground (and have been in the air for a short time, to prevent multiple jump glitched
+        if (Grounded != Vector3.zero && player.InAirTimer > 0.25f)
+        {
+            //we need to enter the idle state from here
+            //player.SetOnGround();
+            stateMachine.ChangeState(player.IdleState);
+        }
+        /*
 
         if (xInput != 0)
         {
             player.SetVelocity(player.moveSpeed * .8f * xInput, rb.velocity.y);
         }*/
+    }
+
+    public override void FixedUpdate()
+    {
+        base.FixedUpdate();
+
+        //tick our Air timer
+        if (player.InAirTimer < 10)
+            player.InAirTimer += Del;
+        //if we can hold jump
+        if (player.InAirTimer < player.JumpHoldTime)
+        {
+            //if jump is held
+            if (Input.GetButton("Jump"))
+                player.Rigid.velocity += player.transform.up * player.JumpHoldAmt;
+        }
+
+        //lerp speed
+        float TargetSpd = player.MaxSpeed;
+        InputMagnitude = InputMagnitude * player.InAirControl;
+        //check we are not moving against a walls
+        if (player.ActSpeed >= player.SpeedNeededToCheck)
+        {
+            //get distance
+            float DistanceCheck = player.CheckDis(Del);
+            //multiply the speed by distance
+            TargetSpd = TargetSpd * DistanceCheck;
+        }
+
+        //Move our speed Slowly
+        player.LerpSpeed(InputMagnitude, Del, TargetSpd, 0);
+
+        //move player
+        InAirMovement(MoveDir, InputMagnitude, Del, player.InAirControl);
+
+        //turn our player with the in air modifier
+        player.TurnPlayer(MoveDir, Del, player.TurnSpeedInAir, Vector3.up);
+    }
+
+    public void InAirMovement(Vector3 Dir, float InputAmt, float D, float Ctrl) //direction to move, input of axis, delta, control over velocity
+    {
+        //find the direction to move in, based on the direction inputs
+        Vector3 MovementDirection = Dir * InputAmt;
+        MovementDirection = MovementDirection.normalized;
+        //if we are no longer pressing and input, carryon moving in the last direction we were set to move in
+        if (Dir == Vector3.zero)
+            MovementDirection = player.transform.forward;
+
+        MovementDirection = MovementDirection * player.ActSpeed;
+
+        //apply Gravity and Y velocity to the movement direction 
+        MovementDirection.y = player.Rigid.velocity.y;
+
+        //better jumping
+        if (MovementDirection.y < 0)
+            MovementDirection.y += Physics.gravity.y * (player.fallMultiplier - 1) * D;
+        else if (MovementDirection.y > 0)
+            MovementDirection.y -= Physics.gravity.y * (player.lowJumpMultiplier - 1) * D;
+
+        float AdjustCtrl = Ctrl;
+        //lerp to our movement direction based on how much airal control we have
+        Vector3 LerpVelocity = Vector3.Lerp(player.Rigid.velocity, MovementDirection, AdjustCtrl * D);
+        //set velocity
+        player.Rigid.velocity = LerpVelocity;
     }
 }
 

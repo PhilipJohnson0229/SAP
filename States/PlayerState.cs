@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerState
@@ -8,6 +9,9 @@ public class PlayerState
     protected Player player;
     protected float xInput;
     protected float yInput;
+    protected float Del;
+    protected float InputMagnitude;
+    protected Vector3 MoveDir;
 
     protected Rigidbody rb;
 
@@ -25,9 +29,10 @@ public class PlayerState
     public virtual void Enter()
     {
         //This is where we play the animation of the entered state
-       /* player.GetAnim().SetBool(animBoolName, true);
-        rb = player.GetRB();
-        triggerCalled = false;*/
+        /* player.GetAnim().SetBool(animBoolName, true);
+         rb = player.GetRB();
+         triggerCalled = false;*/
+        rb = player.Rigid;
     }
 
     public virtual void Update()
@@ -36,9 +41,30 @@ public class PlayerState
 
         xInput = Input.GetAxisRaw("Horizontal");
         yInput = Input.GetAxisRaw("Vertical");
+
+        MoveDir = (player.Cam.transform.forward * yInput) + (player.Cam.transform.right * xInput);
         //player.GetAnim().SetFloat("yVelocity", rb.velocity.y);
+
+        //player.AnimCtrl();
     }
 
+    public virtual void FixedUpdate()
+    {
+        float horInput = Input.GetAxis("Horizontal");
+        float verInput = Input.GetAxis("Vertical");
+
+        Del = Time.deltaTime;
+        InputMagnitude = new Vector2(horInput, verInput).normalized.magnitude;
+        //movement direction
+        Vector3 MoveDir = (player.Cam.transform.forward * verInput) + (player.Cam.transform.right * horInput);
+        MoveDir.y = 0;
+
+        //handle our fov
+        player.HandleFov(Del);
+
+        //Debug.Log(InputMagnitude);
+    }
+    
     public virtual void Exit()
     {
         //When exit is called we set the condition to end the animation

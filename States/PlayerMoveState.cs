@@ -18,18 +18,22 @@ public class PlayerMoveState : PlayerGroundedState
     {
         base.Exit();
         //AudioManager.instance.StopSFX(14);
+        //MovePlayer(Vector3.zero, 0, 0, 0);
     }
 
     public override void Update()
     {
         base.Update();
-
-        //Handle movement
-        /*player.SetVelocity(xInput * player.moveSpeed, rb.velocity.y);
-
-        if (xInput == 0 || player.IsWallDetected())
+        if (InputMagnitude == 0)
         {
-            stateMachine.ChangeState(player.idleState);
-        }*/
+            stateMachine.ChangeState(player.IdleState);
+        }
     }
+
+    public override void FixedUpdate()
+    {
+        base.FixedUpdate();
+        //find the direction to move in, based on the direction inputs
+        
+    }   
 }
