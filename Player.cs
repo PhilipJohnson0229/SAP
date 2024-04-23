@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 public class Player : MonoBehaviour
 {
-    //States
+    #region States
     public PlayerStateMachine StateMachine { get; private set; }
     public PlayerIdleState IdleState { get; private set; }
     public PlayerGroundedState GroundedState { get; private set; }
@@ -20,12 +20,17 @@ public class Player : MonoBehaviour
     public PlayerDeathState DeathState { get; private set; }
     public PlayerJumpState JumpState { get; private set; }
     public PlayerSlideState SlideState { get; private set; }
-    public PlayerCollision Coli { get; private set; }
+    public PlayerBackflipState BackflipState { get; private set; }
+    public PlayerLeapForwardState LeapForwardState { get; private set; }
+    public PlayerFlyState FlyState { get; private set; }
+    #endregion
 
     //Major Components
+    public PlayerCollision Coli { get; private set; }
     public Rigidbody Rigid { get; private set; }
     public Animator Anim { get; private set; }
-    public CameraCtrl Cam { get; private set; }
+    //public CameraCtrl Cam { get; private set; }
+    public ThirdPersonOrbitCamBasic Cam { get; private set; }
     public PlayerVisual Visual { get; private set; }
 
     //for now we need this for the animations
@@ -101,6 +106,7 @@ public class Player : MonoBehaviour
     public float WallRunUpwardsMovement = 2f; //how much we move up a wall when running on it (make this 0 to just slightly move down a wall we run on
     public float WallRunSpeedAcceleration = 2f; //how quickly we build speed to run up walls
     public Vector3 WallNormal; //direction of the wall
+    public bool leapTowardsWall = false;
 
     [Header("Crouching")]
     public float CrouchSpeed = 10; //how fast we move when crouching
@@ -123,6 +129,17 @@ public class Player : MonoBehaviour
     public float RespawnTimer;
     public RespawnPoint LastRespawn;
 
+
+    [Header("Flight")]
+    public string flyButton = "Fly";              // Default fly button.
+    public float flySpeed = 4.0f;                 // Default flying speed.
+    public float sprintFactor = 2.0f;             // How much sprinting affects fly speed.
+    public float flyMaxVerticalAngle = 60f;      // Angle to clamp camera vertical movement when flying.
+    public Vector3 lastDirection;
+
+    public int flyBool;                          // Animator variable related to flying.
+    public bool fly = false;
+
     public Text debugTest;
 
     private void Awake()
@@ -138,6 +155,9 @@ public class Player : MonoBehaviour
         WallJumpState = new PlayerWallJumpState(this, StateMachine, "WallJump");
         DeathState = new PlayerDeathState(this, StateMachine, "Die");
         SlideState = new PlayerSlideState(this, StateMachine, "Slide");
+        BackflipState = new PlayerBackflipState(this, StateMachine, "Backflip");
+        LeapForwardState = new PlayerLeapForwardState(this, StateMachine, "Jump");
+        FlyState = new PlayerFlyState(this, StateMachine, "Fly");
     }
 
     // Start is called before the first frame update
@@ -147,20 +167,20 @@ public class Player : MonoBehaviour
         Rigid = GetComponent<Rigidbody>();
         Anim = GetComponentInChildren<Animator>();
         Visual = GetComponent<PlayerVisual>();
-        Cam = GetComponentInChildren<CameraCtrl>();
-        Cam.GetComponent<CameraCtrl>().Setup(this.transform);
+        Cam = GetComponentInChildren<ThirdPersonOrbitCamBasic>();
+        //Cam = GetComponentInChildren<CameraCtrl>();
+        //Cam.GetComponent<CameraCtrl>().Setup(this.transform);
         Cam.transform.parent = null;
-
         StateMachine.Initialize(IdleState);
+
+        flyBool = Animator.StringToHash("Fly");
     }
 
     // Update is called once per frame
     void Update()
     {
         StateMachine.currentState.Update();
-
         AnimCtrl();
-
         debugTest.text = "Current State: " + StateMachine.currentState;
     }
 
@@ -315,39 +335,6 @@ public class Player : MonoBehaviour
         transform.rotation = Quaternion.Slerp(transform.rotation, SlerpRot, turn * D);
     }
    
-    public void SlidePlayer(float Spd, float Magnitude, float D, float Ctrl)
-    {
-        //move ourself forawrds
-        Vector3 MovementDirection = transform.forward;
-        //apply speed
-        MovementDirection = MovementDirection * Spd * Magnitude;
-        //apply Gravity and Y velocity to the movement direction 
-        MovementDirection.y = Rigid.velocity.y;
-        //lerp to our movement direction based on how much airal control we have
-        Vector3 LerpVelocity = Vector3.Lerp(Rigid.velocity, MovementDirection, Ctrl * D);
-        //stick to grounds
-        LerpVelocity += -transform.up * Stickyness;
-        //add rigidbody
-        Rigid.velocity = LerpVelocity;
-    }
-
-    //this needs to stay here because we pass in values
-    public void JumpUp(float Upwards, float Forwards)
-    {        
-        //reduce our velocity on the y axis so our jump force can be added
-        Vector3 VelAmt = Rigid.velocity;
-        //clamp velocity
-        VelAmt.y = 0;
-        float AddAmt = VelAmt.magnitude; //get speed to add to our jump
-        AddAmt = Mathf.Clamp(AddAmt, -MaxSpeedBoostOnJump, MaxSpeedBoostOnJump);
-
-        Rigid.velocity = Vector3.zero;
-        //add our jump force
-        Vector3 ForceAmt = (transform.up * Upwards) + (transform.forward * (Forwards + AddAmt));
-        Rigid.AddForce(ForceAmt, ForceMode.Impulse);
-        //we are now in the air
-        StateMachine.ChangeState(AirState);
-    }
 
     //increase our fov at high speed and reduce it at low speed
     public void HandleFov(float Del)
@@ -355,7 +342,8 @@ public class Player : MonoBehaviour
         //get our velocity magniture
         //float mag = new Vector2(Rigid.velocity.x, Rigid.velocity.z).magnitude;
         //send to cam
-        Cam.FovHandle(Del, ActSpeed);
+        //Cam.FovHandle(Del, ActSpeed);
+        Cam.SetFOV(120);
     }
 
     //slide our character forwards

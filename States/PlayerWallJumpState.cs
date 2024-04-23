@@ -11,9 +11,8 @@ public class PlayerWallJumpState : PlayerState
     public override void Enter()
     {
         base.Enter();
-       /* stateTimer = 1f;
-        SetXInput(0);
-        player.SetVelocity(5 * -player.facingDir, player.jumpForce);*/
+        //create jumpfx
+        player.Visual.Jump();
     }
 
     public override void Exit()
@@ -24,15 +23,19 @@ public class PlayerWallJumpState : PlayerState
     public override void Update()
     {
         base.Update();
-      /*  if (stateTimer < 0)
-        {
-            stateMachine.ChangeState(player.airState);
-        }
+        //reduce our velocity on the y axis so our jump force can be added
+        Vector3 VelAmt = player.Rigid.velocity;
+        //clamp velocity
+        VelAmt.y = 0;
+        float AddAmt = VelAmt.magnitude; //get speed to add to our jump
+        AddAmt = Mathf.Clamp(AddAmt, -player.MaxSpeedBoostOnJump, player.MaxSpeedBoostOnJump);
 
-        if (player.IsGroundDetected())
-        {
-            stateMachine.ChangeState(player.idleState);
-        }*/
+        player.Rigid.velocity = Vector3.zero;
+        //add our jump force
+        Vector3 ForceAmt = (player.transform.up * player.JumpHeight) + (player.transform.forward * (5 + AddAmt));
+        player.Rigid.AddForce(ForceAmt, ForceMode.Impulse);
+        //we are now in the air
+        player.StateMachine.ChangeState(player.AirState);
     }
 }
 

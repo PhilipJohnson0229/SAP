@@ -58,10 +58,6 @@ public class PlayerState
         //movement direction
         Vector3 MoveDir = (player.Cam.transform.forward * verInput) + (player.Cam.transform.right * horInput);
         MoveDir.y = 0;
-
-        //handle our fov
-        player.HandleFov(Del);
-
         //Debug.Log(InputMagnitude);
     }
     
@@ -90,5 +86,23 @@ public class PlayerState
     public void SetXInput(float value)
     {
         xInput = value;
+    }
+
+    // Set the last player direction of facing.
+    public void SetLastDirection(Vector3 direction)
+    {
+        player.lastDirection = direction;
+    }
+
+    // Put the player on a standing up position based on last direction faced.
+    public void Repositioning()
+    {
+        if (player.lastDirection != Vector3.zero)
+        {
+            player.lastDirection.y = 0;
+            Quaternion targetRotation = Quaternion.LookRotation(player.lastDirection);
+            Quaternion newRotation = Quaternion.Slerp(player.Rigid.rotation, targetRotation, 0.06f);
+            player.Rigid.MoveRotation(newRotation);
+        }
     }
 }

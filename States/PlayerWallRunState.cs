@@ -13,9 +13,18 @@ public class PlayerWallRunState : PlayerState
     public override void Enter()
     {
         base.Enter();
+        player.Cam.SetFOV(100);
+
         player.OnGroundTimer = 0; //remove the on ground timer
         player.InAirTimer = 0; //remove the in air timer
         player.CurrentState = PlayerStates.OnWalls;
+
+        if (player.leapTowardsWall)
+        {
+            player.leapTowardsWall = false;
+            player.ActSpeed *= 2.5f;
+        }
+       
     }
 
     public override void Exit()
@@ -43,10 +52,8 @@ public class PlayerWallRunState : PlayerState
         if (Input.GetButtonDown("Jump"))
         {
             //normal jump
-            player.JumpUp(player.JumpHeight, 0);
-
-            //create jumpfx
-            player.Visual.Jump();
+            stateMachine.ChangeState(player.WallJumpState);
+            //player.JumpUp(player.JumpHeight, -10);
 
             return;
         }

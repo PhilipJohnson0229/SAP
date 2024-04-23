@@ -12,9 +12,11 @@ public class PlayerGroundedState : PlayerState
     public override void Enter()
     {
         base.Enter();
+        player.Cam.SetFOV(100);
         player.ActWallRunTime = 0; //we are on the ground again, our wall run timer is reset
         player.InAirTimer = 0; //remove the in air timer
         player.CurrentState = Player.PlayerStates.Grounded;
+        player.leapTowardsWall = false;
         //create landing fx 
         player.Visual.Landing();
     }
@@ -35,20 +37,16 @@ public class PlayerGroundedState : PlayerState
             {
                 //backflip
                 player.Anim.SetTrigger("Backflip");
-                player.JumpUp(player.BackFlipHeight, -player.BackFlipBackwards);
-
-                //create jumpfx
-                player.Visual.JumpHeavy();
+                stateMachine.ChangeState(player.BackflipState);
+                //player.JumpUp(player.BackFlipHeight, -player.BackFlipBackwards);
 
                 return;
             }
             else
             {
                 //normal jump
-                player.JumpUp(player.JumpHeight, 0);
-
-                //create jumpfx
-                player.Visual.Jump();
+                stateMachine.ChangeState(player.JumpState);
+                //player.JumpUp(player.JumpHeight, 0);
 
                 return;
             }

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.IO.LowLevel.Unsafe;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class PlayerSlideState : PlayerState
 {
@@ -27,8 +28,7 @@ public class PlayerSlideState : PlayerState
         {
             //leap
             player.Anim.SetTrigger("Leap");
-            player.JumpUp(player.LeapHeight, player.LeapForwards);
-
+            stateMachine.ChangeState(player.LeapForwardState);
 
             //create jumpfx
             player.Visual.JumpHeavy();
@@ -56,7 +56,7 @@ public class PlayerSlideState : PlayerState
         }
 
         //move ourself
-        player.SlidePlayer(Mag, Control, Del, player.DirectionControl);
+        SlidePlayer(Mag, Control, Del, player.DirectionControl);
         player.TurnPlayer(MoveDir, Del, player.TurnSpeedSliding, Vector3.up);
         //reduce our speed to a crouch
         player.LerpSpeed(1, Del, player.CrouchSpeed, 0);
@@ -79,5 +79,21 @@ public class PlayerSlideState : PlayerState
         }
         else
             player.InAirTimer = 0;
+    }
+
+    public void SlidePlayer(float Spd, float Magnitude, float D, float Ctrl)
+    {
+        //move ourself forawrds
+        Vector3 MovementDirection = player.transform.forward;
+        //apply speed
+        MovementDirection = MovementDirection * Spd * Magnitude;
+        //apply Gravity and Y velocity to the movement direction 
+        MovementDirection.y = player.Rigid.velocity.y;
+        //lerp to our movement direction based on how much airal control we have
+        Vector3 LerpVelocity = Vector3.Lerp(player.Rigid.velocity, MovementDirection, Ctrl * D);
+        //stick to grounds
+        LerpVelocity += -player.transform.up * player.Stickyness;
+        //add rigidbody
+        player.Rigid.velocity = LerpVelocity;
     }
 }

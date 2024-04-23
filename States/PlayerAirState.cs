@@ -52,14 +52,13 @@ public class PlayerAirState : PlayerState
         //we are on the wall
         if (Wall != Vector3.zero)
         {
-            /*if (player.InAirTimer > player.TimeBeforeWallRun)
+            if (player.InAirTimer > player.TimeBeforeWallRun)
             {
                 //we will enter the wall state from here
-               
-            }*/
+                stateMachine.ChangeState(player.WallRunState);
+                return;
 
-            stateMachine.ChangeState(player.WallRunState);
-            return;
+            }
         }
 
         //check for the ground 
@@ -72,12 +71,12 @@ public class PlayerAirState : PlayerState
             //player.SetOnGround();
             stateMachine.ChangeState(player.IdleState);
         }
-        /*
 
-        if (xInput != 0)
+
+        if (Input.GetButtonUp(player.flyButton))
         {
-            player.SetVelocity(player.moveSpeed * .8f * xInput, rb.velocity.y);
-        }*/
+            stateMachine.ChangeState(player.FlyState);
+        }
     }
 
     public override void FixedUpdate()
