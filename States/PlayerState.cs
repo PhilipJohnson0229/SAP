@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class PlayerState
 {
@@ -12,6 +13,7 @@ public class PlayerState
     protected float Del;
     protected float InputMagnitude;
     protected Vector3 MoveDir;
+    protected Vector3 Grounded;
 
     protected Rigidbody rb;
 
@@ -30,7 +32,6 @@ public class PlayerState
     {
         //This is where we play the animation of the entered state
         /* player.GetAnim().SetBool(animBoolName, true);
-         rb = player.GetRB();
          triggerCalled = false;*/
         rb = player.Rigid;
     }
@@ -46,6 +47,7 @@ public class PlayerState
         //player.GetAnim().SetFloat("yVelocity", rb.velocity.y);
 
         //player.AnimCtrl();
+        Debug.Log(player.Coli.Col.material.dynamicFriction);
     }
 
     public virtual void FixedUpdate()
@@ -92,6 +94,28 @@ public class PlayerState
     public void SetLastDirection(Vector3 direction)
     {
         player.lastDirection = direction;
+    }
+
+    public void TurnPlayer(Vector3 Dir, float D, float turn, Vector3 FloorDirection)
+    {
+        //old rotation settings
+        float singleStep = (turn * Time.deltaTime);
+        /*
+        //Rotate the forward vector towards the target direction by one step
+        Vector3 newDirection = Vector3.RotateTowards(transform.forward, Dir, singleStep, 0.0f);
+
+        //Calculate a rotation a step closer to the target and applies rotation to this object
+        transform.rotation = Quaternion.LookRotation(newDirection);
+        */
+        //lerp our upwards rotation to stick to the floor
+        Vector3 LerpDir = Vector3.Lerp(player.transform.up, FloorDirection, D * 8f);
+        player.transform.rotation = Quaternion.FromToRotation(player.transform.up, LerpDir) * player.transform.rotation;
+
+        //lerp our transform rotation to the direction of movement input
+        if (Dir == Vector3.zero)
+            Dir = player.transform.forward;
+        Quaternion SlerpRot = Quaternion.LookRotation(Dir, player.transform.up);
+        player.transform.rotation = Quaternion.Slerp(player.transform.rotation, SlerpRot, turn * D);
     }
 
     // Put the player on a standing up position based on last direction faced.

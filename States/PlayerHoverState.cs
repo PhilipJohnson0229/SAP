@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class PlayerFlyState : PlayerState
+public class PlayerHoverState : PlayerState
 {
     CapsuleCollider col;
 
-    public PlayerFlyState(Player _player, PlayerStateMachine _playerStateMachine, string _animBoolName) : base(_player, _playerStateMachine, _animBoolName)
+    public PlayerHoverState(Player _player, PlayerStateMachine _playerStateMachine, string _animBoolName) : base(_player, _playerStateMachine, _animBoolName)
     {
     }
 
@@ -19,7 +19,7 @@ public class PlayerFlyState : PlayerState
         col = player.GetComponent<CapsuleCollider>();
         player.Rigid.useGravity = false;
         //handle our fov
-        player.Cam.SetFOV(120);
+        //player.Cam.SetFOV(120);
     }
 
     public override void Exit()
@@ -35,7 +35,7 @@ public class PlayerFlyState : PlayerState
         // Toggle fly by input, only if there is no overriding state or temporary transitions.
         if (Input.GetButtonUp("Fly"))
         {
-            player.Cam.ResetTargetOffsets();
+            //player.Cam.ResetTargetOffsets();
             stateMachine.ChangeState(player.AirState);
         }
 
@@ -49,7 +49,7 @@ public class PlayerFlyState : PlayerState
         base.FixedUpdate();
 
         // Set camera limit angle related to fly mode.
-        player.Cam.SetMaxVerticalAngle(player.flyMaxVerticalAngle);
+        //player.Cam.SetMaxVerticalAngle(player.flyMaxVerticalAngle);
 
         FlyManagement(xInput, yInput);
     }
@@ -57,7 +57,7 @@ public class PlayerFlyState : PlayerState
     // Deal with the player movement when flying.
     void FlyManagement(float horizontal, float vertical)
     {
-        Vector3 forward = player.Cam.transform.TransformDirection(Vector3.forward);
+        Vector3 forward = player.Cam.mainCamera.transform.TransformDirection(Vector3.forward);
         // Camera forward Y component is relevant when flying.
         forward = forward.normalized;
 
@@ -66,7 +66,7 @@ public class PlayerFlyState : PlayerState
         Vector3 direction = forward * vertical + right * (horizontal * 2);
 
         // Apply movement directly to velocity for smoother control
-        player.Rigid.velocity = direction * player.flySpeed;
+        player.Rigid.velocity = direction * player.hoverSpeed;
 
         // Rotate the player to face the direction of movement
         if (direction.magnitude >= 0.1f) // Adjust threshold for rotation

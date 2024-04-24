@@ -22,7 +22,7 @@ public class Player : MonoBehaviour
     public PlayerSlideState SlideState { get; private set; }
     public PlayerBackflipState BackflipState { get; private set; }
     public PlayerLeapForwardState LeapForwardState { get; private set; }
-    public PlayerFlyState FlyState { get; private set; }
+    public PlayerHoverState HoverState { get; private set; }
     #endregion
 
     //Major Components
@@ -30,7 +30,7 @@ public class Player : MonoBehaviour
     public Rigidbody Rigid { get; private set; }
     public Animator Anim { get; private set; }
     //public CameraCtrl Cam { get; private set; }
-    public ThirdPersonOrbitCamBasic Cam { get; private set; }
+    public CameraLockOn Cam { get; private set; }
     public PlayerVisual Visual { get; private set; }
 
     //for now we need this for the animations
@@ -130,12 +130,14 @@ public class Player : MonoBehaviour
     public RespawnPoint LastRespawn;
 
 
-    [Header("Flight")]
-    public string flyButton = "Fly";              // Default fly button.
-    public float flySpeed = 4.0f;                 // Default flying speed.
+    [Header("Hovering")]
+    public string hoverButton = "Fly";              // Default fly button.
+    public float hoverSpeed = 4.0f;                 // Default flying speed.
     public float sprintFactor = 2.0f;             // How much sprinting affects fly speed.
-    public float flyMaxVerticalAngle = 60f;      // Angle to clamp camera vertical movement when flying.
+    public float hoverMaxVerticalAngle = 60f;      // Angle to clamp camera vertical movement when flying.
     public Vector3 lastDirection;
+
+
 
     public int flyBool;                          // Animator variable related to flying.
     public bool fly = false;
@@ -157,7 +159,7 @@ public class Player : MonoBehaviour
         SlideState = new PlayerSlideState(this, StateMachine, "Slide");
         BackflipState = new PlayerBackflipState(this, StateMachine, "Backflip");
         LeapForwardState = new PlayerLeapForwardState(this, StateMachine, "Jump");
-        FlyState = new PlayerFlyState(this, StateMachine, "Fly");
+        HoverState = new PlayerHoverState(this, StateMachine, "Fly");
     }
 
     // Start is called before the first frame update
@@ -167,10 +169,10 @@ public class Player : MonoBehaviour
         Rigid = GetComponent<Rigidbody>();
         Anim = GetComponentInChildren<Animator>();
         Visual = GetComponent<PlayerVisual>();
-        Cam = GetComponentInChildren<ThirdPersonOrbitCamBasic>();
-        //Cam = GetComponentInChildren<CameraCtrl>();
+        //Cam = GetComponentInChildren<CameraController>();
+        Cam = FindObjectOfType<CameraLockOn>();
         //Cam.GetComponent<CameraCtrl>().Setup(this.transform);
-        Cam.transform.parent = null;
+        //Cam.transform.parent = null;
         StateMachine.Initialize(IdleState);
 
         flyBool = Animator.StringToHash("Fly");
@@ -311,30 +313,7 @@ public class Player : MonoBehaviour
     public void StopCrouching()
     {
         Crouch = false;
-    }
-
-    public void TurnPlayer(Vector3 Dir, float D, float turn, Vector3 FloorDirection)
-    {
-        //old rotation settings
-        float singleStep = (turn * Time.deltaTime);
-        /*
-        //Rotate the forward vector towards the target direction by one step
-        Vector3 newDirection = Vector3.RotateTowards(transform.forward, Dir, singleStep, 0.0f);
-
-        //Calculate a rotation a step closer to the target and applies rotation to this object
-        transform.rotation = Quaternion.LookRotation(newDirection);
-        */
-        //lerp our upwards rotation to stick to the floor
-        Vector3 LerpDir = Vector3.Lerp(transform.up, FloorDirection, D * 8f);
-        transform.rotation = Quaternion.FromToRotation(transform.up, LerpDir) * transform.rotation;
-
-        //lerp our transform rotation to the direction of movement input
-        if (Dir == Vector3.zero)
-            Dir = transform.forward;
-        Quaternion SlerpRot = Quaternion.LookRotation(Dir, transform.up);
-        transform.rotation = Quaternion.Slerp(transform.rotation, SlerpRot, turn * D);
-    }
-   
+    }   
 
     //increase our fov at high speed and reduce it at low speed
     public void HandleFov(float Del)
@@ -343,7 +322,7 @@ public class Player : MonoBehaviour
         //float mag = new Vector2(Rigid.velocity.x, Rigid.velocity.z).magnitude;
         //send to cam
         //Cam.FovHandle(Del, ActSpeed);
-        Cam.SetFOV(120);
+        //Cam.SetFOV(120);
     }
 
     //slide our character forwards
@@ -436,4 +415,9 @@ public class Player : MonoBehaviour
 
     public bool IsCourching() => Crouch;
 
+    // Set the last player direction of facing.
+    public void SetLastDirection(Vector3 direction)
+    {
+        lastDirection = direction;
+    }
 }

@@ -17,12 +17,13 @@ public class PlayerCollision : MonoBehaviour
     public LayerMask FloorLayers; //what layers we can stand on
     public LayerMask WallLayers;  //what layers we can wall run on
     public LayerMask LedgeGrabLayers; //what layers we will grab onto
+    public SphereCollider Col;
 
     private float ColRadius;
 
     private void Start()
     {
-        SphereCollider Col = GetComponent<SphereCollider>();
+        Col = GetComponent<SphereCollider>();
 
         if(!Col)
         {

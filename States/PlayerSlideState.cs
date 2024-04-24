@@ -57,7 +57,7 @@ public class PlayerSlideState : PlayerState
 
         //move ourself
         SlidePlayer(Mag, Control, Del, player.DirectionControl);
-        player.TurnPlayer(MoveDir, Del, player.TurnSpeedSliding, Vector3.up);
+        TurnPlayer(MoveDir, Del, player.TurnSpeedSliding, Vector3.up);
         //reduce our speed to a crouch
         player.LerpSpeed(1, Del, player.CrouchSpeed, 0);
 

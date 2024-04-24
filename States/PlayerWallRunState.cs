@@ -13,7 +13,7 @@ public class PlayerWallRunState : PlayerState
     public override void Enter()
     {
         base.Enter();
-        player.Cam.SetFOV(100);
+        //player.Cam.SetFOV(100);
 
         player.OnGroundTimer = 0; //remove the on ground timer
         player.InAirTimer = 0; //remove the in air timer
@@ -90,7 +90,7 @@ public class PlayerWallRunState : PlayerState
 
         Vector3 WallDir = player.WallNormal;
         //turn our player with the on walls modifier
-        player.TurnPlayer(MoveDir, Del, player.TurnSpeedOnWalls, WallDir);
+        TurnPlayer(MoveDir, Del, player.TurnSpeedOnWalls, WallDir);
     }
 
     public void WallMove(Vector3 MovDir, float InputDir, float D)

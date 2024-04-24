@@ -13,6 +13,8 @@ public class PlayerIdleState : PlayerGroundedState
     public override void Enter()
     {
         base.Enter();
+        player.Rigid.velocity = Vector3.zero;
+        player.Coli.Col.material.dynamicFriction = 1f;
     }
 
     public override void Exit()

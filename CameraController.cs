@@ -1,7 +1,8 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 
 // This class corresponds to the 3rd person camera features.
-public class ThirdPersonOrbitCamBasic : MonoBehaviour 
+public class CameraController : MonoBehaviour 
 {
 	public Transform player;                                           // Player's reference.
 	public Vector3 pivotOffset = new Vector3(0.0f, 1.7f,  0.0f);       // Offset to repoint the camera.
@@ -24,10 +25,17 @@ public class ThirdPersonOrbitCamBasic : MonoBehaviour
 	private float defaultFOV;                                          // Default camera Field of View.
 	private float targetFOV;                                           // Target camera Field of View.
 	private float targetMaxVerticalAngle;                              // Custom camera max vertical clamp angle.
-	private bool isCustomOffset;                                       // Boolean to determine whether or not a custom camera offset is being used.
+	private bool isCustomOffset;
 
-	// Get the camera horizontal angle.
-	public float GetH => angleH;
+    //Targeting System
+    private bool isLockedOnTarget = false;
+    private List<Transform> potentialTargets = new List<Transform>(); // List to store potential target                                                        // Flag to indicate if camera is locked on target
+    public Transform target;               // Reference to the locked target
+
+    // Boolean to determine whether or not a custom camera offset is being used.
+
+    // Get the camera horizontal angle.
+    public float GetH => angleH;
 
 	void Awake()
 	{
@@ -70,10 +78,10 @@ public class ThirdPersonOrbitCamBasic : MonoBehaviour
 		// Set camera orientation.
 		Quaternion camYRotation = Quaternion.Euler(0, angleH, 0);
 		Quaternion aimRotation = Quaternion.Euler(-angleV, angleH, 0);
-		cam.rotation = aimRotation;
+        cam.rotation = aimRotation;        
 
-		// Set FOV.
-		cam.GetComponent<Camera>().fieldOfView = Mathf.Lerp (cam.GetComponent<Camera>().fieldOfView, targetFOV,  Time.deltaTime);
+        // Set FOV.
+        cam.GetComponent<Camera>().fieldOfView = Mathf.Lerp (cam.GetComponent<Camera>().fieldOfView, targetFOV,  Time.deltaTime);
 
 		// Test for collision with the environment based on current camera position.
 		Vector3 baseTempPosition = player.position + camYRotation * targetPivotOffset;
@@ -90,12 +98,20 @@ public class ThirdPersonOrbitCamBasic : MonoBehaviour
 		// No intermediate position for custom offsets, go to 1st person.
 		bool customOffsetCollision = isCustomOffset && noCollisionOffset.sqrMagnitude < targetCamOffset.sqrMagnitude;
 
-		// Reposition the camera.
-		smoothPivotOffset = Vector3.Lerp(smoothPivotOffset, customOffsetCollision ? pivotOffset : targetPivotOffset, smooth * Time.deltaTime);
-		smoothCamOffset = Vector3.Lerp(smoothCamOffset, customOffsetCollision ? Vector3.zero : noCollisionOffset, smooth * Time.deltaTime);
+       
 
-		cam.position =  player.position + camYRotation * smoothPivotOffset + aimRotation * smoothCamOffset;
-	}
+        /*if(Input.GetKeyUp(KeyCode.L) && !isLockedOnTarget) 
+		{
+			FindPotentialTargets();
+		}else if(Input.GetKeyUp(KeyCode.L) && isLockedOnTarget)
+		{
+			UnlockTarget();
+		}*/
+
+        smoothCamOffset = Vector3.Lerp(smoothCamOffset, customOffsetCollision ? Vector3.zero : noCollisionOffset, smooth * Time.deltaTime);
+
+        cam.position = player.position + camYRotation * smoothPivotOffset + aimRotation * smoothCamOffset;
+    }
 
 	// Set camera offsets to custom values.
 	public void SetTargetOffsets(Vector3 newPivotOffset, Vector3 newCamOffset)
@@ -202,4 +218,68 @@ public class ThirdPersonOrbitCamBasic : MonoBehaviour
 	{
 		return Mathf.Abs ((finalPivotOffset - smoothPivotOffset).magnitude);
 	}
+
+    // Method to lock onto a target
+    public void LockOnTarget(Transform newTarget)
+    {
+        target = newTarget;
+        isLockedOnTarget = true;
+
+        // Optionally, you can also set a custom pivot and camera offset for when locked on target
+        //SetTargetOffsets(pivotOffset, camOffset);
+    }
+
+    // Method to unlock from the target
+    public void UnlockTarget()
+    {
+        isLockedOnTarget = false;
+        // Reset camera offsets to default values when unlocked
+        ResetTargetOffsets();
+    }
+
+    public void FindPotentialTargets()
+    {
+        // Clear the list of potential targets
+        potentialTargets.Clear();
+
+        // Perform a spherecast from the camera's position to detect potential targets
+        RaycastHit[] hits = Physics.SphereCastAll(transform.position, 20, transform.forward, 30);
+
+        // Loop through the hits and add valid targets to the list
+        foreach (RaycastHit hit in hits)
+        {
+            if (hit.transform.GetComponent<EnemyTarget>()) // Customize this tag according to your game
+            {
+                potentialTargets.Add(hit.transform);
+            }
+        }
+
+		if(potentialTargets.Count > 0)
+		{
+			LockOnClosestTarget();
+		}
+    }
+
+    // Method to lock on to the closest target
+    private void LockOnClosestTarget()
+    {
+        if (potentialTargets.Count > 0)
+        {
+            // Find the closest target
+            Transform closestTarget = null;
+            float closestDistance = Mathf.Infinity;
+            foreach (Transform potentialTarget in potentialTargets)
+            {
+                float distance = Vector3.Distance(transform.position, potentialTarget.position);
+                if (distance < closestDistance)
+                {
+                    closestDistance = distance;
+                    closestTarget = potentialTarget;
+                }
+            }
+
+            // Lock the camera onto the closest target
+            LockOnTarget(closestTarget);
+        }
+    }
 }

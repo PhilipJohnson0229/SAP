@@ -69,13 +69,14 @@ public class PlayerAirState : PlayerState
         {
             //we need to enter the idle state from here
             //player.SetOnGround();
+            player.Visual.Landing();
             stateMachine.ChangeState(player.IdleState);
         }
 
 
-        if (Input.GetButtonUp(player.flyButton))
+        if (Input.GetButtonUp(player.hoverButton))
         {
-            stateMachine.ChangeState(player.FlyState);
+            stateMachine.ChangeState(player.HoverState);
         }
     }
 
@@ -113,7 +114,7 @@ public class PlayerAirState : PlayerState
         InAirMovement(MoveDir, InputMagnitude, Del, player.InAirControl);
 
         //turn our player with the in air modifier
-        player.TurnPlayer(MoveDir, Del, player.TurnSpeedInAir, Vector3.up);
+        TurnPlayer(MoveDir, Del, player.TurnSpeedInAir, Vector3.up);
     }
 
     public void InAirMovement(Vector3 Dir, float InputAmt, float D, float Ctrl) //direction to move, input of axis, delta, control over velocity

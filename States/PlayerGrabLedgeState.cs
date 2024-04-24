@@ -28,7 +28,7 @@ public class PlayerGrabLedgeState : PlayerState
     public override void FixedUpdate()
     {
         base.FixedUpdate();
-        player.TurnPlayer(player.transform.forward, Del, player.TurnSpeed, Vector3.up);
+        TurnPlayer(player.transform.forward, Del, player.TurnSpeed, Vector3.up);
 
         //tick ledge grab time 
         player.ActPullTm += Del;
