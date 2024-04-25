@@ -20,6 +20,7 @@ public class PlayerState
     private string animBoolName;
     protected float stateTimer;
     protected bool triggerCalled;
+    protected string hoverButton = "Fly";       // Default fly button.
 
     public PlayerState(Player _player, PlayerStateMachine _playerStateMachine, string _animBoolName)
     {
@@ -47,7 +48,6 @@ public class PlayerState
         //player.GetAnim().SetFloat("yVelocity", rb.velocity.y);
 
         //player.AnimCtrl();
-        Debug.Log(player.Coli.Col.material.dynamicFriction);
     }
 
     public virtual void FixedUpdate()

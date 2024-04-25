@@ -13,6 +13,10 @@ public class PlayerAirState : PlayerState
     public override void Enter()
     {
         base.Enter();
+        //deal with the multiple camers
+        player.Cam.transform.parent = null;
+        player.Cam.gameObject.SetActive(true);
+        player.CamFol.gameObject.SetActive(false);
 
         if (player.Crouch)
             player.StopCrouching(); //cannot crouch in airosh
@@ -73,8 +77,7 @@ public class PlayerAirState : PlayerState
             stateMachine.ChangeState(player.IdleState);
         }
 
-
-        if (Input.GetButtonUp(player.hoverButton))
+        if (Input.GetButtonUp(hoverButton))
         {
             stateMachine.ChangeState(player.HoverState);
         }

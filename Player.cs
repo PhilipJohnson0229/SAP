@@ -2,8 +2,11 @@
 using System.Collections.Generic;
 using Unity.IO.LowLevel.Unsafe;
 using Unity.VisualScripting;
+using UnityEditor.AnimatedValues;
 using UnityEngine;
 using UnityEngine.UI;
+using static CameraFollow;
+using static UnityEditor.VersionControl.Asset;
 
 public class Player : MonoBehaviour
 {
@@ -23,6 +26,7 @@ public class Player : MonoBehaviour
     public PlayerBackflipState BackflipState { get; private set; }
     public PlayerLeapForwardState LeapForwardState { get; private set; }
     public PlayerHoverState HoverState { get; private set; }
+    public PlayerSoarState SoarState { get; private set; }
     #endregion
 
     //Major Components
@@ -30,7 +34,9 @@ public class Player : MonoBehaviour
     public Rigidbody Rigid { get; private set; }
     public Animator Anim { get; private set; }
     //public CameraCtrl Cam { get; private set; }
-    public CameraLockOn Cam { get; private set; }
+    public CameraLockOn Cam;
+    public CameraFollow CamFol;
+    public Camera flightCam;
     public PlayerVisual Visual { get; private set; }
 
     //for now we need this for the animations
@@ -41,6 +47,7 @@ public class Player : MonoBehaviour
         OnWalls, //running on the walls
         LedgeGrab, //pulling up a ledge
         Sliding, //Sliding Along the ground
+        Stunned,
         Death, //this unit is dead
     }
 
@@ -49,6 +56,7 @@ public class Player : MonoBehaviour
     public float SpeedClamp;//how fast we can possibly be
     [Range(0, 1)]
     public float InAirControl; //how much control you have over your movement direction when in air
+    public Transform CamY; //reference to our camera axis
 
     public float ActSpeed; //how much speed is applied to the rigidbody
     public float Acceleration; //how fast we build speed
@@ -80,7 +88,6 @@ public class Player : MonoBehaviour
     public float TurnSpeedInAir; //how fast we turn when in air
     public float TurnSpeedSliding; //how fast we are when sliding
     public float TurnSpeedOnWalls; //how fast we are when running on a wall
-
 
     [Header("Jumping")]
     public float MaxSpeedBoostOnJump;
@@ -129,20 +136,61 @@ public class Player : MonoBehaviour
     public float RespawnTimer;
     public RespawnPoint LastRespawn;
 
+    [Header("Wall Impact")]
+    public float SpeedLimitBeforeCrash; //how fast we have to be going to crash
+    public float StunPushBack;  //how much we are pushed back
+    public float StunnedTime; //how long we are stunned for
+    private float StunTimer; //the in use stun timer
 
     [Header("Hovering")]
-    public string hoverButton = "Fly";              // Default fly button.
     public float hoverSpeed = 4.0f;                 // Default flying speed.
     public float sprintFactor = 2.0f;             // How much sprinting affects fly speed.
     public float hoverMaxVerticalAngle = 60f;      // Angle to clamp camera vertical movement when flying.
-    public Vector3 lastDirection;
 
+    [Header("Flying")]
+    public float FlyingDirectionSpeed = 2f; //how much influence our direction relative to the camera will influence our flying
+    public float FlyingRotationSpeed = 6f; //how fast we turn in air overall
+    public float FlyingUpDownSpeed = 0.1f; //how fast we rotate up and down
+    public float FlyingLeftRightSpeed = 0.1f;  //how fast we rotate left and right
+    public float FlyingRollSpeed = 0.1f; //how fast we roll
 
+    public float FlyingAcceleration = 4f; //how much we accelerate to max speed
+    public float FlyingDecelleration = 1f; //how quickly we slow down when flying
+    public float FlyingSpeed; //our max flying speed
+    public float FlyingMinSpeed; //our flying slow down speed
 
-    public int flyBool;                          // Animator variable related to flying.
-    public bool fly = false;
+    public float FlyingAdjustmentSpeed; //how quickly our velocity adjusts to the flying speed
+    public float FlyingAdjustmentLerp = 0; //the lerp for our adjustment amount
+
+    [Header("Flying Physics")]
+    public float FlyingGravityAmt = 2f; //how much gravity will pull us down when flying
+    public float GlideGravityAmt = 4f; //how much gravity affects us when just gliding
+    public float FlyingGravBuildSpeed = 3f; //how much our gravity is lerped when stopping flying
+
+    public float FlyingVelocityGain = 2f; //how much velocity we gain for flying downwards
+    public float FlyingVelocityLoss = 1f; //how much velocity we lose for flying upwards
+    public float FlyingLowerLimit = -6f; //how much we fly down before a boost
+    public float FlyingUpperLimit = 4f; //how much we fly up before a boost;
+    public float GlideTime = 10f; //how long we glide for when not flying before we start to fall
+
+    [Header("Visuals")]
+    public Transform HipsPos; //where our characters hips are
+    public bool MirrorAnim; //if anims should be mirroed
+    public float XAnimFloat; //the float for our wing turning
+    public float RunTimer; //animation ctrl for running
+    public float FlyingTimer; //the time before the animation stops flying
+
+    public int hoverBool; // Animator variable related to flying.
+    public bool hover = false;
+
+    public Vector3 movepos, targetDir, DownwardDirection; //where to move to
+    public float ActGravAmt; //the actual gravity that is applied to our character
+    public float ActionAirTimer; //the air timer counting our current actions performed in air
+    public float FlownAdjustmentLerp = 1; //if we have flown this will be reset at 0, and effect turn speed on the ground
 
     public Text debugTest;
+    public bool soar = false;
+    public Vector3 lastDirection;
 
     private void Awake()
     {
@@ -160,6 +208,9 @@ public class Player : MonoBehaviour
         BackflipState = new PlayerBackflipState(this, StateMachine, "Backflip");
         LeapForwardState = new PlayerLeapForwardState(this, StateMachine, "Jump");
         HoverState = new PlayerHoverState(this, StateMachine, "Fly");
+        SoarState = new PlayerSoarState(this, StateMachine, "Fly");
+
+        //CamY = CamFol.transform.parent.parent.transform;
     }
 
     // Start is called before the first frame update
@@ -169,13 +220,12 @@ public class Player : MonoBehaviour
         Rigid = GetComponent<Rigidbody>();
         Anim = GetComponentInChildren<Animator>();
         Visual = GetComponent<PlayerVisual>();
-        //Cam = GetComponentInChildren<CameraController>();
-        Cam = FindObjectOfType<CameraLockOn>();
-        //Cam.GetComponent<CameraCtrl>().Setup(this.transform);
+        //Cam = FindObjectOfType<CameraLockOn>();
+        //CamFol = GetComponentInChildren<CameraFollow>();
         //Cam.transform.parent = null;
         StateMachine.Initialize(IdleState);
 
-        flyBool = Animator.StringToHash("Fly");
+        hoverBool = Animator.StringToHash("Fly");
     }
 
     // Update is called once per frame
@@ -386,6 +436,33 @@ public class Player : MonoBehaviour
         Rigid.isKinematic = true;
         //remove our speed
         ActSpeed = 0;
+    }
+
+    public void FixedAnimCtrl(float D) //animations involving a timer
+    {
+        //setup the xinput animation for tilting our wings left and right
+        float LAMT = Input.GetAxis("Horizontal");
+        XAnimFloat = Mathf.Lerp(XAnimFloat, LAMT, D * 4f);
+        //Anim.SetFloat("XInput", XAnimFloat);
+    }
+
+    //stun our character
+    public void Stunned(Vector3 PushDirection)
+    {
+        if (Anim)
+            Anim.SetBool("Stunned", true);
+
+        StunTimer = StunnedTime;
+
+        //set physics
+        ActSpeed = 0f;
+        Rigid.velocity = Vector3.zero;
+        Rigid.AddForce(PushDirection * StunPushBack, ForceMode.Impulse);
+        DownwardDirection = Vector3.up;
+        CurrentState = PlayerStates.Stunned;
+
+        //turn on gravity
+        Rigid.useGravity = true;
     }
 
     public void RespawnPlayer()

@@ -53,9 +53,6 @@ public class PlayerWallRunState : PlayerState
         {
             //normal jump
             stateMachine.ChangeState(player.WallJumpState);
-            //player.JumpUp(player.JumpHeight, -10);
-
-            return;
         }
 
         //Check if there is a wall to run on
@@ -66,7 +63,6 @@ public class PlayerWallRunState : PlayerState
         {
             Wall = player.CheckWalls(MoveDir);
             stateMachine.ChangeState(player.AirState);
-            return;
         }
 
         //check for the ground 

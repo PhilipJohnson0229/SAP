@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class PlayerHoverState : PlayerState
+public class PlayerHoverState : PlayerFlyState
 {
     CapsuleCollider col;
 
@@ -15,17 +15,23 @@ public class PlayerHoverState : PlayerState
     {
         base.Enter();
         // Set up the references.
-        
+        //deal with the multiple camers
+        player.soar = false;
+        player.Cam.transform.parent = null;
+        player.Cam.gameObject.SetActive(true);
+        player.flightCam.gameObject.SetActive(false);
+        player.CamFol.transform.parent = player.transform;
+        player.CamFol.transform.localPosition = new Vector3(0, 0, 0);
+        player.CamFol.transform.localRotation = Quaternion.identity;
+        player.CamFol.gameObject.SetActive(false);
+
         col = player.GetComponent<CapsuleCollider>();
         player.Rigid.useGravity = false;
-        //handle our fov
-        //player.Cam.SetFOV(120);
     }
 
     public override void Exit()
     {
         base.Exit();
-        //player.leapTowardsWall = true;
         player.Rigid.useGravity = true;
     }
 
@@ -39,9 +45,13 @@ public class PlayerHoverState : PlayerState
             stateMachine.ChangeState(player.AirState);
         }
 
+        if(Input.GetKey(KeyCode.Space)) 
+        {
+            stateMachine.ChangeState(player.SoarState);
+        }
         
         // Set fly related variables on the Animator Controller.
-        player.Anim.SetBool(player.flyBool, player.fly);
+        player.Anim.SetBool(player.hoverBool, player.hover);
     }
 
     public override void FixedUpdate()
