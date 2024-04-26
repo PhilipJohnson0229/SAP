@@ -19,12 +19,16 @@ public class PlayerPrimaryAttackState : PlayerState
         //AudioManager.instance.PlaySFX(2, null); // attack sound effect
 
         player.Rigid.velocity = Vector3.zero;
-
-        float distance = Vector3.Distance(player.transform.position ,player.Cam.enemy.position);
-        if(distance < 3.5f)
+        
+        if (player.Cam.enemy != null)
         {
-            RotateToEnemy();
+            float distance = Vector3.Distance(player.transform.position, player.Cam.enemy.position);
+            if (distance < 3.5f)
+            {
+                RotateToEnemy();
+            }
         }
+       
         
         if (comboCounter > 2 || Time.time >= lastTimeAttacked + comboWindow)
             comboCounter = 0;

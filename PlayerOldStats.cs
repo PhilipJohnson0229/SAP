@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerStats : MonoBehaviour
+public class PlayerOldStats : MonoBehaviour
 {
     private UICtrl Controller;
     private Rigidbody Rigid;

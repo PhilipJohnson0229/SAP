@@ -9,7 +9,7 @@ public class CoinCtrl : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         //check for player
-        PlayerStats Stats = other.GetComponent<PlayerStats>();
+        PlayerOldStats Stats = other.GetComponent<PlayerOldStats>();
 
         if (!Stats)
             return;

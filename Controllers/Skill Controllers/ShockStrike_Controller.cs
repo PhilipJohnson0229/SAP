@@ -1,0 +1,59 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class ShockStrike_Controller : MonoBehaviour
+{
+    [SerializeField] private CharacterStats targetStats;
+    [SerializeField] private float speed;
+    [SerializeField] private GameObject hitEffect;
+    private int damage;
+
+    private Animator anim;
+    private bool triggered;
+
+    public void Setup(int _damage, CharacterStats _targetStats)
+    {
+        damage = _damage;
+        targetStats = _targetStats;
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if (!targetStats)
+            return;
+
+
+        if (triggered)
+            return;
+
+
+        transform.position = Vector3.MoveTowards(transform.position, targetStats.transform.position, speed * Time.deltaTime);
+        transform.right = transform.position - targetStats.transform.position;
+
+        if (Vector3.Distance(transform.position, targetStats.transform.position) < .1f)
+        {
+            transform.localPosition = new Vector3(0, .5f);
+            transform.localRotation = Quaternion.identity;
+
+            transform.localRotation = Quaternion.identity;
+            transform.localScale = new Vector3(3, 3);
+
+
+
+            Invoke("DamageAndSelfDestroy", .2f);
+            triggered = true;
+            //anim.SetTrigger("Hit");
+            Instantiate(hitEffect, targetStats.transform.position, Quaternion.identity, null);
+        }
+    }
+
+    private void DamageAndSelfDestroy()
+    {
+        targetStats.ApplyShock(true);
+        targetStats.TakeDamage(damage);
+        Destroy(gameObject, .4f);
+    }
+
+}

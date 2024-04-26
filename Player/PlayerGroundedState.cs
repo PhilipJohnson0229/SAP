@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -40,7 +41,7 @@ public class PlayerGroundedState : PlayerState
         if (Input.GetButtonDown("Jump"))
         {
             //jump upwards
-            if (player.IsCourching())
+            if (player.Crouch)
             {
                 //backflip
                 player.Anim.SetTrigger("Backflip");
@@ -57,6 +58,14 @@ public class PlayerGroundedState : PlayerState
         if (Input.GetKeyUp(KeyCode.I))
         {
             stateMachine.ChangeState(player.PrimaryAttackState);
+        }
+
+        if (Input.GetKeyUp(KeyCode.H) && !player.dashed/*&& SkillManager.instance.dash.CanUseSkill()*/)
+        {
+            Debug.Log("Trying to dash");
+            
+
+            stateMachine.ChangeState(player.DashState);
         }
     }
 

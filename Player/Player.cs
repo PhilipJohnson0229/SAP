@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Unity.IO.LowLevel.Unsafe;
 using Unity.VisualScripting;
 using UnityEditor.AnimatedValues;
+using UnityEditorInternal;
 using UnityEngine;
 using UnityEngine.UI;
 using static CameraFollow;
@@ -27,17 +28,23 @@ public class Player : MonoBehaviour
     public PlayerHoverState HoverState { get; private set; }
     public PlayerSoarState SoarState { get; private set; }
     public PlayerPrimaryAttackState PrimaryAttackState { get; private set; }
+    public PlayerDashState DashState { get; private set; }
     #endregion
 
-    //Major Components
-    public PlayerCollision Coli { get; private set; }
-    public Rigidbody Rigid { get; private set; }
+    #region Major Components
     public Animator Anim { get; private set; }
     public CameraLockOn Cam;
     public CameraFollow CamFol;
-
+    public PlayerCollision Coli { get; private set; }
+    public PlayerFX fX { get; private set; }
+    public PlayerStats Stats { get; private set; }
     public PlayerVisual Visual { get; private set; }
+    public Rigidbody Rigid { get; private set; }
+    public SkillManager skill { get; private set; }
+    public Afterimage_Controller aiController;
+    #endregion
 
+    #region Varaibles
     [Header("Physics")]
     public float MaxSpeed; //how fast we run forward
     public float SpeedClamp;//how fast we can possibly be
@@ -88,6 +95,15 @@ public class Player : MonoBehaviour
     public float JumpHoldTime; //how long we can hold jump for
     public float fallMultiplier = 2.5f; //multiplier to falling 
     public float lowJumpMultiplier = 2f; //multiplier to begining of jump
+
+    [Header("Dash")]
+    public float dashDuration;
+    public float dashSpeed;
+    private float defaultDashSpeed;
+    public float dashCooldown;
+    public float dashUsageTimer;
+    public bool dashed;
+    public Vector3 dashDir { get; private set; }
 
     [Header("Crouching")]
     public float CrouchSpeed = 10; //how fast we move when crouching
@@ -176,6 +192,7 @@ public class Player : MonoBehaviour
     public Text debugTest;
     public bool soar = false;
     public Vector3 lastDirection;
+    #endregion
 
     private void Awake()
     {
@@ -195,18 +212,22 @@ public class Player : MonoBehaviour
         HoverState = new PlayerHoverState(this, StateMachine, "Jump");
         SoarState = new PlayerSoarState(this, StateMachine, "Jump");
         PrimaryAttackState = new PlayerPrimaryAttackState(this, StateMachine, "Attack");
+        DashState = new PlayerDashState(this, StateMachine, "Dash");
     }
 
     // Start is called before the first frame update
     void Start()
     {
-        Coli = GetComponent<PlayerCollision>();      
-        Rigid = GetComponent<Rigidbody>();
         Anim = GetComponentInChildren<Animator>();
+        Coli = GetComponent<PlayerCollision>();
+        fX = GetComponent<PlayerFX>();
+        Rigid = GetComponent<Rigidbody>();
+        Stats = GetComponent<PlayerStats>();
         Visual = GetComponent<PlayerVisual>();
-        StateMachine.Initialize(IdleState);
 
         hoverBool = Animator.StringToHash("Fly");
+        StateMachine.Initialize(IdleState);
+        skill = FindObjectOfType<SkillManager>();
     }
 
     // Update is called once per frame
@@ -214,6 +235,7 @@ public class Player : MonoBehaviour
     {
         StateMachine.currentState.Update();
         AnimCtrl();
+        //CheckForDashInput();
         debugTest.text = "Current State: " + StateMachine.currentState;
     }
 
@@ -346,7 +368,8 @@ public class Player : MonoBehaviour
         return WallCol;
     }
 
-    //this needs to stay here because we pass in the ledge
+    //TODO addd this to the beginning of the LedgeGrab state.
+    //we use the Coli component to check for the ledge
     public void LedgeGrab(Vector3 Ledge)
     {
         //set our ledge position
@@ -495,8 +518,6 @@ public class Player : MonoBehaviour
     }
 
     public void AnimationTrigger() => StateMachine.currentState.AnimationFinishTrigger();
-
-    public bool IsCourching() => Crouch;
 
     // Set the last player direction of facing.
     public void SetLastDirection(Vector3 direction)

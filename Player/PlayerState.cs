@@ -12,6 +12,7 @@ public class PlayerState
     protected float yInput;
     protected float Del;
     protected float InputMagnitude;
+    protected float timeSinceLastDash;
     protected Vector3 MoveDir;
     protected Vector3 Grounded;
 
@@ -45,6 +46,16 @@ public class PlayerState
         yInput = Input.GetAxisRaw("Vertical");
 
         MoveDir = (player.Cam.transform.forward * yInput) + (player.Cam.transform.right * xInput);
+
+        if (player.dashed)
+        {
+            player.dashUsageTimer -= Time.deltaTime;
+            if(player.dashUsageTimer < 0 )
+            {
+                player.dashUsageTimer = 0;
+                player.dashed = false;
+            }
+        }
     }
 
     public virtual void FixedUpdate()
