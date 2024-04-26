@@ -15,9 +15,16 @@ public class PlayerGroundedState : PlayerState
         //player.Cam.SetFOV(100);
         player.ActWallRunTime = 0; //we are on the ground again, our wall run timer is reset
         player.InAirTimer = 0; //remove the in air timer
-        player.CurrentState = Player.PlayerStates.Grounded;
         player.leapTowardsWall = false;
         //create landing fx 
+
+        player.soar = false;
+        player.Cam.transform.parent = null;
+        player.Cam.gameObject.SetActive(true);
+        player.CamFol.transform.parent = player.transform;
+        player.CamFol.transform.localPosition = new Vector3(0, 0, 0);
+        player.CamFol.transform.localRotation = Quaternion.identity;
+        player.CamFol.gameObject.SetActive(false);
     }
 
     public override void Exit()
@@ -28,6 +35,7 @@ public class PlayerGroundedState : PlayerState
     public override void Update()
     {
         base.Update();
+        player.Visual.WindAudioSetting(Del * 20, 0f);
 
         if (Input.GetButtonDown("Jump"))
         {
@@ -45,11 +53,11 @@ public class PlayerGroundedState : PlayerState
             }
         }
 
-        /* 
-         if (Input.GetKeyUp(KeyCode.K))
-         {
-             stateMachine.ChangeState(player.primaryAttackState);
-         }*/
+
+        if (Input.GetKeyUp(KeyCode.I))
+        {
+            stateMachine.ChangeState(player.PrimaryAttackState);
+        }
     }
 
     public override void FixedUpdate()

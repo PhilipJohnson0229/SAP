@@ -133,8 +133,6 @@ public class CameraFollow : MonoBehaviour
         }
         else
             AutoXInput -= d;
-
-        Debug.Log(States);
     }
 
     public void HandleFov(float d, float Velocity)

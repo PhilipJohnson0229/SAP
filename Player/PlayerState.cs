@@ -32,8 +32,8 @@ public class PlayerState
     public virtual void Enter()
     {
         //This is where we play the animation of the entered state
-        /* player.GetAnim().SetBool(animBoolName, true);
-         triggerCalled = false;*/
+        player.Anim.SetBool(animBoolName, true);
+        triggerCalled = false;
         rb = player.Rigid;
     }
 
@@ -45,9 +45,6 @@ public class PlayerState
         yInput = Input.GetAxisRaw("Vertical");
 
         MoveDir = (player.Cam.transform.forward * yInput) + (player.Cam.transform.right * xInput);
-        //player.GetAnim().SetFloat("yVelocity", rb.velocity.y);
-
-        //player.AnimCtrl();
     }
 
     public virtual void FixedUpdate()
@@ -57,16 +54,12 @@ public class PlayerState
 
         Del = Time.deltaTime;
         InputMagnitude = new Vector2(horInput, verInput).normalized.magnitude;
-        //movement direction
-        Vector3 MoveDir = (player.Cam.transform.forward * verInput) + (player.Cam.transform.right * horInput);
-        MoveDir.y = 0;
-        //Debug.Log(InputMagnitude);
     }
     
     public virtual void Exit()
     {
         //When exit is called we set the condition to end the animation
-        //player.GetAnim().SetBool(animBoolName, false);
+        player.Anim.SetBool(animBoolName, false);
     }
 
     public virtual void AnimationFinishTrigger()
@@ -100,13 +93,7 @@ public class PlayerState
     {
         //old rotation settings
         float singleStep = (turn * Time.deltaTime);
-        /*
-        //Rotate the forward vector towards the target direction by one step
-        Vector3 newDirection = Vector3.RotateTowards(transform.forward, Dir, singleStep, 0.0f);
 
-        //Calculate a rotation a step closer to the target and applies rotation to this object
-        transform.rotation = Quaternion.LookRotation(newDirection);
-        */
         //lerp our upwards rotation to stick to the floor
         Vector3 LerpDir = Vector3.Lerp(player.transform.up, FloorDirection, D * 8f);
         player.transform.rotation = Quaternion.FromToRotation(player.transform.up, LerpDir) * player.transform.rotation;

@@ -75,6 +75,20 @@ public class PlayerCollision : MonoBehaviour
         return Vector3.zero;
     }
 
+    //check if there is a wall to crash into
+    public bool CheckWallSoaring()
+    {
+        Vector3 Pos2 = transform.position + (transform.forward * 0.5f);
+        Collider[] hitColliders = Physics.OverlapSphere(Pos2, 0.3f, FloorLayers);
+
+        if (hitColliders.Length > 0)
+        {
+            return true;
+        }
+
+        return false;
+    }
+
     public Vector3 CheckLedges(Vector3 ForwardDir, Vector3 UpwardsDir)
     {
         Vector3 RayPos = transform.position + (ForwardDir * LedgeGrabForwardPos) + (UpwardsDir * LedgeGrabUpwardsPos);

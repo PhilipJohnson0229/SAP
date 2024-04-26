@@ -17,7 +17,6 @@ public class PlayerWallRunState : PlayerState
 
         player.OnGroundTimer = 0; //remove the on ground timer
         player.InAirTimer = 0; //remove the in air timer
-        player.CurrentState = PlayerStates.OnWalls;
 
         if (player.leapTowardsWall)
         {

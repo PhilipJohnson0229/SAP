@@ -26,7 +26,7 @@ public class PlayerAirState : PlayerState
         player.Rigid.velocity = VelAmt;
 
         player.OnGroundTimer = 0; //remove the on ground timer
-        player.CurrentState = PlayerStates.InAir;
+        player.Rigid.useGravity = true;
     }
 
     public override void Exit()
@@ -37,6 +37,7 @@ public class PlayerAirState : PlayerState
     public override void Update()
     {
         base.Update();
+        player.Visual.WindAudioSetting(Del * 6, .2f);
         //check for ledge grabs
         if (player.Rigid.velocity.y < 4)
         {

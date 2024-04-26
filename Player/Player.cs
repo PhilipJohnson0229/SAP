@@ -17,7 +17,6 @@ public class Player : MonoBehaviour
     public PlayerMoveState MoveState { get; private set; }
     public PlayerAirState AirState { get; private set; }
     public PlayerGrabLedgeState GrabLedgeState { get; private set; }
-    public PlayerClimbLedgeState ClimbLedgeState { get; private set; }
     public PlayerWallRunState WallRunState { get; private set; }
     public PlayerWallJumpState WallJumpState { get; private set; }
     public PlayerDeathState DeathState { get; private set; }
@@ -27,29 +26,17 @@ public class Player : MonoBehaviour
     public PlayerLeapForwardState LeapForwardState { get; private set; }
     public PlayerHoverState HoverState { get; private set; }
     public PlayerSoarState SoarState { get; private set; }
+    public PlayerPrimaryAttackState PrimaryAttackState { get; private set; }
     #endregion
 
     //Major Components
     public PlayerCollision Coli { get; private set; }
     public Rigidbody Rigid { get; private set; }
     public Animator Anim { get; private set; }
-    //public CameraCtrl Cam { get; private set; }
     public CameraLockOn Cam;
     public CameraFollow CamFol;
-    public Camera flightCam;
-    public PlayerVisual Visual { get; private set; }
 
-    //for now we need this for the animations
-    public enum PlayerStates
-    {
-        Grounded,//on the ground
-        InAir, //in the air
-        OnWalls, //running on the walls
-        LedgeGrab, //pulling up a ledge
-        Sliding, //Sliding Along the ground
-        Stunned,
-        Death, //this unit is dead
-    }
+    public PlayerVisual Visual { get; private set; }
 
     [Header("Physics")]
     public float MaxSpeed; //how fast we run forward
@@ -57,14 +44,11 @@ public class Player : MonoBehaviour
     [Range(0, 1)]
     public float InAirControl; //how much control you have over your movement direction when in air
     public Transform CamY; //reference to our camera axis
-
     public float ActSpeed; //how much speed is applied to the rigidbody
     public float Acceleration; //how fast we build speed
     public float Decceleration; //how fast we slow down
     public float DirectionControl = 8; //how much control we have over changing direction
     public float AdjustMentCtrl = 1; //a lerp for how much control we have over our character
-    //we will remove this when were done with the refactor
-    public PlayerStates CurrentState; //the current state the player is in
     public float InAirTimer; //how long we are in the air for (this is for use when wall running or falling off the ground
     public float OnGroundTimer; //how long we are on the ground for
     public float SlidingTimer; //how long we are sliding
@@ -105,16 +89,6 @@ public class Player : MonoBehaviour
     public float fallMultiplier = 2.5f; //multiplier to falling 
     public float lowJumpMultiplier = 2f; //multiplier to begining of jump
 
-    [Header("Wall Runs")]
-    public float SpeedBeforeWallRun; //how fast we must be before wall running
-    public float WallRunTime = 2f; //how long we can run on walls
-    public float ActWallRunTime = 0; //how long we are actually on a wall
-    public float TimeBeforeWallRun = 0.2f; //how long we have to be in the air before we can wallrun
-    public float WallRunUpwardsMovement = 2f; //how much we move up a wall when running on it (make this 0 to just slightly move down a wall we run on
-    public float WallRunSpeedAcceleration = 2f; //how quickly we build speed to run up walls
-    public Vector3 WallNormal; //direction of the wall
-    public bool leapTowardsWall = false;
-
     [Header("Crouching")]
     public float CrouchSpeed = 10; //how fast we move when crouching
     public bool Crouch;  //if we are crouching
@@ -124,6 +98,16 @@ public class Player : MonoBehaviour
     public float SlideSpeedLimit; //how fast we have to be traveling before a crouch will stop
     public float SpeedBeforeSlide; //how fast we are going before we can slide
     public float SlideTime; //how long we can slide for
+
+    [Header("Wall Runs")]
+    public float SpeedBeforeWallRun; //how fast we must be before wall running
+    public float WallRunTime = 2f; //how long we can run on walls
+    public float ActWallRunTime = 0; //how long we are actually on a wall
+    public float TimeBeforeWallRun = 0.2f; //how long we have to be in the air before we can wallrun
+    public float WallRunUpwardsMovement = 2f; //how much we move up a wall when running on it (make this 0 to just slightly move down a wall we run on
+    public float WallRunSpeedAcceleration = 2f; //how quickly we build speed to run up walls
+    public Vector3 WallNormal; //direction of the wall
+    public bool leapTowardsWall = false;
 
     [Header("WallGrabbing")]
     public float PullUpTime; //the time it takes to pull onto a ledge
@@ -143,9 +127,9 @@ public class Player : MonoBehaviour
     private float StunTimer; //the in use stun timer
 
     [Header("Hovering")]
-    public float hoverSpeed = 4.0f;                 // Default flying speed.
-    public float sprintFactor = 2.0f;             // How much sprinting affects fly speed.
-    public float hoverMaxVerticalAngle = 60f;      // Angle to clamp camera vertical movement when flying.
+    public float hoverSpeed = 4.0f; // Default flying speed.
+    public float sprintFactor = 2.0f; // How much sprinting affects fly speed.
+    public float hoverMaxVerticalAngle = 60f; // Angle to clamp camera vertical movement when flying.
 
     [Header("Flying")]
     public float FlyingDirectionSpeed = 2f; //how much influence our direction relative to the camera will influence our flying
@@ -153,12 +137,10 @@ public class Player : MonoBehaviour
     public float FlyingUpDownSpeed = 0.1f; //how fast we rotate up and down
     public float FlyingLeftRightSpeed = 0.1f;  //how fast we rotate left and right
     public float FlyingRollSpeed = 0.1f; //how fast we roll
-
     public float FlyingAcceleration = 4f; //how much we accelerate to max speed
     public float FlyingDecelleration = 1f; //how quickly we slow down when flying
     public float FlyingSpeed; //our max flying speed
     public float FlyingMinSpeed; //our flying slow down speed
-
     public float FlyingAdjustmentSpeed; //how quickly our velocity adjusts to the flying speed
     public float FlyingAdjustmentLerp = 0; //the lerp for our adjustment amount
 
@@ -166,12 +148,15 @@ public class Player : MonoBehaviour
     public float FlyingGravityAmt = 2f; //how much gravity will pull us down when flying
     public float GlideGravityAmt = 4f; //how much gravity affects us when just gliding
     public float FlyingGravBuildSpeed = 3f; //how much our gravity is lerped when stopping flying
-
     public float FlyingVelocityGain = 2f; //how much velocity we gain for flying downwards
     public float FlyingVelocityLoss = 1f; //how much velocity we lose for flying upwards
     public float FlyingLowerLimit = -6f; //how much we fly down before a boost
     public float FlyingUpperLimit = 4f; //how much we fly up before a boost;
     public float GlideTime = 10f; //how long we glide for when not flying before we start to fall
+
+    [Header("Attack details")]
+    public Vector3[] attackMovement;
+    public float[] attackSpeeds;
 
     [Header("Visuals")]
     public Transform HipsPos; //where our characters hips are
@@ -201,16 +186,15 @@ public class Player : MonoBehaviour
         JumpState = new PlayerJumpState(this, StateMachine, "Jump");
         GrabLedgeState = new PlayerGrabLedgeState(this, StateMachine, "GrabLedge");
         AirState = new PlayerAirState(this, StateMachine, "Jump");
-        WallRunState = new PlayerWallRunState(this, StateMachine, "WallSlide");
-        WallJumpState = new PlayerWallJumpState(this, StateMachine, "WallJump");
-        DeathState = new PlayerDeathState(this, StateMachine, "Die");
+        WallRunState = new PlayerWallRunState(this, StateMachine, "Move");
+        WallJumpState = new PlayerWallJumpState(this, StateMachine, "Jump");
+        DeathState = new PlayerDeathState(this, StateMachine, "Death");
         SlideState = new PlayerSlideState(this, StateMachine, "Slide");
         BackflipState = new PlayerBackflipState(this, StateMachine, "Backflip");
         LeapForwardState = new PlayerLeapForwardState(this, StateMachine, "Jump");
-        HoverState = new PlayerHoverState(this, StateMachine, "Fly");
-        SoarState = new PlayerSoarState(this, StateMachine, "Fly");
-
-        //CamY = CamFol.transform.parent.parent.transform;
+        HoverState = new PlayerHoverState(this, StateMachine, "Jump");
+        SoarState = new PlayerSoarState(this, StateMachine, "Jump");
+        PrimaryAttackState = new PlayerPrimaryAttackState(this, StateMachine, "Attack");
     }
 
     // Start is called before the first frame update
@@ -220,9 +204,6 @@ public class Player : MonoBehaviour
         Rigid = GetComponent<Rigidbody>();
         Anim = GetComponentInChildren<Animator>();
         Visual = GetComponent<PlayerVisual>();
-        //Cam = FindObjectOfType<CameraLockOn>();
-        //CamFol = GetComponentInChildren<CameraFollow>();
-        //Cam.transform.parent = null;
         StateMachine.Initialize(IdleState);
 
         hoverBool = Animator.StringToHash("Fly");
@@ -237,21 +218,7 @@ public class Player : MonoBehaviour
     }
 
     public void AnimCtrl()
-    {
-       //current animated state
-        int State = 0;
-        if (CurrentState == PlayerStates.InAir)
-            State = 1;
-        else if (CurrentState == PlayerStates.OnWalls)
-            State = 2;
-        else if (CurrentState == PlayerStates.LedgeGrab)
-            State = 3;
-        else if (CurrentState == PlayerStates.Sliding)
-            State = 4;
-        else if (CurrentState == PlayerStates.Death)
-            State = 5;
-
-        Anim.SetInteger("State", State);
+    {      
         Anim.SetBool("Crouching", Crouch);
 
         Vector3 Vel = transform.InverseTransformDirection(Rigid.velocity);
@@ -264,6 +231,22 @@ public class Player : MonoBehaviour
     private void FixedUpdate()
     {
         StateMachine.currentState.FixedUpdate();
+    }
+
+    public void SetVelocity(float xVelocity, float yVelocity, float zVelocity, float speed)
+    {
+        /*if (isKnocked)
+            return;*/
+        // Get the dash direction based on player's forward vector
+        Vector3 offset = new Vector3(xVelocity, yVelocity, zVelocity);
+
+        // Transform the local direction to world space
+        Vector3 worldDirection = transform.TransformDirection(offset);
+
+        // Set velocity based on dash direction
+        // Apply velocity using AddForce
+        Rigid.AddForce(worldDirection.normalized * speed, ForceMode.VelocityChange);
+
     }
 
     void SpeedBoost(float Amt)
@@ -302,8 +285,35 @@ public class Player : MonoBehaviour
         if (SlopeBoost != 0)
             LerpAmt += SlopeBoost;
 
-        //lerp by a factor of our acceleration
-        ActSpeed = Mathf.Lerp(ActSpeed, LerpAmt, D * Accel);
+        if(StateMachine.currentState == AirState)
+        {
+            //lerp by a factor of our acceleration
+            ActSpeed = Mathf.Lerp(ActSpeed, LerpAmt, D * Accel);
+        }
+        else if (StateMachine.currentState == SlideState)
+        {
+            //lerp by a factor of our acceleration
+            ActSpeed = Mathf.Lerp(ActSpeed, LerpAmt, D * Accel);
+        }
+        else
+        {
+            if(InputMag != 0)
+            {
+                if (Input.GetKey(KeyCode.LeftShift))
+                {
+                    ActSpeed = MaxSpeed * 0.6f;
+                }
+                else
+                {
+                    ActSpeed = MaxSpeed * 0.3f;
+                }
+            }
+            else
+            {
+                ActSpeed = 0;
+            } 
+        }        
+
         //add boost
         ActSpeed += SlopeBoost * D;
         //clamp speed
@@ -319,7 +329,7 @@ public class Player : MonoBehaviour
 
     public Vector3 CheckWalls(Vector3 Dir)
     {
-        if (Dir == Vector3.zero) //if no direction input we are not wall running
+        if (Dir == Vector3.zero && StateMachine.currentState != SoarState) //if no direction input we are not wall running
             return Vector3.zero;
 
         if (ActWallRunTime >= WallRunTime) //if our wall run timer is more than the amount we can run on walls for, we cannot wall run
@@ -348,7 +358,6 @@ public class Player : MonoBehaviour
         Rigid.velocity = Vector3.zero;
         ActSpeed = 0;
         //start ledge grabs
-        CurrentState = PlayerStates.LedgeGrab;
         StateMachine.ChangeState(GrabLedgeState);
     }
 
@@ -417,7 +426,7 @@ public class Player : MonoBehaviour
     public void Damage()
     {
         //cannot die when we are dead
-        if (CurrentState == PlayerStates.Death)
+        if (StateMachine.currentState == DeathState)
             return;
 
         //set our animation state
@@ -427,15 +436,13 @@ public class Player : MonoBehaviour
         //set our respawn timer
         RespawnTimer = TimeBtwRespawn;
 
-        //set our state
-        CurrentState = PlayerStates.Death;
-
-        StateMachine.ChangeState(DeathState);
         //remove all velocity and set kinematic
         Rigid.velocity = Vector3.zero;
         Rigid.isKinematic = true;
         //remove our speed
         ActSpeed = 0;
+
+        StateMachine.ChangeState(DeathState);
     }
 
     public void FixedAnimCtrl(float D) //animations involving a timer
@@ -449,8 +456,9 @@ public class Player : MonoBehaviour
     //stun our character
     public void Stunned(Vector3 PushDirection)
     {
-        if (Anim)
-            Anim.SetBool("Stunned", true);
+        Debug.Log("Stunned");
+        /*if (Anim)
+            Anim.SetBool("Stunned", true);*/
 
         StunTimer = StunnedTime;
 
@@ -459,10 +467,8 @@ public class Player : MonoBehaviour
         Rigid.velocity = Vector3.zero;
         Rigid.AddForce(PushDirection * StunPushBack, ForceMode.Impulse);
         DownwardDirection = Vector3.up;
-        CurrentState = PlayerStates.Stunned;
-
-        //turn on gravity
-        Rigid.useGravity = true;
+        //CurrentState = PlayerStates.Stunned;
+        StateMachine.ChangeState(AirState);
     }
 
     public void RespawnPlayer()

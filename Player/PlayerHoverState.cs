@@ -19,7 +19,6 @@ public class PlayerHoverState : PlayerFlyState
         player.soar = false;
         player.Cam.transform.parent = null;
         player.Cam.gameObject.SetActive(true);
-        player.flightCam.gameObject.SetActive(false);
         player.CamFol.transform.parent = player.transform;
         player.CamFol.transform.localPosition = new Vector3(0, 0, 0);
         player.CamFol.transform.localRotation = Quaternion.identity;
@@ -39,14 +38,15 @@ public class PlayerHoverState : PlayerFlyState
     {
         base.Update();
         // Toggle fly by input, only if there is no overriding state or temporary transitions.
+        player.Visual.WindAudioSetting(Del * 4, .2f);
         if (Input.GetButtonUp("Fly"))
         {
-            //player.Cam.ResetTargetOffsets();
             stateMachine.ChangeState(player.AirState);
         }
 
         if(Input.GetKey(KeyCode.Space)) 
         {
+            player.Coli.FloorDis = 0.25f;
             stateMachine.ChangeState(player.SoarState);
         }
         
@@ -57,10 +57,6 @@ public class PlayerHoverState : PlayerFlyState
     public override void FixedUpdate()
     {
         base.FixedUpdate();
-
-        // Set camera limit angle related to fly mode.
-        //player.Cam.SetMaxVerticalAngle(player.flyMaxVerticalAngle);
-
         FlyManagement(xInput, yInput);
     }
 

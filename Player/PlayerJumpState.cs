@@ -12,8 +12,6 @@ public class PlayerJumpState : PlayerState
     public override void Enter()
     {
         base.Enter();
-
-        //rb.velocity = new Vector3(rb.velocity.x, player.jumpForce, 0);
         //create jumpfx
         player.Visual.Jump();
     }
@@ -34,6 +32,7 @@ public class PlayerJumpState : PlayerState
         AddAmt = Mathf.Clamp(AddAmt, -player.MaxSpeedBoostOnJump, player.MaxSpeedBoostOnJump);
 
         player.Rigid.velocity = Vector3.zero;
+       
         //add our jump force
         Vector3 ForceAmt = (player.transform.up * player.JumpHeight) + (player.transform.forward * (0 + AddAmt));
         player.Rigid.AddForce(ForceAmt, ForceMode.Impulse);

@@ -29,6 +29,7 @@ public class PlayerSoarState : PlayerFlyState
 
         //turn on gravity
         player.Rigid.useGravity = false;
+        player.Visual.WindAudio.gameObject.SetActive(true);
     }
 
     public override void Exit()
@@ -38,6 +39,8 @@ public class PlayerSoarState : PlayerFlyState
         resetCamPosition.x = 0;
         resetCamPosition.z = 0;
         player.Cam.transform.rotation = resetCamPosition;
+
+        player.Coli.FloorDis = 0.8f;
     }
 
     public override void Update()
@@ -48,29 +51,27 @@ public class PlayerSoarState : PlayerFlyState
             return;
 
         //check wall collision for a crash, if this unit can crash
-        Vector3 WallHit = player.Coli.CheckWall(MoveDir);
+        bool WallHit = player.Coli.CheckWallSoaring();
 
         //if we have hit a wall
-        if (WallHit != Vector3.zero)
+        if (WallHit)
         {
             //if we are going fast enough to crash into a wall
             if (player.ActSpeed > player.SpeedLimitBeforeCrash)
             {
+                Debug.Log("Attempting to stun");
                 //stun character
                 player.Stunned(-player.transform.forward);
                 return;
             }
         }
 
-        //check for ground if we are not holding the flying button
-        if (!player.soar)
-        {
-            Vector3 Ground = player.Coli.CheckFloor(-Vector3.up);
+        Vector3 Ground = player.Coli.CheckFloor(-Vector3.up);
 
-            if (Ground == Vector3.zero)
-            {
-                stateMachine.ChangeState(player.IdleState);
-            }
+        if (Ground != Vector3.zero)
+        {
+            player.Rigid.useGravity = true;
+            stateMachine.ChangeState(player.IdleState);
         }
 
         if (Input.GetButtonDown("Fly"))
@@ -129,7 +130,7 @@ public class PlayerSoarState : PlayerFlyState
         //player.Visual.FallEffectCheck(Del);
 
         //falling audio
-        //player.Visual.WindAudioSetting(Del, player.Rigid.velocity.magnitude);
+        player.Visual.WindAudioSetting(Del, player.Rigid.velocity.magnitude);
 
         //lerp controls
         if (player.FlyingAdjustmentLerp < 1.1)
