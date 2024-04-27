@@ -15,6 +15,7 @@ public class PlayerSoarState : PlayerFlyState
         base.Enter();
         player.soar = true;
         //deal with the multiple camers
+        player.Cam.SetZLock(false);
         player.Cam.transform.parent = player.transform;
         player.Cam.gameObject.SetActive(false);
         player.CamFol.gameObject.SetActive(true);

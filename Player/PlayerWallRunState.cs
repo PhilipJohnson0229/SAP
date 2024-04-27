@@ -14,7 +14,7 @@ public class PlayerWallRunState : PlayerState
     {
         base.Enter();
         //player.Cam.SetFOV(100);
-
+        player.Rigid.useGravity = true;
         player.OnGroundTimer = 0; //remove the on ground timer
         player.InAirTimer = 0; //remove the in air timer
 

@@ -431,6 +431,11 @@ public class CameraLockOn : MonoBehaviour
         return zLock;
     }
 
+    public void SetZLock(bool value)
+    {
+        zLock = value;
+    }
+
     /// <summary>
     /// Gets the enemy transform that is currently zlocked.
     /// </summary>

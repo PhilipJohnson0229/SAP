@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-public class CameraFollow : MonoBehaviour
+public class CameraFlight : MonoBehaviour
 {
     //public bool FollowTargetRotation;
     [Header("FollowSpeed")]
@@ -49,7 +49,7 @@ public class CameraFollow : MonoBehaviour
     private float tiltAngle;
 
     float delta;
-    public static CameraFollow singleton;
+    public static CameraFlight singleton;
 
     [Header("Fov")]
     public float NormalFov; //the normal fov

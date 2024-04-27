@@ -6,7 +6,7 @@ using UnityEditor.AnimatedValues;
 using UnityEditorInternal;
 using UnityEngine;
 using UnityEngine.UI;
-using static CameraFollow;
+using static CameraFlight;
 using static UnityEditor.VersionControl.Asset;
 
 public class Player : MonoBehaviour
@@ -28,13 +28,15 @@ public class Player : MonoBehaviour
     public PlayerHoverState HoverState { get; private set; }
     public PlayerSoarState SoarState { get; private set; }
     public PlayerPrimaryAttackState PrimaryAttackState { get; private set; }
+    public PlayerPrimaryAirAttackState PrimaryAirAttackState { get; private set; }
+    public PlayerAirDashState AirDashState { get; private set; }
     public PlayerDashState DashState { get; private set; }
     #endregion
 
     #region Major Components
     public Animator Anim { get; private set; }
     public CameraLockOn Cam;
-    public CameraFollow CamFol;
+    public CameraFlight CamFol;
     public PlayerCollision Coli { get; private set; }
     public PlayerFX fX { get; private set; }
     public PlayerStats Stats { get; private set; }
@@ -173,6 +175,8 @@ public class Player : MonoBehaviour
     [Header("Attack details")]
     public Vector3[] attackMovement;
     public float[] attackSpeeds;
+    public Vector3[] airAttackMovement;
+    public float[] airAttackSpeeds;
 
     [Header("Visuals")]
     public Transform HipsPos; //where our characters hips are
@@ -209,9 +213,11 @@ public class Player : MonoBehaviour
         SlideState = new PlayerSlideState(this, StateMachine, "Slide");
         BackflipState = new PlayerBackflipState(this, StateMachine, "Backflip");
         LeapForwardState = new PlayerLeapForwardState(this, StateMachine, "Jump");
-        HoverState = new PlayerHoverState(this, StateMachine, "Jump");
-        SoarState = new PlayerSoarState(this, StateMachine, "Jump");
+        HoverState = new PlayerHoverState(this, StateMachine, "Hover");
+        SoarState = new PlayerSoarState(this, StateMachine, "Soar");
         PrimaryAttackState = new PlayerPrimaryAttackState(this, StateMachine, "Attack");
+        PrimaryAirAttackState = new PlayerPrimaryAirAttackState(this, StateMachine, "AirAttack");
+        AirDashState = new PlayerAirDashState(this, StateMachine, "AirDash");
         DashState = new PlayerDashState(this, StateMachine, "Dash");
     }
 

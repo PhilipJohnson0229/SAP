@@ -62,9 +62,6 @@ public class PlayerGroundedState : PlayerState
 
         if (Input.GetKeyUp(KeyCode.H) && !player.dashed/*&& SkillManager.instance.dash.CanUseSkill()*/)
         {
-            Debug.Log("Trying to dash");
-            
-
             stateMachine.ChangeState(player.DashState);
         }
     }

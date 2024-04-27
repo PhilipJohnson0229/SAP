@@ -5,8 +5,8 @@ using UnityEngine;
 public class PlayerAnimationTriggers : MonoBehaviour
 {
     //This is shorthand to grab the component
-    [SerializeField]
-    private Player player => GetComponentInParent<Player>();
+    [SerializeField] private Player player => GetComponentInParent<Player>();
+    [SerializeField] private PlayerVisual Visual => GetComponentInParent<PlayerVisual>();
 
     public void AnimationTrigger()
     {
@@ -36,9 +36,19 @@ public class PlayerAnimationTriggers : MonoBehaviour
         }*/
     }
 
-/*    private void ThrowSword()
+    public void Step()
     {
-        //SkillManager.instance.sword.CreateSword();
+        Visual.Step();
+    }
+
+    public void LightStep()
+    {
+        Visual.LightStep();
+    }
+
+    public void ThrowSword()
+    {
+        SkillManager.instance.sword.CreateSword();
         //player.swordModel.SetActive(false);
-    }*/
+    }
 }

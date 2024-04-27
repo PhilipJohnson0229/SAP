@@ -31,7 +31,6 @@ public class PlayerHoverState : PlayerFlyState
     public override void Exit()
     {
         base.Exit();
-        player.Rigid.useGravity = true;
     }
 
     public override void Update()
@@ -49,7 +48,17 @@ public class PlayerHoverState : PlayerFlyState
             player.Coli.FloorDis = 0.25f;
             stateMachine.ChangeState(player.SoarState);
         }
-        
+
+        if (Input.GetKeyUp(KeyCode.I))
+        {
+            stateMachine.ChangeState(player.PrimaryAirAttackState);
+        }
+
+        if (Input.GetKeyUp(KeyCode.H) && !player.dashed/*&& SkillManager.instance.dash.CanUseSkill()*/)
+        {
+            stateMachine.ChangeState(player.AirDashState);
+        }
+
         // Set fly related variables on the Animator Controller.
         player.Anim.SetBool(player.hoverBool, player.hover);
     }
