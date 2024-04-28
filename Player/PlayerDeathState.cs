@@ -41,9 +41,23 @@ public class PlayerDeathState : PlayerState
 
         if (player.RespawnTimer <= 0)
         {
-            player.RespawnPlayer();
+            RespawnPlayer();
 
             player.StateMachine.ChangeState(player.IdleState);
         }
+    }
+
+    public void RespawnPlayer()
+    {
+        //respawn the player in our last respawn point
+        Vector3 Pos = Vector3.zero;
+        if (player.LastRespawn)
+            Pos = player.LastRespawn.transform.position;
+        //reset our position
+        player.transform.position = Pos;
+        //turn off kinematic body
+        player.Rigid.isKinematic = false;
+        //set on ground again
+        player.StateMachine.ChangeState(player.IdleState);
     }
 }

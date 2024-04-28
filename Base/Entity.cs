@@ -1,7 +1,4 @@
-using System.Buffers;
 using System.Collections;
-using System.Collections.Generic;
-using System.Diagnostics.CodeAnalysis;
 using UnityEngine;
 
 public class Entity : MonoBehaviour
@@ -10,7 +7,7 @@ public class Entity : MonoBehaviour
     public Rigidbody rb { get; private set; }
     public Animator anim { get; private set; }
     public EntityFX fX { get; private set; }
-    public CustomGravity gravity { get; private set; }
+    //public CustomGravity gravity { get; private set; }
     public CharacterStats stats { get; private set; }
     public CapsuleCollider cd { get; private set; }
     #endregion
@@ -60,7 +57,7 @@ public class Entity : MonoBehaviour
         anim = GetComponentInChildren<Animator>();
         rb = GetComponent<Rigidbody>();
         fX = GetComponent<EntityFX>();
-        gravity = GetComponent<CustomGravity>();
+        //gravity = GetComponent<CustomGravity>();
         stats = GetComponent<CharacterStats>();
         cd = GetComponent<CapsuleCollider>();
     }
@@ -72,10 +69,6 @@ public class Entity : MonoBehaviour
 
     protected virtual void FixedUpdate() 
     {
-        if (!IsGroundDetected())
-        {
-            gravity.Tick();
-        }
        
     }
 
@@ -116,8 +109,8 @@ public class Entity : MonoBehaviour
             return;
 
         rb.velocity = new Vector3(xVelocity, yVelocity, 0);
-        FlipController(xVelocity);
     }
+
     public void SetZeroVelocity()
     {
         if (isKnocked)
@@ -127,63 +120,19 @@ public class Entity : MonoBehaviour
     }
     #endregion
 
-    #region Rotation
-
-    protected virtual void HandleRotation(float x)
-    {
-
-        //Track the current rotation so we can update it
-        Vector3 facing = playerModel.localEulerAngles;
-
-        //Rotate the player model according to the input
-        if (x != 0)
-        {
-            facing.y = x > 0 ? 0 : 180;
-            playerModel.localEulerAngles = facing;
-        }
-
-        if (facing.y == 0f)
-        {
-            facingLeft = false;
-            facingDir = 1;
-        }
-        else if (facing.y == 180f)
-        {
-            facingLeft = true;
-            facingDir = -1;
-        }
-    }
-
-    public void FlipController(float x)
-    {
-        HandleRotation(x);
-    }
-
-    //this will be for AI only
-    public virtual void Flip()
-    {
-        facingDir = facingDir * -1;
-        facingLeft = !facingLeft;
-        HandleRotation(facingDir);
-    }
-    #endregion
-
     public bool IsGroundDetected() => Physics.Raycast(groundCheck.position, Vector3.down, groundCheckDistance, whatIsGround);
 
     public bool IsWallDetected() => Physics.Raycast(wallCheck.position, wallCheck.forward, wallCheckDistance, whatIsGround);
 
     protected virtual void OnDrawGizmos()
     {
+        Vector3 Pos = groundCheck.position + (-transform.up * groundCheckDistance);
         Gizmos.color = Color.blue;
-        Gizmos.DrawLine(groundCheck.position, new Vector3(groundCheck.position.x,
-            groundCheck.position.y - groundCheckDistance));
+        Gizmos.DrawLine(groundCheck.position, Pos + (-transform.up * groundCheckDistance));
 
+        Vector3 Pos2 = wallCheck.position + (wallCheck.forward * wallCheckDistance);
         Gizmos.color = Color.yellow;
-        Gizmos.DrawLine(wallCheck.position, new Vector3(wallCheck.position.x + wallCheckDistance * facingDir,
-            wallCheck.position.y));
-
-        Gizmos.color = Color.red;
-        Gizmos.DrawWireSphere(attackCheck.position, attackCheckRadius);
+        Gizmos.DrawLine(wallCheck.position, Pos2 + (wallCheck.forward * wallCheckDistance));
     }
 
     public Transform GetPlayerModel()

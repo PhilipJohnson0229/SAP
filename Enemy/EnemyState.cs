@@ -2,11 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EnemyState : MonoBehaviour
+public class EnemyState
 {
     protected EnemyStateMachine stateMachine;
 
     protected Enemy enemyBase;
+    Enemy_Skeleton skeleton;
 
     protected Rigidbody rb;
 
@@ -16,12 +17,13 @@ public class EnemyState : MonoBehaviour
 
     protected float stateTimer;
 
-    public EnemyState(EnemyStateMachine stateMachine, Enemy enemyBase, string animBoolName)
+    public EnemyState(EnemyStateMachine stateMachine, Enemy enemyBase, string animBoolName, Enemy_Skeleton _enemy)
     {
         this.stateMachine = stateMachine;
         this.enemyBase = enemyBase;
         //this.triggerCalled = triggerCalled;
         this.animBoolName = animBoolName;
+        this.skeleton = _enemy;
     }
 
     public virtual void Enter()

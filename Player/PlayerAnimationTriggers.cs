@@ -16,16 +16,17 @@ public class PlayerAnimationTriggers : MonoBehaviour
     private void AttackTrigger()
     {
         //We will capture all colliders in one frame that are within the sphere
-       /* Collider[] colliders = Physics.OverlapSphere(player.attackCheck.position, player.attackCheckRadius);
+        Collider[] colliders = Physics.OverlapSphere(player.attackCheck.position, player.attackCheckRadius);
 
         foreach (var hit in colliders)
         {
-            if((hit.GetComponent<Enemy>() != null)){
+            if ((hit.GetComponent<Enemy>() != null))
+            {
                 EnemyStats _target = hit.GetComponent<EnemyStats>();
 
-                if(_target != null)
+                if (_target != null)
                 {
-                   player.stats.DoDamage(_target);
+                    player.stats.DoDamage(_target);
                 }
 
                 ItemData_Equipment weaponData = Inventory.instance.GetEquipment(EquipmentType.Weapon);
@@ -33,7 +34,7 @@ public class PlayerAnimationTriggers : MonoBehaviour
                 if (weaponData != null)
                     weaponData.Effect(_target.transform);
             }
-        }*/
+        }
     }
 
     public void Step()

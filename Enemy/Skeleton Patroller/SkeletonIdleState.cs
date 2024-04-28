@@ -19,15 +19,23 @@ public class SkeletonIdleState : SkeletonGroundedState
     public override void Exit()
     {
         base.Exit();
-        AudioManager.instance.PlaySFX(14, enemy.transform);
+        //AudioManager.instance.PlaySFX(14, enemy.transform);
     }
 
     public override void Update()
     {
         base.Update();
+
+        if(enemy.IsPlayerDetected())
+        {
+            stateMachine.ChangeState(enemy.skeletonBattleState);
+        }
+
         if(stateTimer < 0)
         {
             stateMachine.ChangeState(enemy.skeletonMoveState);
         }
+
+
     }
 }

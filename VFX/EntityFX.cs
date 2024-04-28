@@ -52,10 +52,11 @@ public class EntityFX : MonoBehaviour
     {
         float randomX = Random.Range(-1, 1);
         float randomY = Random.Range(1.5f, 3);
+        float randomZ = Random.Range(-1, 1);
 
-        Vector3 positionOffset = new Vector3(randomX, randomY, 0);
+        Vector3 positionOffset = new Vector3(randomX, randomY, randomZ);
 
-        GameObject newText = Instantiate(popUpTextPrefab, transform.position /*+ positionOffset*/, Quaternion.identity);
+        GameObject newText = Instantiate(popUpTextPrefab, transform.position + positionOffset, Quaternion.identity);
 
         newText.GetComponentInChildren<TextMeshProUGUI>().text = _text;
     }
@@ -117,23 +118,24 @@ public class EntityFX : MonoBehaviour
 
     private IEnumerator FlashFx()
     {
-        Color currentColor = Color.white;
+        /* Color currentColor = Color.white;
 
-        foreach (var renderer in mr)
-        {
-            renderer.material = hitMat;
-            currentColor = renderer.material.color;
-            renderer.material.color = Color.white;
-        }
+         foreach (var renderer in mr)
+         {
+             renderer.material = hitMat;
+             currentColor = renderer.material.color;
+             renderer.material.color = Color.white;
+         }
 
+         yield return new WaitForSeconds(flashDuration);
+
+         foreach (var renderer in mr)
+         {
+             renderer.material.color = currentColor;
+
+             renderer.material = originalMats.GetValueOrDefault(renderer);
+         }*/
         yield return new WaitForSeconds(flashDuration);
-
-        foreach (var renderer in mr)
-        {
-            renderer.material.color = currentColor;
-           
-            renderer.material = originalMats.GetValueOrDefault(renderer);
-        }
     }
 
     private void RedColorBlink()

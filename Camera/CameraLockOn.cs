@@ -51,12 +51,12 @@ public class CameraLockOn : MonoBehaviour
         yRotation = 0;
         bool currentZLock = false;
 
-        try { xRotation = Input.GetAxis("Camera X"); }
+        try { xRotation = Input.GetAxis("Mouse X"); }
         catch { xRotation = Input.GetAxis("Mouse X"); }
-        try { yRotation = Input.GetAxis("Camera Y"); }
+        try { yRotation = Input.GetAxis("Mouse Y"); }
         catch { yRotation = Input.GetAxis("Mouse Y"); }
         try { currentZLock = Input.GetButtonDown("ZLock"); }
-        catch { currentZLock = Input.GetKeyUp(KeyCode.L); }
+        catch { currentZLock = Input.GetButtonDown("Lock"); }
 
         switchToRightEnemy = Input.GetKeyUp(KeyCode.K);
         switchToLeftEnemy = Input.GetKeyUp(KeyCode.J);

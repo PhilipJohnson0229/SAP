@@ -1,5 +1,6 @@
-using System.Xml;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class Enemy_Skeleton : Enemy
 {
@@ -12,22 +13,29 @@ public class Enemy_Skeleton : Enemy
     public SkeletonDeadState skeletonDeadState { get; private set; }
     #endregion
 
+    [Header("Navigation")]
+    public NavMeshAgent navMeshAgent;
+    public List<Transform> waypoints;
+    public int currentWaypointIndex = 0;
+
     protected override void Awake()
     {
         base.Awake();
-
         skeletonIdleState = new SkeletonIdleState(stateMachine, this, "Idle", this);
         skeletonMoveState = new SkeletonMoveState(stateMachine, this, "Move", this);
         //Move is used for the battle state because this is where we approach the player
-        skeletonBattleState = new SkeletonBattleState(stateMachine, this, "Move", this);
+        skeletonBattleState = new SkeletonBattleState(stateMachine, this, "Battle", this);
         skeletonAttackState = new SkeletonAttackState(stateMachine, this, "Attack", this);
         skeletonStunState = new SkeletonStunnedState(stateMachine, this, "Stunned", this);
-        skeletonDeadState = new SkeletonDeadState(this, stateMachine, "Die", this);
+        skeletonDeadState = new SkeletonDeadState(stateMachine, this, "Die", this);
+
+        
     }
 
     protected override void Start()
     {
         base.Start();
+        navMeshAgent = GetComponent<NavMeshAgent>();
         stateMachine.Initialize(skeletonIdleState);
     }
 
@@ -35,6 +43,8 @@ public class Enemy_Skeleton : Enemy
     {
         base.Update();
         stateMachine.currentState.Update();
+
+        //Debug.Log(stateMachine.currentState);
     }
 
     public override bool CanBeStunned()

@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerAirDashState : PlayerFlyState
@@ -59,7 +58,6 @@ public class PlayerAirDashState : PlayerFlyState
         {
             player.Rigid.AddForce(player.transform.forward * player.dashSpeed, ForceMode.VelocityChange);
         }
-        //player.SetVelocity(dashDirection.x, dashDirection.y, dashDirection.z, player.dashSpeed);
     }
 
     private Vector3 GetDashDirection()

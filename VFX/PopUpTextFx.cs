@@ -26,7 +26,7 @@ public class PopUpTextFx : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        transform.position = Vector2.MoveTowards(transform.position, new Vector2(transform.position.x, transform.position.y + 1), speed * Time.deltaTime);
+        transform.position = Vector3.MoveTowards(transform.position, new Vector3(transform.position.x, transform.position.y + 1, transform.position.z), speed * Time.deltaTime);
         textTimer -= Time.deltaTime;
 
         if (textTimer < 0)

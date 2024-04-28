@@ -22,7 +22,7 @@ public class UICtrl : MonoBehaviour
 
     public void SetTime(float Time)
     {
-        if (!TimeTxt)
+       /* if (!TimeTxt)
             return;
 
         float Minutes = Mathf.FloorToInt(Time / 60);
@@ -30,14 +30,14 @@ public class UICtrl : MonoBehaviour
         float MilSeconds = Mathf.FloorToInt(Time * 1000f) % 1000;
         string Final = string.Format("{0:00}'{1:00}'{2:00}", Minutes, Seconds, MilSeconds);
 
-        TimeTxt.text = Final;
+        TimeTxt.text = Final;*/
     }
 
     public void SetScore(int Amt)
     {
-        if (!ScoreTxt)
+       /* if (!ScoreTxt)
             return;
 
-        ScoreTxt.text = Amt.ToString();
+        ScoreTxt.text = Amt.ToString();*/
     }
 }

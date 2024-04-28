@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerDashState : PlayerState
@@ -39,8 +38,6 @@ public class PlayerDashState : PlayerState
             stateMachine.ChangeState(player.WallRunState);
         }
 
-        //player.SetVelocity(MoveDir.x, MoveDir.y, MoveDir.z, player.dashSpeed);
-
         if (stateTimer < 0) 
         {
             stateMachine.ChangeState(player.IdleState);
@@ -59,7 +56,6 @@ public class PlayerDashState : PlayerState
         {
             player.Rigid.AddForce(player.transform.forward * player.dashSpeed, ForceMode.VelocityChange);
         }
-        //player.SetVelocity(dashDirection.x, dashDirection.y, dashDirection.z, player.dashSpeed);
     }
 
     private Vector3 GetDashDirection()

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class SkeletonMoveState : SkeletonGroundedState
 {
@@ -12,6 +13,7 @@ public class SkeletonMoveState : SkeletonGroundedState
     public override void Enter()
     {
         base.Enter();
+        SetDestinationToNextWaypoint();
     }
 
     public override void Exit()
@@ -23,11 +25,16 @@ public class SkeletonMoveState : SkeletonGroundedState
     {
         base.Update();
 
-        enemy.SetVelocity(enemy.moveSpeed * enemy.facingDir, rb.velocity.y);
+        // Check if enemy has reached current waypoint
+        if (enemy.navMeshAgent.remainingDistance < enemy.navMeshAgent.stoppingDistance)
+        {
+            enemy.stateMachine.ChangeState(enemy.skeletonIdleState);
+            // Move to the next waypoint
+        }
 
+        // Check for obstacles or other conditions to trigger state changes
         if (enemy.IsWallDetected() || !enemy.IsGroundDetected())
         {
-            enemy.Flip();
             enemy.stateMachine.ChangeState(enemy.skeletonIdleState);
         }
     }

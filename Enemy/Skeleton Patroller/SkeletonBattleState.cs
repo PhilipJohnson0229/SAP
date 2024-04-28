@@ -2,12 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class SkeletonBattleState : EnemyState
+public class SkeletonBattleState : SkeletonGroundedState
 {
     private Transform player;
     private Enemy_Skeleton enemy;
     private int moveDir;
-    public SkeletonBattleState(EnemyStateMachine stateMachine, Enemy enemyBase, string animBoolName, Enemy_Skeleton _enemy) : base(stateMachine, enemyBase, animBoolName)
+    public SkeletonBattleState(EnemyStateMachine stateMachine, Enemy enemyBase, string animBoolName, Enemy_Skeleton _enemy) : base(stateMachine, enemyBase, animBoolName, _enemy)
     {
         enemy = _enemy;
     }
@@ -15,10 +15,16 @@ public class SkeletonBattleState : EnemyState
     public override void Enter()
     {
         base.Enter();
+        stateTimer = enemy.battleTime;
         player = PlayerManager.instance.player.transform;
+        
 
-        if (player.GetComponent<PlayerStats>().isDead)
-            stateMachine.ChangeState(enemy.skeletonMoveState);
+        /*if (player.GetComponent<PlayerStats>().isDead)
+            stateMachine.ChangeState(enemy.skeletonMoveState);*/
+
+        enemy.navMeshAgent.isStopped = true;
+
+        RotateToFacePlayer();
     }
 
     public override void Exit()
@@ -34,29 +40,12 @@ public class SkeletonBattleState : EnemyState
         {
             stateTimer = enemy.battleTime;
 
-            if ((enemy.transform.position.x - player.position.x) < enemy.attackDistance ) 
-            {
-                if (CanAttack())
-                    stateMachine.ChangeState(enemy.skeletonAttackState);
-            }
+            if (CanAttack())
+                stateMachine.ChangeState(enemy.skeletonAttackState);
         }
-        else
+        else if(stateTimer < 0)
         {
-            if ((stateTimer < 0 || Vector3.Distance(player.transform.position, enemy.transform.position) > 7)/* && !enemy.IsPlayerDetected()*/)
-            {
-                stateMachine.ChangeState(enemy.skeletonIdleState);
-                //enemy.SetVelocity(enemy.moveSpeed * moveDir, rb.velocity.y);
-            }
-                
-        }
-
-        if (player.position.x > enemy.transform.position.x)
-        {
-            moveDir = 1;
-        }
-        else if (player.position.x < enemy.transform.position.x)
-        {
-            moveDir = -1;
+            stateMachine.ChangeState(enemy.skeletonIdleState);
         }
     }
 
@@ -71,4 +60,14 @@ public class SkeletonBattleState : EnemyState
 
         return false;
     }
+
+    private void RotateToFacePlayer()
+    {
+        Vector3 rotation = Quaternion.LookRotation(player.transform.position - enemy.transform.position).eulerAngles;
+        rotation.x = 0f;
+
+        enemy.transform.rotation = Quaternion.Euler(rotation);
+    }
+
+
 }

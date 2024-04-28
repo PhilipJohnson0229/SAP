@@ -1,26 +1,21 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Runtime.InteropServices.WindowsRuntime;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Playables;
 
 public class UI : MonoBehaviour, ISaveManager
 {
 
     [Header("End screen")]
-    [SerializeField] private UI_FadeScreen fadeScreen;
-    [SerializeField] private GameObject endText;
-    [SerializeField] private GameObject restartButton;
+    public UI_FadeScreen fadeScreen;
+    public GameObject endText;
+    public GameObject restartButton;
     [Space]
 
-    [SerializeField] private GameObject charcaterUI;
-    [SerializeField] private GameObject skillTreeUI;
-    [SerializeField] private GameObject craftUI;
-    [SerializeField] private GameObject optionsUI;
-    [SerializeField] private GameObject inGameUI;
-
-
+    public GameObject charcaterUI;
+    public GameObject skillTreeUI;
+    public GameObject craftUI;
+    public GameObject optionsUI;
+    public GameObject inGameUI;
 
     public UI_SkillToolTip skillToolTip;
     public UI_ItemTooltip itemToolTip;
@@ -29,7 +24,7 @@ public class UI : MonoBehaviour, ISaveManager
 
     [SerializeField] private UI_VolumeSlider[] volumeSettings;
 
-    private void Awake()
+    void Awake()
     {
         SwitchTo(skillTreeUI); // we need this to assign events on skill tree slots before we asssign events on skill scripts
         fadeScreen.gameObject.SetActive(true);
@@ -83,7 +78,7 @@ public class UI : MonoBehaviour, ISaveManager
 
         if (_menu != null)
         {
-            AudioManager.instance.PlaySFX(7, null);
+            //AudioManager.instance.PlaySFX(7, null);
             _menu.SetActive(true);
         }
 

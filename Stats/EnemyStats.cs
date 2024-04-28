@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using static CartoonHeroes.SetCharacter;
 
 public class EnemyStats : CharacterStats
 {

@@ -83,6 +83,5 @@ public class PlayerPrimaryAttackState : PlayerState
         // Rotate the player to face the enemy
         Quaternion targetRotation = Quaternion.LookRotation(directionToEnemy);
         player.transform.rotation = Quaternion.Slerp(player.transform.rotation, targetRotation, 100);
-        Debug.Log(directionToEnemy);
     }
 }

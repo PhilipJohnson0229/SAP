@@ -1,15 +1,10 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
-using Unity.IO.LowLevel.Unsafe;
-using Unity.VisualScripting;
-using UnityEditor.AnimatedValues;
-using UnityEditorInternal;
 using UnityEngine;
 using UnityEngine.UI;
-using static CameraFlight;
-using static UnityEditor.VersionControl.Asset;
 
-public class Player : MonoBehaviour
+
+public class Player : Entity
 {
     #region States
     public PlayerStateMachine StateMachine { get; private set; }
@@ -43,6 +38,7 @@ public class Player : MonoBehaviour
     public PlayerVisual Visual { get; private set; }
     public Rigidbody Rigid { get; private set; }
     public SkillManager skill { get; private set; }
+    public PlayerStats stats { get; private set; }
     public Afterimage_Controller aiController;
     #endregion
 
@@ -75,6 +71,13 @@ public class Player : MonoBehaviour
     public float SpeedCheckTime; //actual timer
     public Vector3 LastPosition; //the last position we were at
     public float DistanceNeeded; //the distance needed for are player to move
+
+    [Header("Attack details")]
+    public Vector3[] attackMovement;
+    public Vector3[] airAttackMovement;
+    public float[] attackSpeeds;
+    public float[] airAttackSpeeds;
+    public float counterAttackDuration = .2f;
 
     [Header("Turning")]
     public float TurnSpeed; //how fast we turn when on the ground
@@ -142,7 +145,7 @@ public class Player : MonoBehaviour
     public float SpeedLimitBeforeCrash; //how fast we have to be going to crash
     public float StunPushBack;  //how much we are pushed back
     public float StunnedTime; //how long we are stunned for
-    private float StunTimer; //the in use stun timer
+    public float StunTimer; //the in use stun timer
 
     [Header("Hovering")]
     public float hoverSpeed = 4.0f; // Default flying speed.
@@ -171,12 +174,6 @@ public class Player : MonoBehaviour
     public float FlyingLowerLimit = -6f; //how much we fly down before a boost
     public float FlyingUpperLimit = 4f; //how much we fly up before a boost;
     public float GlideTime = 10f; //how long we glide for when not flying before we start to fall
-
-    [Header("Attack details")]
-    public Vector3[] attackMovement;
-    public float[] attackSpeeds;
-    public Vector3[] airAttackMovement;
-    public float[] airAttackSpeeds;
 
     [Header("Visuals")]
     public Transform HipsPos; //where our characters hips are
@@ -222,14 +219,17 @@ public class Player : MonoBehaviour
     }
 
     // Start is called before the first frame update
-    void Start()
+    protected override void Start()
     {
+        base.Start();
+
         Anim = GetComponentInChildren<Animator>();
         Coli = GetComponent<PlayerCollision>();
         fX = GetComponent<PlayerFX>();
         Rigid = GetComponent<Rigidbody>();
         Stats = GetComponent<PlayerStats>();
         Visual = GetComponent<PlayerVisual>();
+        stats = GetComponent<PlayerStats>();
 
         hoverBool = Animator.StringToHash("Fly");
         StateMachine.Initialize(IdleState);
@@ -242,7 +242,7 @@ public class Player : MonoBehaviour
         StateMachine.currentState.Update();
         AnimCtrl();
         //CheckForDashInput();
-        debugTest.text = "Current State: " + StateMachine.currentState;
+        debugTest.text = "Invincible: " + stats.isInvincible;
     }
 
     public void AnimCtrl()
@@ -482,38 +482,6 @@ public class Player : MonoBehaviour
         //Anim.SetFloat("XInput", XAnimFloat);
     }
 
-    //stun our character
-    public void Stunned(Vector3 PushDirection)
-    {
-        Debug.Log("Stunned");
-        /*if (Anim)
-            Anim.SetBool("Stunned", true);*/
-
-        StunTimer = StunnedTime;
-
-        //set physics
-        ActSpeed = 0f;
-        Rigid.velocity = Vector3.zero;
-        Rigid.AddForce(PushDirection * StunPushBack, ForceMode.Impulse);
-        DownwardDirection = Vector3.up;
-        //CurrentState = PlayerStates.Stunned;
-        StateMachine.ChangeState(AirState);
-    }
-
-    public void RespawnPlayer()
-    {
-        //respawn the player in our last respawn point
-        Vector3 Pos = Vector3.zero;
-        if (LastRespawn)
-            Pos = LastRespawn.transform.position;
-        //reset our position
-        transform.position = Pos;
-        //turn off kinematic body
-        Rigid.isKinematic = false;
-        //set on ground again
-        StateMachine.ChangeState(IdleState);
-    }
-
     public void CheckPointSet(RespawnPoint NewPoint)
     {
         //set last point as inactive (if there is one
@@ -522,6 +490,12 @@ public class Player : MonoBehaviour
         //set our new respawn point
         LastRespawn = NewPoint;
     }
+
+    protected override void SetupZeroKnockbackPower()
+    {
+        knockbackPower = new Vector3(0, 0,0);
+    }
+
 
     public void AnimationTrigger() => StateMachine.currentState.AnimationFinishTrigger();
 

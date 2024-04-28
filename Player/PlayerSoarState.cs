@@ -1,8 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Drawing;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class PlayerSoarState : PlayerFlyState
 {
@@ -19,7 +17,6 @@ public class PlayerSoarState : PlayerFlyState
         player.Cam.transform.parent = player.transform;
         player.Cam.gameObject.SetActive(false);
         player.CamFol.gameObject.SetActive(true);
-        //player.flightCam.gameObject.SetActive(true);
         //set animation 
         player.FlyingTimer = player.GlideTime;
         player.ActGravAmt = 0f; //our gravity is returned to the flying amount
@@ -62,7 +59,7 @@ public class PlayerSoarState : PlayerFlyState
             {
                 Debug.Log("Attempting to stun");
                 //stun character
-                player.Stunned(-player.transform.forward);
+                Stunned(-player.transform.forward);
                 return;
             }
         }
@@ -150,7 +147,7 @@ public class PlayerSoarState : PlayerFlyState
         else
         {
             //flying effects 
-            //player.Visual.FlyingFxTimer(delta);
+            player.Visual.FlyingFxTimer(Del);
         }
 
         HandleVelocity(Del, Spd, FlyAccel, YAmt);
@@ -289,5 +286,23 @@ public class PlayerSoarState : PlayerFlyState
     {
         Quaternion SlerpRot = Quaternion.LookRotation(player.Rigid.velocity.normalized);
         player.transform.rotation = Quaternion.Slerp(player.transform.rotation, SlerpRot, spd * d);
+    }
+
+    //stun our character
+    public void Stunned(Vector3 PushDirection)
+    {
+        Debug.Log("Stunned");
+        /*if (Anim)
+            Anim.SetBool("Stunned", true);*/
+
+        player.StunTimer = player.StunnedTime;
+
+        //set physics
+        player.ActSpeed = 0f;
+        player.Rigid.velocity = Vector3.zero;
+        player.Rigid.AddForce(PushDirection * player.StunPushBack, ForceMode.Impulse);
+        player.DownwardDirection = Vector3.up;
+        //we will create a stunned state for this
+        player.StateMachine.ChangeState(player.AirState);
     }
 }

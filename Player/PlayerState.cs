@@ -1,8 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class PlayerState
 {
@@ -42,8 +40,8 @@ public class PlayerState
     {
         stateTimer -= Time.deltaTime;
 
-        xInput = Input.GetAxisRaw("Horizontal");
-        yInput = Input.GetAxisRaw("Vertical");
+        xInput = Input.GetAxis("Horizontal");
+        yInput = Input.GetAxis("Vertical");
 
         MoveDir = (player.Cam.transform.forward * yInput) + (player.Cam.transform.right * xInput);
 
@@ -56,15 +54,17 @@ public class PlayerState
                 player.dashed = false;
             }
         }
+        InputMagnitude = new Vector3(xInput, yInput, 0).normalized.magnitude;
+        //player.debugTest.text = "Input Magnitude: " + InputMagnitude;
     }
 
     public virtual void FixedUpdate()
     {
-        float horInput = Input.GetAxis("Horizontal");
-        float verInput = Input.GetAxis("Vertical");
+       /* float horInput = Input.GetAxis("Horizontal");
+        float verInput = Input.GetAxis("Vertical");*/
 
         Del = Time.deltaTime;
-        InputMagnitude = new Vector2(horInput, verInput).normalized.magnitude;
+        
     }
     
     public virtual void Exit()
