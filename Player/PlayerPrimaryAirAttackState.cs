@@ -18,7 +18,7 @@ public class PlayerPrimaryAirAttackState : PlayerFlyState
 
         //AudioManager.instance.PlaySFX(2, null); // attack sound effect
 
-        player.Rigid.velocity = Vector3.zero;
+        player.SetZeroVelocity();
 
         if (player.Cam.enemy != null)
         {
@@ -36,7 +36,7 @@ public class PlayerPrimaryAirAttackState : PlayerFlyState
         player.Anim.SetInteger("ComboCounter", comboCounter);
 
 
-        player.SetVelocity(
+        player.SetAttackVelocity(
             player.airAttackMovement[comboCounter].x,
             player.airAttackMovement[comboCounter].y,
             player.airAttackMovement[comboCounter].z,

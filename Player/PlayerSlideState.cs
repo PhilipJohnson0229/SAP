@@ -11,6 +11,7 @@ public class PlayerSlideState : PlayerState
     public override void Enter()
     {
         base.Enter();
+        stateTimer = player.SlideTime;
     }
 
     public override void Exit() 

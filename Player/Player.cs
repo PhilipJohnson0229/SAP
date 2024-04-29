@@ -9,7 +9,6 @@ public class Player : Entity
     #region States
     public PlayerStateMachine StateMachine { get; private set; }
     public PlayerIdleState IdleState { get; private set; }
-    public PlayerGroundedState GroundedState { get; private set; }
     public PlayerMoveState MoveState { get; private set; }
     public PlayerAirState AirState { get; private set; }
     public PlayerGrabLedgeState GrabLedgeState { get; private set; }
@@ -26,28 +25,23 @@ public class Player : Entity
     public PlayerPrimaryAirAttackState PrimaryAirAttackState { get; private set; }
     public PlayerAirDashState AirDashState { get; private set; }
     public PlayerDashState DashState { get; private set; }
+    public PlayerFallingDashState FallingDashState { get; private set; }
     #endregion
 
     #region Major Components
-    public Animator Anim { get; private set; }
-    public CameraLockOn Cam;
-    public CameraFlight CamFol;
     public PlayerCollision Coli { get; private set; }
     public PlayerFX fX { get; private set; }
-    public PlayerStats Stats { get; private set; }
     public PlayerVisual Visual { get; private set; }
-    public Rigidbody Rigid { get; private set; }
-    public SkillManager skill { get; private set; }
-    public PlayerStats stats { get; private set; }
-    public Afterimage_Controller aiController;
+    public SkillManager Skill { get; private set; }
+    public CameraLockOn Cam;
+    public CameraFlight CamFol;
     #endregion
 
     #region Varaibles
     [Header("Physics")]
     public float MaxSpeed; //how fast we run forward
-    public float SpeedClamp;//how fast we can possibly be
-    [Range(0, 1)]
-    public float InAirControl; //how much control you have over your movement direction when in air
+    public float SpeedClamp; //how fast we can possibly be
+    [Range(0, 1)] public float InAirControl; //how much control you have over your movement direction when in air
     public Transform CamY; //reference to our camera axis
     public float ActSpeed; //how much speed is applied to the rigidbody
     public float Acceleration; //how fast we build speed
@@ -105,10 +99,11 @@ public class Player : Entity
     public float dashDuration;
     public float dashSpeed;
     private float defaultDashSpeed;
+    public Vector3 fallingDashOffset;
     public float dashCooldown;
     public float dashUsageTimer;
     public bool dashed;
-    public Vector3 dashDir { get; private set; }
+    public int fallingDashCount;
 
     [Header("Crouching")]
     public float CrouchSpeed = 10; //how fast we move when crouching
@@ -195,8 +190,9 @@ public class Player : Entity
     public Vector3 lastDirection;
     #endregion
 
-    private void Awake()
+    protected override void Awake()
     {
+        base.Awake();
         //initialize states
         StateMachine = new PlayerStateMachine();
         IdleState = new PlayerIdleState(this, StateMachine, "Idle");
@@ -216,6 +212,7 @@ public class Player : Entity
         PrimaryAirAttackState = new PlayerPrimaryAirAttackState(this, StateMachine, "AirAttack");
         AirDashState = new PlayerAirDashState(this, StateMachine, "AirDash");
         DashState = new PlayerDashState(this, StateMachine, "Dash");
+        FallingDashState = new PlayerFallingDashState(this, StateMachine, "Jump");
     }
 
     // Start is called before the first frame update
@@ -223,29 +220,25 @@ public class Player : Entity
     {
         base.Start();
 
-        Anim = GetComponentInChildren<Animator>();
         Coli = GetComponent<PlayerCollision>();
         fX = GetComponent<PlayerFX>();
-        Rigid = GetComponent<Rigidbody>();
-        Stats = GetComponent<PlayerStats>();
         Visual = GetComponent<PlayerVisual>();
-        stats = GetComponent<PlayerStats>();
-
         hoverBool = Animator.StringToHash("Fly");
         StateMachine.Initialize(IdleState);
-        skill = FindObjectOfType<SkillManager>();
+        Skill = FindObjectOfType<SkillManager>();
     }
 
     // Update is called once per frame
-    void Update()
+    protected override void Update()
     {
+        base.Update();
         StateMachine.currentState.Update();
-        AnimCtrl();
-        //CheckForDashInput();
-        debugTest.text = "Invincible: " + stats.isInvincible;
+        PlayerAnimControl();
+
+        debugTest.text = "Current State: " + StateMachine.currentState;
     }
 
-    public void AnimCtrl()
+    public void PlayerAnimControl()
     {      
         Anim.SetBool("Crouching", Crouch);
 
@@ -256,34 +249,10 @@ public class Player : Entity
         Anim.SetFloat("Speed", ActSpeed);
     }
 
-    private void FixedUpdate()
+    protected override void FixedUpdate()
     {
+        base.FixedUpdate();
         StateMachine.currentState.FixedUpdate();
-    }
-
-    public void SetVelocity(float xVelocity, float yVelocity, float zVelocity, float speed)
-    {
-        /*if (isKnocked)
-            return;*/
-        // Get the dash direction based on player's forward vector
-        Vector3 offset = new Vector3(xVelocity, yVelocity, zVelocity);
-
-        // Transform the local direction to world space
-        Vector3 worldDirection = transform.TransformDirection(offset);
-
-        // Set velocity based on dash direction
-        // Apply velocity using AddForce
-        Rigid.AddForce(worldDirection.normalized * speed, ForceMode.VelocityChange);
-
-    }
-
-    void SpeedBoost(float Amt)
-    {
-        //add to our speed
-        ActSpeed += Amt;
-        //stop crouching if we are
-        if(Crouch)
-            StopCrouching();
     }
 
     public void BounceForce(float Amt, Vector3 Dir)
@@ -374,7 +343,6 @@ public class Player : Entity
         return WallCol;
     }
 
-    //TODO addd this to the beginning of the LedgeGrab state.
     //we use the Coli component to check for the ledge
     public void LedgeGrab(Vector3 Ledge)
     {
@@ -402,16 +370,6 @@ public class Player : Entity
     {
         Crouch = false;
     }   
-
-    //increase our fov at high speed and reduce it at low speed
-    public void HandleFov(float Del)
-    {
-        //get our velocity magniture
-        //float mag = new Vector2(Rigid.velocity.x, Rigid.velocity.z).magnitude;
-        //send to cam
-        //Cam.FovHandle(Del, ActSpeed);
-        //Cam.SetFOV(120);
-    }
 
     //slide our character forwards
     public void SlideSelf()

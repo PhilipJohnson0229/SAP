@@ -31,12 +31,6 @@ public class PlayerDashState : PlayerState
     public override void Update()
     {
         base.Update();
-        //Debug.Log("Dash State" + stateTimer);
-        if (player.Coli.CheckFloor(-Vector3.up) != Vector3.zero && 
-            player.Coli.CheckWall(MoveDir) != Vector3.zero)
-        {
-            stateMachine.ChangeState(player.WallRunState);
-        }
 
         if (stateTimer < 0) 
         {
@@ -44,7 +38,7 @@ public class PlayerDashState : PlayerState
         }
 
         //the after image controller you we just made
-        player.aiController.SpawnAfterimage();
+        player.Visual.SpawnAfterimage();
     }
 
     public override void FixedUpdate()
@@ -55,22 +49,6 @@ public class PlayerDashState : PlayerState
         if(stateTimer > 0)
         {
             player.Rigid.AddForce(player.transform.forward * player.dashSpeed, ForceMode.VelocityChange);
-        }
-    }
-
-    private Vector3 GetDashDirection()
-    {
-
-        // If there is directional input, dash in that direction
-        if (InputMagnitude != 0)
-        {
-            Vector3 inputDirection = new Vector3(xInput, 0f, yInput).normalized;
-            return inputDirection;
-        }
-        // If no input, dash in the forward vector
-        else
-        {
-            return player.transform.forward;
         }
     }
 }

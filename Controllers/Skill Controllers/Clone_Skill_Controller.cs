@@ -82,7 +82,7 @@ public class Clone_Skill_Controller : MonoBehaviour
 
                 playerStats.CloneDoDamage(enemyStats, attackMultiplier);
 
-                if (player.skill.clone.canApplyOnHitEffect)
+                if (player.Skill.clone.canApplyOnHitEffect)
                 {
                     ItemData_Equipment weaponData = Inventory.instance.GetEquipment(EquipmentType.Weapon);
 

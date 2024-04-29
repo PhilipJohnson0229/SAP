@@ -7,10 +7,10 @@ public class UICtrl : MonoBehaviour
 {
     [Header("Accel")]
     public Text AccelerationTxt;
-    [Header("Time")]
+    /*[Header("Time")]
     public Text TimeTxt;
     [Header("Score")]
-    public Text ScoreTxt;
+    public Text ScoreTxt;*/
 
     public void SetAcceleration(float Amt)
     {

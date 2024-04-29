@@ -141,11 +141,7 @@ public class CharacterStats : MonoBehaviour
             return;
 
         //temp fix.  we need to figure out how to incorporate entity into player
-        if (!_targetStats.GetComponent<Player>())
-        {
-            _targetStats.GetComponent<Entity>().SetupKnockbackDir(transform);
-        }
-        //_targetStats.GetComponent<Entity>().SetupKnockbackDir(transform);
+        _targetStats.GetComponent<Entity>().SetupKnockbackDir(transform);
 
         int totalDamage = damage.GetValue() + strength.GetValue();
 

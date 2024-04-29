@@ -55,7 +55,7 @@ public class Enemy : Entity
     public override void SlowEntityBy(float _slowPercentage, float _slowDuration)
     {
         moveSpeed = moveSpeed * (1 - _slowPercentage);
-        anim.speed = anim.speed * (1 - _slowPercentage);
+        Anim.speed = Anim.speed * (1 - _slowPercentage);
 
         Invoke("ReturnDefaultSpeed", _slowDuration);
     }
@@ -72,13 +72,13 @@ public class Enemy : Entity
         if (_timeFrozen)
         {
             moveSpeed = 0;
-            anim.speed = 0;
+            Anim.speed = 0;
             Debug.Log("Time frozen");
         }
         else
         {
             moveSpeed = defaultMoveSpeed;
-            anim.speed = 1;
+            Anim.speed = 1;
             Debug.Log("Time frozen");
         }
 

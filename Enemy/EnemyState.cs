@@ -29,14 +29,14 @@ public class EnemyState
     public virtual void Enter()
     {
         triggerCalled = false;
-        rb = enemyBase.rb;
-        enemyBase.anim.SetBool(animBoolName, true);
+        rb = enemyBase.Rigid;
+        enemyBase.Anim.SetBool(animBoolName, true);
     }
 
     public virtual void Exit()
     {
         //Debug.Log("Setting " + animBoolName + " to false");
-        enemyBase.anim.SetBool(animBoolName, false);
+        enemyBase.Anim.SetBool(animBoolName, false);
         enemyBase.AssignLastAnimName(animBoolName);
     }
 

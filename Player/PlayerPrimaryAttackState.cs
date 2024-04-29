@@ -18,8 +18,8 @@ public class PlayerPrimaryAttackState : PlayerState
 
         //AudioManager.instance.PlaySFX(2, null); // attack sound effect
 
-        player.Rigid.velocity = Vector3.zero;
-        
+        player.SetZeroVelocity();
+
         if (player.Cam.enemy != null)
         {
             float distance = Vector3.Distance(player.transform.position, player.Cam.enemy.position);
@@ -36,7 +36,7 @@ public class PlayerPrimaryAttackState : PlayerState
         player.Anim.SetInteger("ComboCounter", comboCounter);
 
 
-        player.SetVelocity(
+        player.SetAttackVelocity(
             player.attackMovement[comboCounter].x , 
             player.attackMovement[comboCounter].y, 
             player.attackMovement[comboCounter].z, 

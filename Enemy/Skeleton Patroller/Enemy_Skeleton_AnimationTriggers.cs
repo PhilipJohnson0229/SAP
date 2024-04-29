@@ -24,7 +24,7 @@ public class Enemy_Skeleton_AnimationTriggers : MonoBehaviour
 
                 if (_target != null)
                 {
-                    enemy.stats.DoDamage(_target);
+                    enemy.Stats.DoDamage(_target);
                 }
             }
         }

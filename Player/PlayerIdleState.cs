@@ -14,6 +14,7 @@ public class PlayerIdleState : PlayerGroundedState
         player.soar = false;
         player.Rigid.velocity = Vector3.zero;
         player.Coli.Col.material.dynamicFriction = 1f;
+        player.fallingDashCount = 0;
     }
 
     public override void Exit()

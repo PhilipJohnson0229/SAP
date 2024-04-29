@@ -20,8 +20,12 @@ public class PlayerAirState : PlayerState
             player.StopCrouching(); //cannot crouch in airosh
 
         //remove any extra downwards momentum
-        Vector3 VelAmt = new Vector3(player.Rigid.velocity.x, 0, player.Rigid.velocity.z);
-        player.Rigid.velocity = VelAmt;
+        if(!player.dashed)
+        {
+            Vector3 VelAmt = new Vector3(player.Rigid.velocity.x, 0, player.Rigid.velocity.z);
+            player.Rigid.velocity = VelAmt;
+        }
+        
 
         player.OnGroundTimer = 0; //remove the on ground timer
         player.Rigid.useGravity = true;
@@ -80,6 +84,11 @@ public class PlayerAirState : PlayerState
         {
             stateMachine.ChangeState(player.HoverState);
         }
+
+        if (Input.GetKeyUp(KeyCode.H) && player.fallingDashCount == 0/*&& SkillManager.instance.dash.CanUseSkill()*/)
+        {
+            stateMachine.ChangeState(player.FallingDashState);
+        }
     }
 
     public override void FixedUpdate()
@@ -109,14 +118,15 @@ public class PlayerAirState : PlayerState
             TargetSpd = TargetSpd * DistanceCheck;
         }
 
-        //Move our speed Slowly
-        player.LerpSpeed(InputMagnitude, Del, TargetSpd, 0);
-
-        //move player
-        InAirMovement(MoveDir, InputMagnitude, Del, player.InAirControl);
-
         //turn our player with the in air modifier
-        TurnPlayer(MoveDir, Del, player.TurnSpeedInAir, Vector3.up);
+        if (!player.dashed)
+        {
+            //Move our speed Slowly
+            player.LerpSpeed(InputMagnitude, Del, TargetSpd, 0);
+            //move player
+            InAirMovement(MoveDir, InputMagnitude, Del, player.InAirControl);
+            TurnPlayer(MoveDir, Del, player.TurnSpeedInAir, Vector3.up);
+        }
     }
 
     public void InAirMovement(Vector3 Dir, float InputAmt, float D, float Ctrl) //direction to move, input of axis, delta, control over velocity
