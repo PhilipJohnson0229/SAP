@@ -26,15 +26,15 @@ public class PlayerIdleState : PlayerGroundedState
     {
         base.Update();
 
-        /* if (xInput == player.facingDir && player.IsWallDetected())
-         {
-             return;
-         }*/
-
         //Handle movement
         if (InputMagnitude == 1)
         {
             stateMachine.ChangeState(player.MoveState);
+        }
+
+        if (Input.GetKeyUp(KeyCode.I))
+        {
+            stateMachine.ChangeState(player.PrimaryAttackState);
         }
 
     }

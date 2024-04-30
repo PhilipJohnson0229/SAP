@@ -14,7 +14,6 @@ public class UI_VolumeSlider : MonoBehaviour
 
     public void SliderValue(float _value)
     {
-        Debug.Log("Trying to set volume to " + slider.value);
         audioMixer.SetFloat(parametr, Mathf.Log10(_value) * multiplier);
        
     }

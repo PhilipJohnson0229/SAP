@@ -16,7 +16,7 @@ public class PlayerPrimaryAttackState : PlayerState
     {
         base.Enter();
 
-        //AudioManager.instance.PlaySFX(2, null); // attack sound effect
+        AudioManager.instance.PlaySFX(2, null); // attack sound effect
 
         player.SetZeroVelocity();
 
@@ -28,13 +28,11 @@ public class PlayerPrimaryAttackState : PlayerState
                 RotateToEnemy();
             }
         }
-       
         
         if (comboCounter > 2 || Time.time >= lastTimeAttacked + comboWindow)
             comboCounter = 0;
 
         player.Anim.SetInteger("ComboCounter", comboCounter);
-
 
         player.SetAttackVelocity(
             player.attackMovement[comboCounter].x , 

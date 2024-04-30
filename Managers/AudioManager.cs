@@ -12,7 +12,7 @@ public class AudioManager : MonoBehaviour
 
 
     public bool playBgm;
-    private int bgmIndex;
+    public int bgmIndex;
 
     private bool canPlaySFX;
     private void Awake()

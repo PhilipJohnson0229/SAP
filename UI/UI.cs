@@ -78,7 +78,7 @@ public class UI : MonoBehaviour, ISaveManager
 
         if (_menu != null)
         {
-            //AudioManager.instance.PlaySFX(7, null);
+            AudioManager.instance.PlaySFX(7, null);
             _menu.SetActive(true);
         }
 

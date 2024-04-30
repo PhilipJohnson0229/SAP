@@ -16,7 +16,7 @@ public class PlayerPrimaryAirAttackState : PlayerFlyState
     {
         base.Enter();
 
-        //AudioManager.instance.PlaySFX(2, null); // attack sound effect
+        AudioManager.instance.PlaySFX(2, null); // attack sound effect
 
         player.SetZeroVelocity();
 
@@ -29,12 +29,10 @@ public class PlayerPrimaryAirAttackState : PlayerFlyState
             }
         }
 
-
         if (comboCounter > 2 || Time.time >= lastTimeAttacked + comboWindow)
             comboCounter = 0;
 
         player.Anim.SetInteger("ComboCounter", comboCounter);
-
 
         player.SetAttackVelocity(
             player.airAttackMovement[comboCounter].x,
@@ -44,7 +42,6 @@ public class PlayerPrimaryAirAttackState : PlayerFlyState
 
         stateTimer = .1f;
     }
-
 
     public override void Exit()
     {

@@ -52,12 +52,6 @@ public class PlayerGroundedState : PlayerState
             }
         }
 
-
-        if (Input.GetKeyUp(KeyCode.I))
-        {
-            stateMachine.ChangeState(player.PrimaryAttackState);
-        }
-
         if (Input.GetKeyUp(KeyCode.H) && !player.dashed/*&& SkillManager.instance.dash.CanUseSkill()*/)
         {
             stateMachine.ChangeState(player.DashState);

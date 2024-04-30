@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class Entity : MonoBehaviour
 {
@@ -10,6 +11,7 @@ public class Entity : MonoBehaviour
     //public CustomGravity gravity { get; private set; }
     public CharacterStats Stats { get; private set; }
     public CapsuleCollider cd { get; private set; }
+    public NavMeshAgent Nav { get; private set; }
     #endregion
 
     [Header("Collision Checks")]
@@ -34,8 +36,9 @@ public class Entity : MonoBehaviour
     [SerializeField] protected Vector3 knockbackPower = new Vector3(7, 12, 0);
     [SerializeField] protected Vector3 knockbackOffset = new Vector3(.5f, 2, 0);
     [SerializeField] protected float knockbackDuration = .07f;
-    protected bool isKnocked;
-    public int knockbackDir { get; private set; }
+    [SerializeField] protected bool isKnocked;
+
+    public Vector3 knockbackDir;
 
     protected virtual void Awake()
     {
@@ -46,6 +49,7 @@ public class Entity : MonoBehaviour
         Anim = GetComponentInChildren<Animator>();
         Rigid = GetComponent<Rigidbody>();
         Fx = GetComponent<EntityFX>();
+        Nav = GetComponent<NavMeshAgent>();
         //gravity = GetComponent<CustomGravity>();
         Stats = GetComponent<CharacterStats>();
         cd = GetComponent<CapsuleCollider>();
@@ -71,33 +75,54 @@ public class Entity : MonoBehaviour
         Anim.speed = 1;
     }
 
-
     public virtual void DamageImpact() => StartCoroutine("HitKnockback");
 
     public virtual void SetupKnockbackDir(Transform _damageDirection)
     {
-        if (_damageDirection.position.x > transform.position.x)
-            knockbackDir = -1;
-        else if (_damageDirection.position.x < transform.position.x)
-            knockbackDir = 1;
+        // Calculate the direction from the entity to the damage source
+        Vector3 directionToDamageSource = (_damageDirection.position - transform.position).normalized;
+
+        // Set the knockback direction to be opposite of the direction to the damage source
+        knockbackDir = -directionToDamageSource;
     }
 
-    public void SetupKnockbackPower(Vector2 _knockbackpower) => knockbackPower = _knockbackpower;
+    public void SetupKnockbackPower(Vector3 _knockbackDir) => knockbackDir = _knockbackDir;
+
     protected virtual IEnumerator HitKnockback()
     {
         isKnocked = true;
+        bool isEnemy = Nav;
+        if (isEnemy)
+        {
+            //now we know that this is an enemy
+            RigidbodyConstraints modifiedConstraints = Rigid.constraints & ~(RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionZ);
+            Rigid.constraints = modifiedConstraints;
+        }
 
-        float xOffset = Random.Range(knockbackOffset.x, knockbackOffset.y);
+        // Calculate the knockback velocity using the knockback direction and power
+        Vector3 knockbackVelocity = new Vector3(
+            knockbackPower.x * knockbackDir.x,
+            knockbackPower.y * knockbackDir.y,
+            knockbackPower.z * knockbackDir.z
+        );
 
-        if (knockbackPower.x > 0 || knockbackPower.y > 0) // This line makes player immune to freeze effect when he takes hit
-            Rigid.velocity = new Vector2((knockbackPower.x + xOffset) * knockbackDir, knockbackPower.y);
+        // Apply the knockback velocity to the rigidbody
+        Rigid.velocity = knockbackVelocity;
 
         yield return new WaitForSeconds(knockbackDuration);
+
         isKnocked = false;
-        SetupZeroKnockbackPower();
+
+        //Because were an enemy we need to reset the constraints
+        if (isEnemy)
+        {
+            // Re-enable constraints to lock X and Z positions
+            Rigid.constraints |= RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionZ;
+        }
+        SetupZeroKnockbackDir();
     }
 
-    protected virtual void SetupZeroKnockbackPower()
+    protected virtual void SetupZeroKnockbackDir()
     {
 
     }

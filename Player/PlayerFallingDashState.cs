@@ -41,7 +41,6 @@ public class PlayerFallingDashState : PlayerAirState
         if (Grounded != Vector3.zero && stateTimer > 0)
         {
             //we need to enter the idle state from here
-            //player.SetOnGround();
             player.Visual.Landing();
             stateMachine.ChangeState(player.IdleState);
         }

@@ -38,6 +38,7 @@ public class Player : Entity
     #endregion
 
     #region Varaibles
+    [Space]
     [Header("Physics")]
     public float MaxSpeed; //how fast we run forward
     public float SpeedClamp; //how fast we can possibly be
@@ -234,8 +235,12 @@ public class Player : Entity
         base.Update();
         StateMachine.currentState.Update();
         PlayerAnimControl();
-
         debugTest.text = "Current State: " + StateMachine.currentState;
+    }
+    protected override void FixedUpdate()
+    {
+        base.FixedUpdate();
+        StateMachine.currentState.FixedUpdate();
     }
 
     public void PlayerAnimControl()
@@ -247,12 +252,6 @@ public class Player : Entity
         Anim.SetFloat("ZVelocity", Vel.z);
         Anim.SetFloat("YVelocity", Rigid.velocity.y);
         Anim.SetFloat("Speed", ActSpeed);
-    }
-
-    protected override void FixedUpdate()
-    {
-        base.FixedUpdate();
-        StateMachine.currentState.FixedUpdate();
     }
 
     public void BounceForce(float Amt, Vector3 Dir)
@@ -437,7 +436,7 @@ public class Player : Entity
         //setup the xinput animation for tilting our wings left and right
         float LAMT = Input.GetAxis("Horizontal");
         XAnimFloat = Mathf.Lerp(XAnimFloat, LAMT, D * 4f);
-        //Anim.SetFloat("XInput", XAnimFloat);
+        Anim.SetFloat("XInput", XAnimFloat);
     }
 
     public void CheckPointSet(RespawnPoint NewPoint)
@@ -449,9 +448,9 @@ public class Player : Entity
         LastRespawn = NewPoint;
     }
 
-    protected override void SetupZeroKnockbackPower()
+    protected override void SetupZeroKnockbackDir()
     {
-        knockbackPower = new Vector3(0, 0,0);
+        knockbackDir = new Vector3(0, 0,0);
     }
 
 

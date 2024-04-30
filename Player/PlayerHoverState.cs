@@ -65,11 +65,11 @@ public class PlayerHoverState : PlayerFlyState
     public override void FixedUpdate()
     {
         base.FixedUpdate();
-        FlyManagement(xInput, yInput);
+        HoverManagement(xInput, yInput);
     }
 
     // Deal with the player movement when flying.
-    void FlyManagement(float horizontal, float vertical)
+    void HoverManagement(float horizontal, float vertical)
     {
         Vector3 forward = player.Cam.mainCamera.transform.TransformDirection(Vector3.forward);
         // Camera forward Y component is relevant when flying.
