@@ -5,7 +5,7 @@ using UnityEngine;
 public class PlayerStats : CharacterStats
 {
     private Player player;
-
+    public PlayerState damageState;
     protected override void Start()
     {
         base.Start();
@@ -16,6 +16,8 @@ public class PlayerStats : CharacterStats
     public override void TakeDamage(int _damage)
     {
         base.TakeDamage(_damage);
+
+        player.StateMachine.ChangeState(damageState);
     }
 
     protected override void Die()
@@ -76,7 +78,6 @@ public class PlayerStats : CharacterStats
 
         totalDamage = CheckTargetArmor(_targetStats, totalDamage);
         _targetStats.TakeDamage(totalDamage);
-
 
         DoMagicalDamage(_targetStats); // remove if you don't want to apply magic hit on primary attack
     }

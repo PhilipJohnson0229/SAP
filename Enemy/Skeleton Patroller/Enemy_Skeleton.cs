@@ -14,6 +14,7 @@ public class Enemy_Skeleton : Enemy
     public SkeletonStunnedState skeletonStunState { get; private set; }
     public SkeletonDeadState skeletonDeadState { get; private set; }
     public SkeletonPursuitState skeletonPursuitState { get; private set; }
+    public SkeletonDaamgeState skeletonDaamgeState { get; private set; }
     #endregion
 
     [Header("Navigation")]
@@ -22,6 +23,7 @@ public class Enemy_Skeleton : Enemy
     public int currentWaypointIndex = 0;
 
     public TextMeshProUGUI debug;
+    EnemyStats enemyStats;
 
     protected override void Awake()
     {
@@ -34,15 +36,18 @@ public class Enemy_Skeleton : Enemy
         skeletonStunState = new SkeletonStunnedState(stateMachine, this, "Stunned", this);
         skeletonDeadState = new SkeletonDeadState(stateMachine, this, "Die", this);
         skeletonPursuitState = new SkeletonPursuitState(stateMachine, this, "Move", this);
+        skeletonDaamgeState = new SkeletonDaamgeState(stateMachine, this, "Damage", this);
 
-        
     }
 
     protected override void Start()
     {
         base.Start();
         navMeshAgent = GetComponent<NavMeshAgent>();
+        enemyStats = GetComponent<EnemyStats>();
         stateMachine.Initialize(skeletonIdleState);
+        enemyStats.sm = stateMachine;
+        enemyStats.damageState = skeletonDaamgeState;
     }
 
     protected override void Update()

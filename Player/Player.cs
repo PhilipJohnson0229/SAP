@@ -26,12 +26,14 @@ public class Player : Entity
     public PlayerAirDashState AirDashState { get; private set; }
     public PlayerDashState DashState { get; private set; }
     public PlayerFallingDashState FallingDashState { get; private set; }
+    public PlayerDamageState DamageState { get; private set; }
     #endregion
 
     #region Major Components
     public PlayerCollision Coli { get; private set; }
     public PlayerFX fX { get; private set; }
     public PlayerVisual Visual { get; private set; }
+    public PlayerStats playerStats { get; private set; }
     public SkillManager Skill { get; private set; }
     public CameraLockOn Cam;
     public CameraFlight CamFol;
@@ -205,6 +207,7 @@ public class Player : Entity
         DeathState = new PlayerDeathState(this, StateMachine, "Death");
         SlideState = new PlayerSlideState(this, StateMachine, "Slide");
         HoverState = new PlayerHoverState(this, StateMachine, "Hover");
+        DamageState = new PlayerDamageState(this, StateMachine, "Damage");
         WallRunState = new PlayerWallRunState(this, StateMachine, "Move");
         WallJumpState = new PlayerWallJumpState(this, StateMachine, "Jump");
         AirDashState = new PlayerAirDashState(this, StateMachine, "AirDash");
@@ -224,8 +227,10 @@ public class Player : Entity
         Coli = GetComponent<PlayerCollision>();
         fX = GetComponent<PlayerFX>();
         Visual = GetComponent<PlayerVisual>();
+        playerStats = GetComponent<PlayerStats>();
         hoverBool = Animator.StringToHash("Fly");
         StateMachine.Initialize(IdleState);
+        playerStats.damageState = DamageState;
         Skill = FindObjectOfType<SkillManager>();
     }
 

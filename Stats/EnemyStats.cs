@@ -4,9 +4,12 @@ using UnityEngine;
 
 public class EnemyStats : CharacterStats
 {
-    private Enemy enemy;
+    [SerializeField]private Enemy enemy;
     private ItemDrop myDropSystem;
     public Stat soulsDropAmount;
+
+    public EnemyStateMachine sm;
+    public EnemyState damageState;
 
     [Header("Level details")]
     [SerializeField] private int level = 1;
@@ -61,6 +64,7 @@ public class EnemyStats : CharacterStats
     public override void TakeDamage(int _damage)
     {
         base.TakeDamage(_damage);
+        sm.ChangeState(damageState);
     }
 
     protected override void Die()

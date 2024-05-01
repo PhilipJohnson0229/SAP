@@ -349,8 +349,6 @@ public class CharacterStats : MonoBehaviour
 
         if (currentHealth < 0 && !isDead)
             Die();
-
-
     }
 
 
@@ -393,7 +391,6 @@ public class CharacterStats : MonoBehaviour
     }
 
     public void MakeInvincible(bool _invincible) => isInvincible = _invincible;
-
 
     #region Stat calculations
     protected int CheckTargetArmor(CharacterStats _targetStats, int totalDamage)
@@ -486,4 +483,6 @@ public class CharacterStats : MonoBehaviour
 
         return null;
     }
+
+
 }
