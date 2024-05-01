@@ -17,6 +17,8 @@ public class EnemyState
 
     protected float stateTimer;
 
+    protected float distanceToPlayer;
+
     public EnemyState(EnemyStateMachine stateMachine, Enemy enemyBase, string animBoolName, Enemy_Skeleton _enemy)
     {
         this.stateMachine = stateMachine;

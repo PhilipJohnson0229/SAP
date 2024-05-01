@@ -1,11 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class SkeletonGroundedState : EnemyState
 {
     protected Enemy_Skeleton enemy;
-    protected Transform player;
+    protected Player player;
+
     public SkeletonGroundedState(EnemyStateMachine stateMachine, Enemy enemyBase, string animBoolName, Enemy_Skeleton _enemy) : base(stateMachine, enemyBase, animBoolName, _enemy)
     {
         enemy = _enemy;
@@ -14,7 +16,7 @@ public class SkeletonGroundedState : EnemyState
     public override void Enter()
     {
         base.Enter();
-        player = PlayerManager.instance.player.transform;
+        player = PlayerManager.instance.player;
     }
 
     public override void Exit()
@@ -26,9 +28,34 @@ public class SkeletonGroundedState : EnemyState
     {
         base.Update();
 
-        if(Vector3.Distance(enemy.transform.position, player.transform.position) < enemy.agroDistance)
+        distanceToPlayer = Vector3.Distance(enemy.transform.position, player.transform.position);
+
+        if (!player.Stats.isDead) 
         {
-            stateMachine.ChangeState(enemy.skeletonBattleState);
+            if (
+                !(stateMachine.currentState == enemy.skeletonBattleState ||
+                stateMachine.currentState == enemy.skeletonAttackState ||
+                stateMachine.currentState == enemy.skeletonPursuitState))
+            {
+                if (distanceToPlayer < enemy.attackRange)
+                {
+                    stateMachine.ChangeState(enemy.skeletonBattleState);
+                }
+
+                if (distanceToPlayer <= enemy.detectionRange && enemy.CanSeePlayer())
+                {
+                    if (!enemy.isPursuing)
+                    {
+                        enemy.isPursuing = true;
+                        //well make this a state
+                        stateMachine.ChangeState(enemy.skeletonPursuitState);
+                    }
+                }
+                else if (enemy.isPursuing && distanceToPlayer > enemy.aggroRange)
+                {
+                    enemy.StopPursuit();
+                }
+            } 
         }
     }
 

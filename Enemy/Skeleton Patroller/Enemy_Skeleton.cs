@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UI;
 
 public class Enemy_Skeleton : Enemy
 {
@@ -11,12 +13,15 @@ public class Enemy_Skeleton : Enemy
     public SkeletonAttackState skeletonAttackState { get; private set; }
     public SkeletonStunnedState skeletonStunState { get; private set; }
     public SkeletonDeadState skeletonDeadState { get; private set; }
+    public SkeletonPursuitState skeletonPursuitState { get; private set; }
     #endregion
 
     [Header("Navigation")]
     public NavMeshAgent navMeshAgent;
     public List<Transform> waypoints;
     public int currentWaypointIndex = 0;
+
+    public TextMeshProUGUI debug;
 
     protected override void Awake()
     {
@@ -28,6 +33,7 @@ public class Enemy_Skeleton : Enemy
         skeletonAttackState = new SkeletonAttackState(stateMachine, this, "Attack", this);
         skeletonStunState = new SkeletonStunnedState(stateMachine, this, "Stunned", this);
         skeletonDeadState = new SkeletonDeadState(stateMachine, this, "Die", this);
+        skeletonPursuitState = new SkeletonPursuitState(stateMachine, this, "Move", this);
 
         
     }
@@ -44,7 +50,7 @@ public class Enemy_Skeleton : Enemy
         base.Update();
         stateMachine.currentState.Update();
 
-        //Debug.Log(stateMachine.currentState);
+        debug.text = stateMachine.currentState.ToString();
     }
 
     public override bool CanBeStunned()

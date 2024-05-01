@@ -196,24 +196,24 @@ public class Player : Entity
         base.Awake();
         //initialize states
         StateMachine = new PlayerStateMachine();
+        AirState = new PlayerAirState(this, StateMachine, "Jump");
+        DashState = new PlayerDashState(this, StateMachine, "Dash");
         IdleState = new PlayerIdleState(this, StateMachine, "Idle");
         MoveState = new PlayerMoveState(this, StateMachine, "Move");
         JumpState = new PlayerJumpState(this, StateMachine, "Jump");
-        GrabLedgeState = new PlayerGrabLedgeState(this, StateMachine, "GrabLedge");
-        AirState = new PlayerAirState(this, StateMachine, "Jump");
-        WallRunState = new PlayerWallRunState(this, StateMachine, "Move");
-        WallJumpState = new PlayerWallJumpState(this, StateMachine, "Jump");
+        SoarState = new PlayerSoarState(this, StateMachine, "Soar");
         DeathState = new PlayerDeathState(this, StateMachine, "Death");
         SlideState = new PlayerSlideState(this, StateMachine, "Slide");
+        HoverState = new PlayerHoverState(this, StateMachine, "Hover");
+        WallRunState = new PlayerWallRunState(this, StateMachine, "Move");
+        WallJumpState = new PlayerWallJumpState(this, StateMachine, "Jump");
+        AirDashState = new PlayerAirDashState(this, StateMachine, "AirDash");
         BackflipState = new PlayerBackflipState(this, StateMachine, "Backflip");
         LeapForwardState = new PlayerLeapForwardState(this, StateMachine, "Jump");
-        HoverState = new PlayerHoverState(this, StateMachine, "Hover");
-        SoarState = new PlayerSoarState(this, StateMachine, "Soar");
-        PrimaryAttackState = new PlayerPrimaryAttackState(this, StateMachine, "Attack");
-        PrimaryAirAttackState = new PlayerPrimaryAirAttackState(this, StateMachine, "AirAttack");
-        AirDashState = new PlayerAirDashState(this, StateMachine, "AirDash");
-        DashState = new PlayerDashState(this, StateMachine, "Dash");
         FallingDashState = new PlayerFallingDashState(this, StateMachine, "Jump");
+        GrabLedgeState = new PlayerGrabLedgeState(this, StateMachine, "GrabLedge");
+        PrimaryAttackState = new PlayerPrimaryAttackState(this, StateMachine, "Attack");
+        PrimaryAirAttackState = new PlayerPrimaryAirAttackState(this, StateMachine, "AirAttack"); 
     }
 
     // Start is called before the first frame update

@@ -4,8 +4,6 @@ using UnityEngine;
 
 public class SkeletonBattleState : SkeletonGroundedState
 {
-    private Transform player;
-    private Enemy_Skeleton enemy;
     private int moveDir;
     public SkeletonBattleState(EnemyStateMachine stateMachine, Enemy enemyBase, string animBoolName, Enemy_Skeleton _enemy) : base(stateMachine, enemyBase, animBoolName, _enemy)
     {
@@ -15,16 +13,19 @@ public class SkeletonBattleState : SkeletonGroundedState
     public override void Enter()
     {
         base.Enter();
+        enemy.SetZeroVelocity();
         stateTimer = enemy.battleTime;
-        player = PlayerManager.instance.player.transform;
-        
+        player = PlayerManager.instance.player;
 
-        /*if (player.GetComponent<PlayerStats>().isDead)
-            stateMachine.ChangeState(enemy.skeletonMoveState);*/
+
+        if (player.GetComponent<PlayerStats>().isDead)
+            stateMachine.ChangeState(enemy.skeletonMoveState);
 
         enemy.navMeshAgent.isStopped = true;
 
         RotateToFacePlayer();
+
+        enemy.isPursuing = false;
     }
 
     public override void Exit()
@@ -36,12 +37,23 @@ public class SkeletonBattleState : SkeletonGroundedState
     {
         base.Update();
 
-        if (enemy.IsPlayerDetected())
+        if (player.Stats.isDead)
+        {
+            stateMachine.ChangeState(enemy.skeletonIdleState);
+        }
+
+        distanceToPlayer = Vector3.Distance(enemy.transform.position, player.transform.position);
+
+        if (enemy.IsPlayerWIthinAttackRange())
         {
             stateTimer = enemy.battleTime;
 
             if (CanAttack())
                 stateMachine.ChangeState(enemy.skeletonAttackState);
+        }
+        else if (enemy.CanSeePlayer() && !enemy.IsPlayerWIthinAttackRange() && distanceToPlayer < enemy.aggroRange)
+        {
+            stateMachine.ChangeState(enemy.skeletonPursuitState);
         }
         else if(stateTimer < 0)
         {

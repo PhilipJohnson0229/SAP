@@ -26,7 +26,7 @@ public class SkeletonIdleState : SkeletonGroundedState
     {
         base.Update();
 
-        if(enemy.IsPlayerDetected())
+        if(enemy.IsPlayerWIthinAttackRange())
         {
             stateMachine.ChangeState(enemy.skeletonBattleState);
         }

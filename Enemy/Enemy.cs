@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class Enemy : Entity
 {
@@ -19,14 +20,18 @@ public class Enemy : Entity
     private float defaultMoveSpeed;
 
     [Header("Player Detection")]
-    [SerializeField] protected float playerCheckDistance;
-    [SerializeField] protected LayerMask whatIsPlayer;
-    [SerializeField] protected Transform playerChecker;
+    public float playerCheckDistance;
+    public LayerMask whatIsPlayer;
+    public Transform playerChecker;
     protected Ray playerDetectionRay;
     public RaycastHit isPlayerDetected;
+    public float detectionRange = 10f;
+    public float huntingRange;
+    public float aggroRange = 15f;
+    public bool isPursuing = false;
 
     [Header("AttackInfo")]
-    public float agroDistance = 2;
+    public float attackRange = 2;
     public float attackDistance;
     public float attackCooldown;
     public float minAttackCooldown = 1;
@@ -122,7 +127,7 @@ public class Enemy : Entity
         return false;
     }
 
-    public virtual bool IsPlayerDetected()
+    public virtual bool IsPlayerWIthinAttackRange()
     {
         // Define the number of raycasts in each direction
         int raycastCountX = 4; // Number of raycasts across the x-axis
@@ -164,6 +169,30 @@ public class Enemy : Entity
         return false; // Player not detected
     }
 
+    public bool CanSeePlayer()
+    {
+        Debug.Log("Looking for the player");
+        RaycastHit hit;
+
+        // Calculate the direction to the player
+        Vector3 directionToPlayer = PlayerManager.instance.player.transform.position - transform.position;
+
+        // Check if there's line of sight to the player using a SphereCast
+        if (Physics.SphereCast(transform.position, huntingRange, directionToPlayer.normalized, out hit, whatIsPlayer))
+        {
+            Debug.Log("Found the player");
+            return true;
+        }
+
+        return false;
+    }
+
+    public void StopPursuit()
+    {
+        isPursuing = false;
+        Nav.ResetPath(); // Clear the path to stop pursuing
+    }
+
     public virtual void AnimationTrigger() => stateMachine.currentState.AnimationFinishTrigger();
 
     protected override void OnDrawGizmos()
@@ -172,10 +201,6 @@ public class Enemy : Entity
         Vector3 Pos2 = attackCheck.position + (attackCheck.forward * wallCheckDistance);
         Gizmos.color = Color.magenta;
         Gizmos.DrawLine(attackCheck.position, Pos2 + (attackCheck.forward * attackDistance));
-
-        /*Vector3 Pos3 = playerChecker.position + (playerChecker.forward * playerCheckDistance) ;
-        Gizmos.color = Color.green;
-        Gizmos.DrawLine(playerChecker.position, Pos3 + (playerChecker.forward * playerCheckDistance));*/
 
         // Define the number of raycasts in each direction
         int raycastCountX = 4; // Number of raycasts across the x-axis
@@ -209,5 +234,8 @@ public class Enemy : Entity
             Gizmos.color = Color.green;
             Gizmos.DrawLine(startPositionY, startPositionY + playerChecker.forward * maxDistance);
         }
+
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireSphere(transform.position, huntingRange);
     }
 }
