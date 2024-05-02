@@ -1,0 +1,67 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PlayerAirWeaponArtState : PlayerHoverState
+{
+    public int comboCounter { get; private set; }
+
+    public PlayerAirWeaponArtState(Player _player, PlayerStateMachine _playerStateMachine, string _animBoolName) : base(_player, _playerStateMachine, _animBoolName)
+    {
+    }
+
+    public override void Enter()
+    {
+        base.Enter();
+
+        AudioManager.instance.PlaySFX(2, null); // attack sound effect
+
+        player.SetZeroVelocity();
+
+        if (player.Cam.enemy != null)
+        {
+            float distance = Vector3.Distance(player.transform.position, player.Cam.enemy.position);
+            if (distance < 3.5f)
+            {
+                RotateToEnemy();
+            }
+        }
+
+        comboCounter = 0;
+        player.attackLevel = 3;
+
+        player.Anim.SetInteger("ComboCounter", comboCounter);
+        player.Anim.SetInteger("AttackLevel", player.attackLevel);
+
+        player.SetAttackVelocity(
+            player.defaultWeaponArtMovement.x,
+            player.defaultWeaponArtMovement.y,
+            player.defaultWeaponArtMovement.z,
+            2f);
+
+        player.weaponArtCooldown = .5f;
+        stateTimer = .1f;
+    }
+
+
+    public override void Exit()
+    {
+        base.Exit();
+        player.attackLevel = 0;
+    }
+
+    public override void Update()
+    {
+        base.Update();
+
+        if (stateTimer < 0)
+        {
+            //player.SetZeroVelocity();
+        }
+
+        if (triggerCalled)
+        {
+            stateMachine.ChangeState(player.HoverState);
+        }
+    }
+}

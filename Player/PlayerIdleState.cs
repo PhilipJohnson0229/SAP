@@ -37,6 +37,15 @@ public class PlayerIdleState : PlayerGroundedState
             stateMachine.ChangeState(player.PrimaryAttackState);
         }
 
+        if (Input.GetKeyUp(KeyCode.O))
+        {
+            stateMachine.ChangeState(player.HeavyAttackState);
+        }
+
+        if (Input.GetKeyUp(KeyCode.P) && player.weaponArtCooldown <= 0)
+        {
+            stateMachine.ChangeState(player.WeaponArtState);
+        }
     }
 
     public override void FixedUpdate()

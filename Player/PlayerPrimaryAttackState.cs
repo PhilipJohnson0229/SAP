@@ -32,13 +32,16 @@ public class PlayerPrimaryAttackState : PlayerState
         if (comboCounter > 2 || Time.time >= lastTimeAttacked + comboWindow)
             comboCounter = 0;
 
+        player.attackLevel = 1;
+
         player.Anim.SetInteger("ComboCounter", comboCounter);
+        player.Anim.SetInteger("AttackLevel", player.attackLevel);
 
         player.SetAttackVelocity(
-            player.attackMovement[comboCounter].x , 
-            player.attackMovement[comboCounter].y, 
-            player.attackMovement[comboCounter].z, 
-            player.attackSpeeds[comboCounter]);
+            player.primaryAttackMovements[comboCounter].x , 
+            player.primaryAttackMovements[comboCounter].y, 
+            player.primaryAttackMovements[comboCounter].z, 
+            player.primaryAttackSpeeds[comboCounter]);
 
         stateTimer = .1f;
     }
@@ -65,21 +68,5 @@ public class PlayerPrimaryAttackState : PlayerState
         {
             stateMachine.ChangeState(player.IdleState);
         }
-    }
-
-    private void RotateToEnemy()
-    {
-        if (!player.Cam.enemy){
-            return;
-        }
-        // Get the direction to the enemy
-        Vector3 directionToEnemy = (player.Cam.enemy.position - player.transform.position).normalized;
-
-        // Ignore the Y component to avoid tilting the player up or down
-        directionToEnemy.y = 0f;
-
-        // Rotate the player to face the enemy
-        Quaternion targetRotation = Quaternion.LookRotation(directionToEnemy);
-        player.transform.rotation = Quaternion.Slerp(player.transform.rotation, targetRotation, 100);
     }
 }

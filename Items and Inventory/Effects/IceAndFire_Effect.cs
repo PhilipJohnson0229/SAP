@@ -6,20 +6,20 @@ using UnityEngine;
 public class IceAndFire_Effect : ItemEffect
 {
     [SerializeField] private GameObject iceAndFirePrefab;
-    [SerializeField] private float xVelocity;
+    [SerializeField] private float travelCelocity;
 
     public override void ExecuteEffect(Transform _respawnPosition)
     {
         Player player = PlayerManager.instance.player;
 
-        bool thirdAttack = player.PrimaryAttackState.comboCounter == 2;
+        bool weaponArt = player.attackLevel == 3;
 
-        if (thirdAttack)
+        if (weaponArt)
         {
-            GameObject newIceAndFire = Instantiate(iceAndFirePrefab, _respawnPosition.position, player.transform.rotation);
-            newIceAndFire.GetComponent<Rigidbody>().velocity = new Vector2(xVelocity, 0);
+            GameObject newIceAndFire = Instantiate(iceAndFirePrefab, player.attackCheck.position, player.transform.rotation);
+            newIceAndFire.GetComponent<Rigidbody>().velocity = new Vector3(0, 0, travelCelocity);
 
-            Destroy(newIceAndFire, 10);
+            Destroy(newIceAndFire, 3);
         }
     }
 }

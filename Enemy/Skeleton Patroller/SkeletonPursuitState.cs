@@ -45,7 +45,6 @@ public class SkeletonPursuitState : EnemyState
         if (enemy.isPursuing)
         {
             enemy.navMeshAgent.SetDestination(PlayerManager.instance.player.transform.position);
-            Debug.Log("Walking towards the player");
         }
     }
 

@@ -28,13 +28,24 @@ public class PlayerAnimationTriggers : MonoBehaviour
                 {
                     player.Stats.DoDamage(_target);
                 }
-
-                ItemData_Equipment weaponData = Inventory.instance.GetEquipment(EquipmentType.Weapon);
-
-                if (weaponData != null)
-                    weaponData.Effect(_target.transform);
             }
         }
+    }
+
+    public void WeaponEffect()
+    {
+        ItemData_Equipment weaponData = Inventory.instance.GetEquipment(EquipmentType.Weapon);
+        Debug.Log("Trying to execute the weapon effect");
+        if (weaponData != null)
+            weaponData.Effect(null);
+    }
+
+    public void WeaoponArt()
+    {
+        ItemData_Equipment weaponData = Inventory.instance.GetEquipment(EquipmentType.Weapon);
+        Debug.Log("Trying to execute the weapon effect");
+        if (weaponData != null)
+            weaponData.Effect(player.attackCheck);
     }
 
     public void Step()

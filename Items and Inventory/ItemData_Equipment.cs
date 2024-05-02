@@ -42,6 +42,11 @@ public class ItemData_Equipment : ItemData
     public int iceDamage;
     public int lightingDamage;
 
+    [Header("Special Attack Vectors")]
+    public Vector3 heavyAttackMovement;
+    public Vector3 weaponArtMovement;
+    public int weaponType;
+
 
     [Header("Craft requirements")]
 

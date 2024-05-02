@@ -56,6 +56,11 @@ public class PlayerGroundedState : PlayerState
         {
             stateMachine.ChangeState(player.DashState);
         }
+
+        if (player.weaponArtCooldown > 0)
+        {
+            player.weaponArtCooldown -= Time.deltaTime;
+        }
     }
 
     public override void FixedUpdate()

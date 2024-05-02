@@ -2,13 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerPrimaryAirAttackState : PlayerFlyState
+public class PlayerAirPrimaryAttackState : PlayerFlyState
 {
     public int comboCounter { get; private set; }
-    private float comboWindow = .2f;
+    private float comboWindow = .4f;
     private float lastTimeAttacked;
 
-    public PlayerPrimaryAirAttackState(Player _player, PlayerStateMachine _playerStateMachine, string _animBoolName) : base(_player, _playerStateMachine, _animBoolName)
+    public PlayerAirPrimaryAttackState(Player _player, PlayerStateMachine _playerStateMachine, string _animBoolName) : base(_player, _playerStateMachine, _animBoolName)
     {
     }
 
@@ -31,14 +31,16 @@ public class PlayerPrimaryAirAttackState : PlayerFlyState
 
         if (comboCounter > 2 || Time.time >= lastTimeAttacked + comboWindow)
             comboCounter = 0;
+        player.attackLevel = 1;
 
         player.Anim.SetInteger("ComboCounter", comboCounter);
+        player.Anim.SetInteger("AttackLevel", player.attackLevel);
 
         player.SetAttackVelocity(
-            player.airAttackMovement[comboCounter].x,
-            player.airAttackMovement[comboCounter].y,
-            player.airAttackMovement[comboCounter].z,
-            player.airAttackSpeeds[comboCounter]);
+            player.primaryAirAttackMovement[comboCounter].x,
+            player.primaryAirAttackMovement[comboCounter].y,
+            player.primaryAirAttackMovement[comboCounter].z,
+            player.primaryAirAttackSpeeds[comboCounter]);
 
         stateTimer = .1f;
     }
@@ -64,22 +66,5 @@ public class PlayerPrimaryAirAttackState : PlayerFlyState
         {
             stateMachine.ChangeState(player.HoverState);
         }
-    }
-
-    private void RotateToEnemy()
-    {
-        if (!player.Cam.enemy)
-        {
-            return;
-        }
-        // Get the direction to the enemy
-        Vector3 directionToEnemy = (player.Cam.enemy.position - player.transform.position).normalized;
-
-        // Ignore the Y component to avoid tilting the player up or down
-        directionToEnemy.y = 0f;
-
-        // Rotate the player to face the enemy
-        Quaternion targetRotation = Quaternion.LookRotation(directionToEnemy);
-        player.transform.rotation = Quaternion.Slerp(player.transform.rotation, targetRotation, 100);
     }
 }

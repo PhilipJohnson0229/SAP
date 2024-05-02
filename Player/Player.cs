@@ -22,11 +22,15 @@ public class Player : Entity
     public PlayerHoverState HoverState { get; private set; }
     public PlayerSoarState SoarState { get; private set; }
     public PlayerPrimaryAttackState PrimaryAttackState { get; private set; }
-    public PlayerPrimaryAirAttackState PrimaryAirAttackState { get; private set; }
+    public PlayerAirPrimaryAttackState PrimaryAirAttackState { get; private set; }
     public PlayerAirDashState AirDashState { get; private set; }
     public PlayerDashState DashState { get; private set; }
     public PlayerFallingDashState FallingDashState { get; private set; }
     public PlayerDamageState DamageState { get; private set; }
+    public PlayerHeavyAttackState HeavyAttackState { get; private set; }
+    public PlayerWeaponArtState WeaponArtState { get; private set; }
+    public PlayerAirHeavyAttackState AirHeavyAttackState { get; private set; }
+    public PlayerAirWeaponArtState AirWeaponArtState { get; private set; }
     #endregion
 
     #region Major Components
@@ -70,11 +74,15 @@ public class Player : Entity
     public float DistanceNeeded; //the distance needed for are player to move
 
     [Header("Attack details")]
-    public Vector3[] attackMovement;
-    public Vector3[] airAttackMovement;
-    public float[] attackSpeeds;
-    public float[] airAttackSpeeds;
+    public Vector3[] primaryAttackMovements;
+    public Vector3[] primaryAirAttackMovement;
+    public Vector3 defaultHeavyAttackMovement;
+    public Vector3 defaultWeaponArtMovement;
+    public int attackLevel;
+    public float[] primaryAttackSpeeds;
+    public float[] primaryAirAttackSpeeds;
     public float counterAttackDuration = .2f;
+    public float weaponArtCooldown = 2f; 
 
     [Header("Turning")]
     public float TurnSpeed; //how fast we turn when on the ground
@@ -212,11 +220,15 @@ public class Player : Entity
         WallJumpState = new PlayerWallJumpState(this, StateMachine, "Jump");
         AirDashState = new PlayerAirDashState(this, StateMachine, "AirDash");
         BackflipState = new PlayerBackflipState(this, StateMachine, "Backflip");
+        WeaponArtState = new PlayerWeaponArtState(this, StateMachine, "Attack");
         LeapForwardState = new PlayerLeapForwardState(this, StateMachine, "Jump");
         FallingDashState = new PlayerFallingDashState(this, StateMachine, "Jump");
         GrabLedgeState = new PlayerGrabLedgeState(this, StateMachine, "GrabLedge");
+        HeavyAttackState = new PlayerHeavyAttackState(this, StateMachine, "Attack");
         PrimaryAttackState = new PlayerPrimaryAttackState(this, StateMachine, "Attack");
-        PrimaryAirAttackState = new PlayerPrimaryAirAttackState(this, StateMachine, "AirAttack"); 
+        AirWeaponArtState = new PlayerAirWeaponArtState(this, StateMachine, "AirAttack");
+        AirHeavyAttackState = new PlayerAirHeavyAttackState(this, StateMachine, "AirAttack");
+        PrimaryAirAttackState = new PlayerAirPrimaryAttackState(this, StateMachine, "AirAttack"); 
     }
 
     // Start is called before the first frame update

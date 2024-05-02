@@ -48,10 +48,27 @@ public class PlayerHoverState : PlayerFlyState
             stateMachine.ChangeState(player.SoarState);
         }
 
-        if (Input.GetKeyUp(KeyCode.I))
+        bool canAttack = player.Anim.GetCurrentAnimatorStateInfo(0).IsName("Hover");
+
+        if (canAttack)
         {
-            stateMachine.ChangeState(player.PrimaryAirAttackState);
+            if (Input.GetKeyUp(KeyCode.I))
+            {
+                stateMachine.ChangeState(player.PrimaryAirAttackState);
+            }
+
+            if (Input.GetKeyUp(KeyCode.O))
+            {
+                stateMachine.ChangeState(player.AirHeavyAttackState);
+            }
+
+            if (Input.GetKeyUp(KeyCode.P) && player.weaponArtCooldown <= 0 &&
+                player.StateMachine.currentState != player.AirWeaponArtState)
+            {
+                stateMachine.ChangeState(player.AirWeaponArtState);
+            }
         }
+        
 
         if (Input.GetKeyUp(KeyCode.H) && !player.dashed/*&& SkillManager.instance.dash.CanUseSkill()*/)
         {
@@ -59,7 +76,12 @@ public class PlayerHoverState : PlayerFlyState
         }
 
         // Set fly related variables on the Animator Controller.
-        player.Anim.SetBool(player.hoverBool, player.hover);
+        //player.Anim.SetBool(player.hoverBool, player.hover);
+
+        if (player.weaponArtCooldown > 0)
+        {
+            player.weaponArtCooldown -= Time.deltaTime;
+        }
     }
 
     public override void FixedUpdate()
