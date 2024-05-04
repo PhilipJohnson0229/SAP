@@ -4,6 +4,9 @@ using UnityEngine;
 
 public class PlayerAirState : PlayerState
 {
+    public float thresholdHeight = 30;
+    float distanceToGround = 0;
+    RaycastHit groundHit;
     public PlayerAirState(Player _player, PlayerStateMachine _playerStateMachine, string _animBoolName) : base(_player, _playerStateMachine, _animBoolName)
     {
     }
@@ -28,7 +31,8 @@ public class PlayerAirState : PlayerState
         
 
         player.OnGroundTimer = 0; //remove the on ground timer
-        player.Rigid.useGravity = true;
+        //player.Rigid.useGravity = true;
+        player.gravity.useGravity = true;
     }
 
     public override void Exit()
@@ -76,8 +80,26 @@ public class PlayerAirState : PlayerState
         {
             //we need to enter the idle state from here
             //player.SetOnGround();
-            player.Visual.Landing();
-            stateMachine.ChangeState(player.IdleState);
+            if(player.isFreeFalling)
+            {
+                player.SetZeroVelocity();
+                player.playerStats.TakeDamage(2000);
+                return;
+            }
+            else if(player.injuryProne && !player.isFreeFalling)
+            {
+                player.injuryProne = false;
+                player.playerStats.TakeDamage(20);
+                player.SetZeroVelocity();
+                return;
+            }
+            else
+            {
+                player.Visual.Landing();
+                stateMachine.ChangeState(player.IdleState);
+                return;
+            }
+            
         }
 
         if (Input.GetButtonUp(hoverButton))
@@ -127,6 +149,23 @@ public class PlayerAirState : PlayerState
             InAirMovement(MoveDir, InputMagnitude, Del, player.InAirControl);
             TurnPlayer(MoveDir, Del, player.TurnSpeedInAir, Vector3.up);
         }
+
+        
+        if (Physics.Raycast(player.transform.position, Vector3.down, out groundHit))
+        {
+            distanceToGround = groundHit.distance;
+
+            Debug.Log(distanceToGround);
+            // If the distance to the ground exceeds the free fall threshold, transition to free falling state
+            
+            if ((distanceToGround > thresholdHeight) && player.InAirTimer > 1.5f)
+            {
+                stateMachine.ChangeState(player.FreeFallingState);
+            }else if (distanceToGround > (thresholdHeight * 0.25f) && player.InAirTimer > 1f)
+            {
+                player.injuryProne = true;
+            }
+        }
     }
 
     public void InAirMovement(Vector3 Dir, float InputAmt, float D, float Ctrl) //direction to move, input of axis, delta, control over velocity
@@ -154,6 +193,13 @@ public class PlayerAirState : PlayerState
         Vector3 LerpVelocity = Vector3.Lerp(player.Rigid.velocity, MovementDirection, AdjustCtrl * D);
         //set velocity
         player.Rigid.velocity = LerpVelocity;
+    }
+
+    bool IsFreeFallingConditionMet()
+    {
+        // Implement conditions to enter free fall state from air state
+        // For example, if player is above a certain height and velocity is increasing
+        return player.transform.position.y > thresholdHeight && player.Rigid.velocity.y < 0;
     }
 }
 

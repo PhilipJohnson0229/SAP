@@ -11,7 +11,9 @@ public class PlayerFlyState : PlayerState
     public override void Enter()
     {
         base.Enter();
-        
+        player.InAirTimer = 0;
+        player.isFreeFalling = false;
+        player.injuryProne = false;
     }
 
     public override void Exit()

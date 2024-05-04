@@ -12,6 +12,7 @@ public class PlayerWallRunState : PlayerState
     {
         base.Enter();
         //player.Cam.SetFOV(100);
+        player.gravity.useGravity = false;
         player.Rigid.useGravity = true;
         player.OnGroundTimer = 0; //remove the on ground timer
         player.InAirTimer = 0; //remove the in air timer
@@ -27,6 +28,8 @@ public class PlayerWallRunState : PlayerState
     public override void Exit()
     {
         base.Exit();
+        player.gravity.useGravity = true;
+        player.Rigid.useGravity = false;
     }
 
     public override void Update()
@@ -59,6 +62,7 @@ public class PlayerWallRunState : PlayerState
         if (Wall == Vector3.zero)
         {
             Wall = player.CheckWalls(MoveDir);
+            
             stateMachine.ChangeState(player.AirState);
         }
 

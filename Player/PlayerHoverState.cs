@@ -24,7 +24,8 @@ public class PlayerHoverState : PlayerFlyState
         player.CamFol.gameObject.SetActive(false);
 
         col = player.GetComponent<CapsuleCollider>();
-        player.Rigid.useGravity = false;
+        //player.Rigid.useGravity = false;
+        player.gravity.useGravity = false;
     }
 
     public override void Exit()

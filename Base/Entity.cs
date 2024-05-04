@@ -8,7 +8,7 @@ public class Entity : MonoBehaviour
     public Rigidbody Rigid { get; private set; }
     public Animator Anim { get; private set; }
     public EntityFX Fx { get; private set; }
-    //public CustomGravity gravity { get; private set; }
+    public CustomGravity gravity { get; private set; }
     public CharacterStats Stats { get; private set; }
     public CapsuleCollider cd { get; private set; }
     public NavMeshAgent Nav { get; private set; }
@@ -50,7 +50,7 @@ public class Entity : MonoBehaviour
         Rigid = GetComponent<Rigidbody>();
         Fx = GetComponent<EntityFX>();
         Nav = GetComponent<NavMeshAgent>();
-        //gravity = GetComponent<CustomGravity>();
+        gravity = GetComponent<CustomGravity>();
         Stats = GetComponent<CharacterStats>();
         cd = GetComponent<CapsuleCollider>();
     }
@@ -62,7 +62,10 @@ public class Entity : MonoBehaviour
 
     protected virtual void FixedUpdate() 
     {
-       
+       /* if (!IsGroundDetected())
+        {
+            gravity.Tick();
+        }*/
     }
 
     public virtual void SlowEntityBy(float _slowPercentage, float _slowDuration)

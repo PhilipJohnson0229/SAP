@@ -39,6 +39,7 @@ public class PlayerSoarState : PlayerFlyState
         player.Cam.transform.rotation = resetCamPosition;
 
         player.Coli.FloorDis = 0.8f;
+        player.InAirTimer = 0f;
     }
 
     public override void Update()

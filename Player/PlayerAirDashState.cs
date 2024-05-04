@@ -17,7 +17,6 @@ public class PlayerAirDashState : PlayerFlyState
         player.dashUsageTimer = player.dashCooldown;
         timeSinceLastDash = 0;
         player.Stats.MakeInvincible(true);
-
     }
 
     public override void Exit()

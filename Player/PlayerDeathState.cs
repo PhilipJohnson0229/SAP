@@ -18,7 +18,7 @@ public class PlayerDeathState : PlayerState
     {
         base.Enter();
 
-        //GameObject.Find("UI").GetComponent<UI>().SwitchOnEndScreen();
+        GameObject.Find("UI").GetComponent<UI>().SwitchOnEndScreen();
     }
 
     public override void Exit()
@@ -30,7 +30,7 @@ public class PlayerDeathState : PlayerState
     {
         base.Update();
 
-        //player.SetZeroVelocity();
+        player.SetZeroVelocity();
     }
 
     public override void FixedUpdate()
@@ -42,8 +42,6 @@ public class PlayerDeathState : PlayerState
         if (player.RespawnTimer <= 0)
         {
             RespawnPlayer();
-
-            player.StateMachine.ChangeState(player.IdleState);
         }
     }
 

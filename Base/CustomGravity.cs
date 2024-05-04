@@ -18,6 +18,8 @@ public class CustomGravity : MonoBehaviour
 
     Rigidbody rb;
 
+    public bool useGravity = true;
+
     void OnEnable()
     {
         rb = GetComponent<Rigidbody>();
@@ -26,6 +28,10 @@ public class CustomGravity : MonoBehaviour
 
     public void Tick()
     {
+
+        if (!useGravity)
+            return;
+        
         gravity = globalGravity * gravityScale * Vector3.up;
         rb.AddForce(gravity, ForceMode.Acceleration);
     }

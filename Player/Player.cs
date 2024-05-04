@@ -31,6 +31,7 @@ public class Player : Entity
     public PlayerWeaponArtState WeaponArtState { get; private set; }
     public PlayerAirHeavyAttackState AirHeavyAttackState { get; private set; }
     public PlayerAirWeaponArtState AirWeaponArtState { get; private set; }
+    public PlayerFreeFallingState FreeFallingState { get; private set; }
     #endregion
 
     #region Major Components
@@ -180,6 +181,8 @@ public class Player : Entity
     public float FlyingLowerLimit = -6f; //how much we fly down before a boost
     public float FlyingUpperLimit = 4f; //how much we fly up before a boost;
     public float GlideTime = 10f; //how long we glide for when not flying before we start to fall
+    public bool isFreeFalling;
+    public bool injuryProne;
 
     [Header("Visuals")]
     public Transform HipsPos; //where our characters hips are
@@ -187,6 +190,7 @@ public class Player : Entity
     public float XAnimFloat; //the float for our wing turning
     public float RunTimer; //animation ctrl for running
     public float FlyingTimer; //the time before the animation stops flying
+    public ParticleSystem windEffet;
 
     public int hoverBool; // Animator variable related to flying.
     public bool hover = false;
@@ -225,6 +229,7 @@ public class Player : Entity
         FallingDashState = new PlayerFallingDashState(this, StateMachine, "Jump");
         GrabLedgeState = new PlayerGrabLedgeState(this, StateMachine, "GrabLedge");
         HeavyAttackState = new PlayerHeavyAttackState(this, StateMachine, "Attack");
+        FreeFallingState = new PlayerFreeFallingState(this, StateMachine, "FreeFall");
         PrimaryAttackState = new PlayerPrimaryAttackState(this, StateMachine, "Attack");
         AirWeaponArtState = new PlayerAirWeaponArtState(this, StateMachine, "AirAttack");
         AirHeavyAttackState = new PlayerAirHeavyAttackState(this, StateMachine, "AirAttack");
@@ -258,6 +263,7 @@ public class Player : Entity
     {
         base.FixedUpdate();
         StateMachine.currentState.FixedUpdate();
+        gravity.Tick();
     }
 
     public void PlayerAnimControl()
@@ -331,13 +337,6 @@ public class Player : Entity
         ActSpeed += SlopeBoost * D;
         //clamp speed
         ActSpeed = Mathf.Clamp(ActSpeed, -SpeedClamp, SpeedClamp);
-    }
-
-    //when in the air or on a wall, we set our action speed to the velocity magnitude, this is so that when we reach the ground again, our speed will carry over our momentum
-    void SetSpeedToVelocity()
-    {
-        float Mag = new Vector2(Rigid.velocity.x, Rigid.velocity.z).magnitude;
-        ActSpeed = Mag;
     }
 
     public Vector3 CheckWalls(Vector3 Dir)
@@ -426,28 +425,6 @@ public class Player : Entity
         return 1;
     }
 
-    public void Damage()
-    {
-        //cannot die when we are dead
-        if (StateMachine.currentState == DeathState)
-            return;
-
-        //set our animation state
-        if(Anim)
-            Anim.SetTrigger("Death");
-
-        //set our respawn timer
-        RespawnTimer = TimeBtwRespawn;
-
-        //remove all velocity and set kinematic
-        Rigid.velocity = Vector3.zero;
-        Rigid.isKinematic = true;
-        //remove our speed
-        ActSpeed = 0;
-
-        StateMachine.ChangeState(DeathState);
-    }
-
     public void FixedAnimCtrl(float D) //animations involving a timer
     {
         //setup the xinput animation for tilting our wings left and right
@@ -469,7 +446,6 @@ public class Player : Entity
     {
         knockbackDir = new Vector3(0, 0,0);
     }
-
 
     public void AnimationTrigger() => StateMachine.currentState.AnimationFinishTrigger();
 

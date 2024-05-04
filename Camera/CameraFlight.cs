@@ -13,6 +13,7 @@ public class CameraFlight : MonoBehaviour
     {
         Grounded, //on ground
         Flying, //trying to fly
+        FreeFalling,
         Dead,
     }
 
@@ -190,6 +191,10 @@ public class CameraFlight : MonoBehaviour
         else if (Dex == 0)
         {
             States = WorldState.Grounded;
+        }
+        else if (Dex == -1)
+        {
+            States = WorldState.FreeFalling;
         }
         else
         {

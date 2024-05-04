@@ -11,7 +11,7 @@ public class GameManager : MonoBehaviour, ISaveManager
 
     private Transform player;
 
-    //[SerializeField] private Checkpoint[] checkpoints;
+    [SerializeField] private Checkpoint[] checkpoints;
     [SerializeField] private string closestCheckpointId;
 
     [Header("Lost currency")]
@@ -31,7 +31,7 @@ public class GameManager : MonoBehaviour, ISaveManager
 
     private void Start()
     {
-        //checkpoints = FindObjectsOfType<Checkpoint>();
+        checkpoints = FindObjectsOfType<Checkpoint>();
 
         player = PlayerManager.instance.player.transform;
     }
@@ -39,21 +39,6 @@ public class GameManager : MonoBehaviour, ISaveManager
     {
         if (Input.GetKeyDown(KeyCode.M))
             RestartScene();
-
-       /* if (Input.GetKeyDown(KeyCode.G))
-        {
-            if (!pasuedGame)
-            {
-                pasuedGame = true;
-                GameManager.instance.PauseGame(pasuedGame);
-            }
-            else
-            {
-                pasuedGame = false;
-                GameManager.instance.PauseGame(pasuedGame);
-            }
-
-        }*/
     }
     public void RestartScene()
     {
@@ -66,7 +51,7 @@ public class GameManager : MonoBehaviour, ISaveManager
 
     public void LoadData(GameData _data) => StartCoroutine(LoadWithDelay(_data));
 
-   /* private void LoadCheckpoints(GameData _data)
+    private void LoadCheckpoints(GameData _data)
     {
         foreach (KeyValuePair<string, bool> pair in _data.checkpoints)
         {
@@ -76,7 +61,7 @@ public class GameManager : MonoBehaviour, ISaveManager
                     checkpoint.ActivateCheckpoint();
             }
         }
-    }*/
+    }
 
     private void LoadLostCurrency(GameData _data)
     {
@@ -97,8 +82,8 @@ public class GameManager : MonoBehaviour, ISaveManager
     {
         yield return new WaitForSeconds(.1f);
 
-       /* LoadCheckpoints(_data);
-        LoadClosestCheckpoint(_data);*/
+        LoadCheckpoints(_data);
+        LoadClosestCheckpoint(_data);
         LoadLostCurrency(_data);
     }
 
@@ -109,17 +94,17 @@ public class GameManager : MonoBehaviour, ISaveManager
         _data.lostCurrencyY = player.position.y;
 
 
-       /* if (FindClosestCheckpoint() != null)
-            _data.closestCheckpointId = FindClosestCheckpoint().id;*/
+        if (FindClosestCheckpoint() != null)
+            _data.closestCheckpointId = FindClosestCheckpoint().id;
 
         _data.checkpoints.Clear();
 
-        /*foreach (Checkpoint checkpoint in checkpoints)
+        foreach (Checkpoint checkpoint in checkpoints)
         {
             _data.checkpoints.Add(checkpoint.id, checkpoint.activationStatus);
-        }*/
+        }
     }
-  /*  private void LoadClosestCheckpoint(GameData _data)
+    private void LoadClosestCheckpoint(GameData _data)
     {
         if (_data.closestCheckpointId == null)
             return;
@@ -152,7 +137,7 @@ public class GameManager : MonoBehaviour, ISaveManager
 
         return closestCheckpoint;
     }
-*/
+
 
     public void PauseGame(bool _pause)
     {
