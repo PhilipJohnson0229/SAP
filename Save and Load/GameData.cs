@@ -20,6 +20,9 @@ public class GameData
     public int lostCurrencyAmount;
 
     public SerializableDictionary<string, float> volumeSettings;
+    public SerializableDictionary<string, bool> acceptedMissions;
+    public SerializableDictionary<string, bool> completedMissions;
+    public SerializableDictionary<string, bool> rewardedMissions;
 
     public GameData()
     {
@@ -37,5 +40,9 @@ public class GameData
         checkpoints = new SerializableDictionary<string, bool>();
 
         volumeSettings= new SerializableDictionary<string, float>();
+
+        acceptedMissions = new SerializableDictionary<string, bool>();
+        completedMissions = new SerializableDictionary<string, bool>();
+        rewardedMissions = new SerializableDictionary<string, bool>();
     }
 }

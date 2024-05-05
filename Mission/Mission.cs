@@ -15,9 +15,13 @@ public class Mission : ScriptableObject
 
     public void MarkCompleted()
     {
-        if(!isCompleted)
+        if(!isAccepted)
+            return;
+
+        if (!isCompleted)
             isAccepted = false;
             isCompleted = true;
+        AudioManager.instance.PlaySFX(36, null);
         Debug.Log("Mission Completed: " + title);
         // Perform any additional actions when the mission is completed
     }
