@@ -3,21 +3,38 @@ using Cinemachine;
 using UnityEngine;
 using UnityEngine.AI;
 
-public class LegendaryNPC : NPC
+public class InteractableNPC : NPC
 {
     [SerializeField]
     private float interactionRange = 3f; // Range for interacting with the player
 
-    public List<Dialogue> dialogues= new List<Dialogue>();
+    public List<Dialogue> dialogues = new List<Dialogue>();
     
     public int currentDialogueIndex = 0;
 
     public GameObject dialogueCamera;
 
+    public Transform startingCamPosition;
+
+    public bool offersMission;
+    public string missionId;
+    public int 
+        missionAccepted, 
+        missionRejected, 
+        missionCompleted,
+        stillWaitingOnMissionCompletion,
+        heresYourReward,
+        thanksAgainForYourHelp;
+
+    public int rewardCurrencyAmount;
+    public List<ItemData> rewardItems;
+
+
     private void Start()
     {
         LegendaryInit();
     }
+
     protected override void Init()
     {
         base.Init();
@@ -40,11 +57,6 @@ public class LegendaryNPC : NPC
         {
             // Set the animator's Speed parameter to 0 (Idle state)
             anim.SetFloat("Speed", 0f);
-
-            // Perform additional logic for the interaction state
-            // Display dialogue text, play audio files, etc.
-
-            // ...
         }
         else
         {
@@ -52,6 +64,7 @@ public class LegendaryNPC : NPC
             base.Update();
         }
     }
+
     protected virtual void EnterInteractingState()
     {
         currentState = NPCState.Interacting;
@@ -63,9 +76,4 @@ public class LegendaryNPC : NPC
         currentState = NPCState.Wandering;
         anim.SetFloat("Speed", 0f);
     }
-
-    
-   
-
-    // Other existing methods ...
 }

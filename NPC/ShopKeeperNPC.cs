@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Cinemachine;
 using UnityEngine;
 
-public class ShopKeeperNPC : LegendaryNPC
+public class ShopKeeperNPC : InteractableNPC
 {
     private void Start()
     {

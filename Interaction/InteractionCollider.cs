@@ -4,41 +4,35 @@ using UnityEngine;
 
 public class InteractionCollider : MonoBehaviour
 {
-    [SerializeField]
-    DialogueManager dialogueManager;
-
-    public LegendaryNPC legendaryNPC;
+    public InteractableNPC legendaryNPC;
 
     public bool readyToInteract;
 
     public Transform playerPos;
 
-    void Start()
-    {
-        dialogueManager = FindObjectOfType<DialogueManager>();
-        //dialogueManager.SetCurrentNPC(legendaryNPC);
-    }
+    public DialogueManager manager;
 
     private void OnTriggerEnter(Collider other)
     {
         if (other.CompareTag("Player"))
         {
             readyToInteract = true;
-            dialogueManager.SetCurrentNPC(legendaryNPC);
+            manager.SetCurrentNPC(legendaryNPC);
         }
     }
 
     private void OnTriggerStay(Collider other)
     {
-        if (other.CompareTag("Player"))
+        if (other.GetComponent<Player>())
         {
             if (Input.GetKeyDown(KeyCode.E) && readyToInteract)
             {
-                dialogueManager.InitiateDialogue();
+                manager.InitiateDialogue();
 
                 if(playerPos != null)
                 {
-                    other.gameObject.transform.position = playerPos.position;
+                    PlayerManager.instance.player.transform.position = playerPos.position;
+                    PlayerManager.instance.player.transform.rotation = playerPos.rotation;
                 }
             }
         }  
@@ -49,7 +43,7 @@ public class InteractionCollider : MonoBehaviour
         Debug.Log("exiting now");
         if (other.CompareTag("Player"))
         {
-            dialogueManager.SetCurrentNPC(null);
+            manager.SetCurrentNPC(null);
 
             readyToInteract = false;
         }

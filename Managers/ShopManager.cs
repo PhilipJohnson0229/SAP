@@ -9,7 +9,6 @@ public class ShopManager : DialogueManager
 {
     public List<ItemObject> weapons;
     public Transform currentShopItem;
-    public Transform startingCamPosition;
     public GameObject shopItemInfo;
     public Button buyButton;
     public bool cameraTranslating;
@@ -35,18 +34,8 @@ public class ShopManager : DialogueManager
     {
         base.InitiateDialogue();
         player = PlayerManager.instance.player;
-        dialogueCamera.transform.position = startingCamPosition.position;
+        dialogueCamera.transform.position = currentNPC.startingCamPosition.position;
         currentDialogue = currentNPC.dialogues[0];
-        if (currentDialogue.hasOptions)
-        {
-            // Display options panel
-            optionsPanel.SetActive(true);
-            acceptButton.onClick.RemoveAllListeners();
-            declineButton.onClick.RemoveAllListeners();
-
-            acceptButton.onClick.AddListener(() => AcceptOption(currentDialogue));
-            declineButton.onClick.AddListener(() => DeclineOption(currentDialogue));
-        }
     }
 
     private void OpenShop()
@@ -137,40 +126,9 @@ public class ShopManager : DialogueManager
         }
     }
 
-    private void AcceptOption(Dialogue dialogue)
-    {
-        // Trigger the accept method specified in the dialogue
-        if (!string.IsNullOrEmpty(dialogue.acceptMethod))
-        {
-            gameObject.SendMessage(dialogue.acceptMethod);
-        }
-
-        AudioManager.instance.PlaySFX(7, null);
-    }
-
-    private void DeclineOption(Dialogue dialogue)
-    {
-        // Trigger the decline method specified in the dialogue
-        if (!string.IsNullOrEmpty(dialogue.declineMethod))
-        {
-            gameObject.SendMessage(dialogue.declineMethod);
-        }
-        else
-        {
-            EndDialogue();
-        }
-
-        AudioManager.instance.PlaySFX(7, null);
-    }
-
     public override void EndDialogue()
     {
         shopItemInfo.SetActive(false);
-        dialogueCamera.gameObject.GetComponent<CinemachineVirtualCamera>().LookAt = null;
-        dialogueCamera.transform.position = startingCamPosition.position;
-        dialogueCamera.transform.rotation = startingCamPosition.rotation;
-
-        player.Cam.ResetCamPos();
         base.EndDialogue();
     }
 
@@ -233,8 +191,8 @@ public class ShopManager : DialogueManager
     public void ReturnToShopKeeper()
     {
         dialogueCamera.GetComponent<CinemachineVirtualCamera>().LookAt = null;
-        dialogueCamera.transform.position = startingCamPosition.position;
-        dialogueCamera.transform.rotation = startingCamPosition.rotation;
+        dialogueCamera.transform.position = currentNPC.startingCamPosition.position;
+        dialogueCamera.transform.rotation = currentNPC.startingCamPosition.rotation;
         currentDialogue = currentNPC.dialogues[0];
         LoadNextDialogue(0);
         shopItemInfo.SetActive(false);

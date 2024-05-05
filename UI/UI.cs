@@ -9,6 +9,7 @@ public class UI : MonoBehaviour, ISaveManager
     public UI_FadeScreen fadeScreen;
     public GameObject endText;
     public GameObject restartButton;
+    public DialogueManager dialogueManager;
     [Space]
 
     public GameObject charcaterUI;
@@ -56,9 +57,6 @@ public class UI : MonoBehaviour, ISaveManager
 
         if (Input.GetKeyDown(KeyCode.Alpha7))
             SwitchWithKeyTo(optionsUI);
-
-
-
     }
 
 
