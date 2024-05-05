@@ -11,8 +11,8 @@ public class PlayerOldStats : MonoBehaviour
 
     private void Start()
     {
-       Controller = GameObject.FindGameObjectWithTag("UI").GetComponent<UICtrl>();
-       Rigid = GetComponent<Rigidbody>();
+       /*Controller = GameObject.FindGameObjectWithTag("UI").GetComponent<UICtrl>();
+       Rigid = GetComponent<Rigidbody>();*/
     }
 
     // Update is called once per frame
@@ -23,8 +23,8 @@ public class PlayerOldStats : MonoBehaviour
         //Controller.SetTime(LevelTimer);*/
 
         //get acceleration 
-        float Acel = Rigid.velocity.magnitude;
-        Controller.SetAcceleration(Mathf.RoundToInt(Acel));
+        /*float Acel = Rigid.velocity.magnitude;
+        Controller.SetAcceleration(Mathf.RoundToInt(Acel));*/
     }
 
     public void CollectCoin(int Amt)

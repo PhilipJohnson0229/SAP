@@ -67,10 +67,10 @@ public class SaveManager : MonoBehaviour
 
     public void SaveGame()
     {
-
+        Debug.Log("Saving Data");
         foreach(ISaveManager saveManager in saveManagers)
         {
-            saveManager.SaveData(ref gameData);
+            saveManager.SaveData(gameData);
         }
 
         dataHandler.Save(gameData);

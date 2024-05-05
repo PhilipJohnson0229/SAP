@@ -8,6 +8,7 @@ public class PlayerManager : MonoBehaviour, ISaveManager
     public Player player;
 
     public int currency;
+    public bool canMove = true;
     private void Awake()
     {
         if (instance != null)
@@ -44,7 +45,7 @@ public class PlayerManager : MonoBehaviour, ISaveManager
         this.currency = _data.currency;
     }
 
-    public void SaveData(ref GameData _data)
+    public void SaveData(GameData _data)
     {
         _data.currency = this.currency;
     }

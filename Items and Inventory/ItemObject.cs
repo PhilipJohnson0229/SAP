@@ -7,6 +7,8 @@ public class ItemObject : MonoBehaviour
     [SerializeField] private Rigidbody rb;
     [SerializeField] private ItemData itemData;
     [SerializeField] private Sprite icon;
+    public Transform camPos;
+    public Transform camTarg;
 
     private void Awake()
     {
@@ -30,7 +32,7 @@ public class ItemObject : MonoBehaviour
         itemData = _itemData;
         rb.velocity = _velocity;
 
-        SetupVisuals();
+        //SetupVisuals();
     }
 
     public void PickupItem()
@@ -46,6 +48,8 @@ public class ItemObject : MonoBehaviour
         Inventory.instance.AddItem(itemData);
         Destroy(gameObject);
     }
+
+    public ItemData GetData() => itemData;
 
   /*  private void OnTriggerEnter(Collider other)
     {

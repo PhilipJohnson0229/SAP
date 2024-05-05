@@ -25,6 +25,8 @@ public class CameraLockOn : MonoBehaviour
     public float ZLockDistance = 25.0f;
     public float ZUnlockDistance = 30.0f;
     public Vector3 offset;
+    public Vector3 startingPos;
+    public Quaternion startingRot;
 
 
     // Start is called before the first frame update
@@ -452,5 +454,11 @@ public class CameraLockOn : MonoBehaviour
     public void AddEnemyToSeenList(Transform newEnemy)
     {
         seenEnemies.Add(newEnemy);
+    }
+
+    public void ResetCamPos()
+    {
+        mainCamera.transform.position = startingPos;
+        mainCamera.transform.localRotation = Quaternion.identity;
     }
 }

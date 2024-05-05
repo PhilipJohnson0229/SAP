@@ -134,10 +134,6 @@ public class ItemData_Equipment : ItemData
         AddItemDescription(iceDamage, "Ice damage");
         AddItemDescription(lightingDamage, "Lighting dmg. ");
 
-
-
-
-
         for (int i = 0; i < itemEffects.Length; i++)
         {
             if (itemEffects[i].effectDescription.Length > 0)

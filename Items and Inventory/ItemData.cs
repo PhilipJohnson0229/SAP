@@ -23,6 +23,8 @@ public class ItemData : ScriptableObject
     public Sprite itemIcon;
     public Mesh itemPrefab;
     public string itemId;
+    public int buyerValue;
+    public int sellerValue;
 
     [Range(0, 100)]
     public float dropChance;

@@ -255,15 +255,26 @@ public class Player : Entity
     protected override void Update()
     {
         base.Update();
-        StateMachine.currentState.Update();
+
         PlayerAnimControl();
         debugTest.text = "Current State: " + StateMachine.currentState;
+
+        if (!PlayerManager.instance.canMove)
+            return;
+
+        StateMachine.currentState.Update();
     }
+
     protected override void FixedUpdate()
     {
         base.FixedUpdate();
-        StateMachine.currentState.FixedUpdate();
+
         gravity.Tick();
+
+        if (!PlayerManager.instance.canMove)
+            return;
+
+        StateMachine.currentState.FixedUpdate();
     }
 
     public void PlayerAnimControl()

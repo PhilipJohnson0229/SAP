@@ -144,7 +144,7 @@ public class UI : MonoBehaviour, ISaveManager
         }
     }
 
-    public void SaveData(ref GameData _data)
+    public void SaveData(GameData _data)
     {
         _data.volumeSettings.Clear();
 
