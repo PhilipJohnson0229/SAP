@@ -11,9 +11,10 @@ public class PlayerFallingDashState : PlayerAirState
     public override void Enter()
     {
         base.Enter();
-        player.Rigid.velocity = new Vector3(0, player.Rigid.velocity.y, 0);
+        //player.Rigid.velocity = new Vector3(0, player.Rigid.velocity.y, 0);
         stateTimer = player.dashDuration;
         player.dashUsageTimer = player.dashCooldown;
+        player.gravity.gravityScale = 2f;
         timeSinceLastDash = 0;
         player.Stats.MakeInvincible(true);
         player.fallingDashCount = 1;
@@ -25,6 +26,8 @@ public class PlayerFallingDashState : PlayerAirState
         player.dashed = true;
         timeSinceLastDash = Time.time;
         player.Stats.MakeInvincible(false);
+        player.gravity.gravityScale = 1f;
+        player.InAirTimer = 0;
     }
 
     public override void Update()
@@ -44,7 +47,8 @@ public class PlayerFallingDashState : PlayerAirState
             player.Visual.Landing();
             stateMachine.ChangeState(player.IdleState);
         }
-        else if (Grounded == Vector3.zero && stateTimer <= 0)
+        
+        if (stateTimer <= 0 && Grounded == Vector3.zero)
         {
             stateMachine.ChangeState(player.AirState);
         }

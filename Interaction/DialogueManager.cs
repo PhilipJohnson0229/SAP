@@ -29,7 +29,8 @@ public class DialogueManager : MonoBehaviour
     {
         Debug.Log("Initiating Dialogue");
         // Lock player movement
-        PlayerManager.instance.canMove = false;
+        PlayerManager.instance.HaltPlayerMovement();
+
         currentNPC.dialogueCamera.SetActive(true);
         dialogueCamera = currentNPC.dialogueCamera;
         currentDialogue = currentNPC.dialogues[0];
@@ -55,7 +56,6 @@ public class DialogueManager : MonoBehaviour
         }
         // Lock camera position
         dialogueCamera.GetComponent<CinemachineVirtualCamera>().Priority = 20; // Set the priority of the virtual camera higher than the player's camera
-        PlayerManager.instance.canMove = false;
     }
 
     public virtual void AcceptOption()
@@ -172,7 +172,8 @@ public class DialogueManager : MonoBehaviour
         currentNPC.dialogueCamera.SetActive(false);
 
         ui.inGameUI.SetActive(true);
-        PlayerManager.instance.canMove = true;
+
+        PlayerManager.instance.ResumePlayerMovement();
     }
 
     public void SetCurrentNPC(InteractableNPC npc) 

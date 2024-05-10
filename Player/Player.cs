@@ -83,7 +83,10 @@ public class Player : Entity
     public float[] primaryAttackSpeeds;
     public float[] primaryAirAttackSpeeds;
     public float counterAttackDuration = .2f;
-    public float weaponArtCooldown = 2f; 
+    public float weaponArtCooldown = 2f;
+    public float heavyAttackCooldown = 0.5f;
+    public bool isCharging;
+    public bool chargeAttackReleased;
 
     [Header("Turning")]
     public float TurnSpeed; //how fast we turn when on the ground
@@ -228,7 +231,7 @@ public class Player : Entity
         LeapForwardState = new PlayerLeapForwardState(this, StateMachine, "Jump");
         FallingDashState = new PlayerFallingDashState(this, StateMachine, "Jump");
         GrabLedgeState = new PlayerGrabLedgeState(this, StateMachine, "GrabLedge");
-        HeavyAttackState = new PlayerHeavyAttackState(this, StateMachine, "Attack");
+        HeavyAttackState = new PlayerHeavyAttackState(this, StateMachine, "HeavyAttack");
         FreeFallingState = new PlayerFreeFallingState(this, StateMachine, "FreeFall");
         PrimaryAttackState = new PlayerPrimaryAttackState(this, StateMachine, "Attack");
         AirWeaponArtState = new PlayerAirWeaponArtState(this, StateMachine, "AirAttack");

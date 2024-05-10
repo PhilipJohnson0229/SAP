@@ -157,7 +157,10 @@ public class PlayerAirState : PlayerState
 
             //Debug.Log(distanceToGround);
             // If the distance to the ground exceeds the free fall threshold, transition to free falling state
-            
+            if(distanceToGround > 15)
+            {
+                player.fallingDashCount = 1;
+            }
             if ((distanceToGround > thresholdHeight) && player.InAirTimer > 1.5f)
             {
                 stateMachine.ChangeState(player.FreeFallingState);

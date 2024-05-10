@@ -8,7 +8,7 @@ public class SkeletonGroundedState : EnemyState
     protected Enemy_Skeleton enemy;
     protected Player player;
 
-    public SkeletonGroundedState(EnemyStateMachine stateMachine, Enemy enemyBase, string animBoolName, Enemy_Skeleton _enemy) : base(stateMachine, enemyBase, animBoolName, _enemy)
+    public SkeletonGroundedState(EnemyStateMachine stateMachine, Enemy enemyBase, string animBoolName, Enemy_Skeleton _enemy) : base(stateMachine, enemyBase, animBoolName)
     {
         enemy = _enemy;
     }

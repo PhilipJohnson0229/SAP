@@ -168,8 +168,8 @@ public class EntityFX : MonoBehaviour
 
 
         float zRotation = Random.Range(-90, 90);
-        float xPosition = Random.Range(-.5f, .5f);
-        float yPosition = Random.Range(-.5f, .5f);
+        /*float xPosition = Random.Range(-.5f, .5f);
+        float yPosition = Random.Range(-.5f, .5f);*/
 
         Vector3 hitFxRotaion = new Vector3(0, 0, zRotation);
 
@@ -189,7 +189,7 @@ public class EntityFX : MonoBehaviour
 
         }
 
-        GameObject newHitFx = Instantiate(hitPrefab, _target.position + new Vector3(xPosition, yPosition), Quaternion.identity); // uncomment this if you want particle to follow target ,_target);
+        GameObject newHitFx = Instantiate(hitPrefab, _target.position + new Vector3(0,1,0), Quaternion.identity); // uncomment this if you want particle to follow target ,_target);
         newHitFx.transform.Rotate(hitFxRotaion);
         Destroy(newHitFx, .5f);
     }

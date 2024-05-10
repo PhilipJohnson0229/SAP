@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -83,6 +84,11 @@ public class PlayerHoverState : PlayerFlyState
         {
             player.weaponArtCooldown -= Time.deltaTime;
         }
+
+        if (player.heavyAttackCooldown > 0)
+        {
+            player.weaponArtCooldown -= Time.deltaTime;
+        }
     }
 
     public override void FixedUpdate()
@@ -96,20 +102,31 @@ public class PlayerHoverState : PlayerFlyState
     {
         Vector3 forward = player.Cam.mainCamera.transform.TransformDirection(Vector3.forward);
         // Camera forward Y component is relevant when flying.
-        forward = forward.normalized;
+        //forward = forward.normalized;
 
         Vector3 right = new Vector3(forward.z, 0, -forward.x);
         // Calculate target direction based on camera forward and direction key.
         Vector3 direction = forward * vertical + right * (horizontal * 2);
 
+        float targetHoverSpeed;
+        
         // Apply movement directly to velocity for smoother control
-        player.Rigid.velocity = direction * player.hoverSpeed;
+        if (Input.GetKey(KeyCode.LeftShift))
+        {
+           targetHoverSpeed = player.hoverSpeed * player.sprintFactor;
+        }
+        else
+        {
+            targetHoverSpeed = player.hoverSpeed;
+        }
+
+        player.Rigid.velocity = direction * targetHoverSpeed;
 
         // Rotate the player to face the direction of movement
         if (direction.magnitude >= 0.1f) // Adjust threshold for rotation
         {
             Quaternion targetRotation = Quaternion.LookRotation(direction);
-            player.Rigid.rotation = Quaternion.Slerp(player.Rigid.rotation, targetRotation, Time.deltaTime * player.TurnSpeed);
+            player.Rigid.rotation = Quaternion.Slerp(player.Rigid.rotation, targetRotation, Time.deltaTime * (player.TurnSpeed * 1.5f));
         }
     }
 }

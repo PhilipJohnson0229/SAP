@@ -32,6 +32,25 @@ public class PlayerAnimationTriggers : MonoBehaviour
         }
     }
 
+    private void HeavyAttackTrigger()
+    {
+        //We will capture all colliders in one frame that are within the sphere
+        Collider[] colliders = Physics.OverlapSphere(player.attackCheck.position, player.attackCheckRadius);
+
+        foreach (var hit in colliders)
+        {
+            if ((hit.GetComponent<Enemy>() != null))
+            {
+                EnemyStats _target = hit.GetComponent<EnemyStats>();
+
+                if (_target != null)
+                {
+                    player.Stats.DoHeavyDamage(_target);
+                }
+            }
+        }
+    }
+
     public void WeaponEffect()
     {
         ItemData_Equipment weaponData = Inventory.instance.GetEquipment(EquipmentType.Weapon);

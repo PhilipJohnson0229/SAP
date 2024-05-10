@@ -1,10 +1,10 @@
 ﻿using UnityEngine;
 
-public class Enemy_Skeleton_AnimationTriggers : MonoBehaviour
+public class Enemy_AnimationTriggers : MonoBehaviour
 {
     //This is shorthand to grab the component
     [SerializeField]
-    private Enemy_Skeleton enemy => GetComponentInParent<Enemy_Skeleton>();
+    private Enemy enemy => GetComponentInParent<Enemy>();
 
     public void AnimationTrigger()
     {

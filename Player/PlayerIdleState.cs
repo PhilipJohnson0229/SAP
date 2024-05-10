@@ -12,6 +12,8 @@ public class PlayerIdleState : PlayerGroundedState
     {
         base.Enter();
         player.soar = false;
+        player.isCharging = false;
+        //player.chargeAttackReleased = false;
         player.Rigid.velocity = Vector3.zero;
         player.Coli.Col.material.dynamicFriction = 1f;
         player.fallingDashCount = 0;
@@ -37,7 +39,7 @@ public class PlayerIdleState : PlayerGroundedState
             stateMachine.ChangeState(player.PrimaryAttackState);
         }
 
-        if (Input.GetKeyUp(KeyCode.O))
+        if (Input.GetKeyDown(KeyCode.O)  && player.heavyAttackCooldown < 0.1)
         {
             stateMachine.ChangeState(player.HeavyAttackState);
         }

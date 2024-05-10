@@ -64,7 +64,9 @@ public class EnemyStats : CharacterStats
     public override void TakeDamage(int _damage)
     {
         base.TakeDamage(_damage);
-        sm.ChangeState(damageState);
+
+        if(damageState != null)
+            sm.ChangeState(damageState);
     }
 
     protected override void Die()

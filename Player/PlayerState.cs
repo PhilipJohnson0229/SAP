@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Net;
 using UnityEngine;
 
 [System.Serializable]
@@ -139,7 +140,10 @@ public class PlayerState
         Vector3 directionToEnemy = (player.Cam.enemy.position - player.transform.position).normalized;
 
         // Ignore the Y component to avoid tilting the player up or down
-        directionToEnemy.y = 0f;
+        if(!player.hover)
+        {
+            directionToEnemy.y = 0f;
+        }        
 
         // Rotate the player to face the enemy
         Quaternion targetRotation = Quaternion.LookRotation(directionToEnemy);

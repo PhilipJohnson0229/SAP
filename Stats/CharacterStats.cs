@@ -161,6 +161,38 @@ public class CharacterStats : MonoBehaviour
 
     }
 
+    public virtual void DoHeavyDamage(CharacterStats _targetStats)
+    {
+        bool criticalStrike = false;
+
+
+        if (_targetStats.isInvincible)
+            return;
+
+        if (TargetCanAvoidAttack(_targetStats))
+            return;
+
+        //temp fix.  we need to figure out how to incorporate entity into player
+        _targetStats.GetComponent<Entity>().SetupKnockbackDir(transform);
+
+        int totalDamage = damage.GetValue() + strength.GetValue() + 2;
+
+        if (CanCrit())
+        {
+            totalDamage = CalculateCriticalDamage(totalDamage);
+            criticalStrike = true;
+        }
+
+        fx.CreateHitFx(_targetStats.transform, criticalStrike);
+
+        totalDamage = CheckTargetArmor(_targetStats, totalDamage);
+        _targetStats.TakeDamage(totalDamage);
+
+
+        DoMagicalDamage(_targetStats); // remove if you don't want to apply magic hit on primary attack
+
+    }
+
     #region Magical damage and ailemnts
 
     public virtual void DoMagicalDamage(CharacterStats _targetStats)

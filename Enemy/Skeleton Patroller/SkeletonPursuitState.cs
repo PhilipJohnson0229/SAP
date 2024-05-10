@@ -6,7 +6,7 @@ using UnityEngine.AI;
 public class SkeletonPursuitState : EnemyState
 {
     Enemy_Skeleton enemy;
-    public SkeletonPursuitState(EnemyStateMachine stateMachine, Enemy enemyBase, string animBoolName, Enemy_Skeleton _enemy) : base(stateMachine, enemyBase, animBoolName, _enemy)
+    public SkeletonPursuitState(EnemyStateMachine stateMachine, Enemy enemyBase, string animBoolName, Enemy_Skeleton _enemy) : base(stateMachine, enemyBase, animBoolName)
     {
         enemy = _enemy;
     }

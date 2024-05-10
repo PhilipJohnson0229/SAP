@@ -40,6 +40,7 @@ public class PlayerSoarState : PlayerFlyState
 
         player.Coli.FloorDis = 0.8f;
         player.InAirTimer = 0f;
+        player.fallingDashCount = 1;
     }
 
     public override void Update()

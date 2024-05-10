@@ -14,11 +14,13 @@ public class PlayerFlyState : PlayerState
         player.InAirTimer = 0;
         player.isFreeFalling = false;
         player.injuryProne = false;
+        player.hover = true;
     }
 
     public override void Exit()
     {
         base.Exit();
+        player.hover = false;
     }
 
     public override void Update()

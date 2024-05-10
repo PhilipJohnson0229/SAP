@@ -412,6 +412,13 @@ public class CameraLockOn : MonoBehaviour
         Vector3 rotateTo = enemy.position;
         lookAt(gameObject, rotateTo, "y", lockOnLooseness);
         lookAt(pivot, rotateTo, "x", lockOnLooseness);
+
+        /*// Check if angle exceeds the threshold or player's X rotation is too extreme
+        if (player.transform.eulerAngles.x > 80f || player.transform.eulerAngles.x < -80f)
+        {
+            // Release target lock or adjust camera behavior
+            zLock = false;
+        }*/
     }
 
     /// <summary>

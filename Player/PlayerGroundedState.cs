@@ -61,6 +61,11 @@ public class PlayerGroundedState : PlayerState
         {
             player.weaponArtCooldown -= Time.deltaTime;
         }
+
+        if(player.heavyAttackCooldown > 0)
+        {
+            player.heavyAttackCooldown -= Time.deltaTime;
+        }
     }
 
     public override void FixedUpdate()

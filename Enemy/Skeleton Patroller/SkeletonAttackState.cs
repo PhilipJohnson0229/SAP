@@ -4,7 +4,7 @@ public class SkeletonAttackState : EnemyState
 {
     private Enemy_Skeleton enemy;
 
-    public SkeletonAttackState(EnemyStateMachine stateMachine, Enemy enemyBase, string animBoolName, Enemy_Skeleton _enemy) : base(stateMachine, enemyBase, animBoolName, _enemy)
+    public SkeletonAttackState(EnemyStateMachine stateMachine, Enemy enemyBase, string animBoolName, Enemy_Skeleton _enemy) : base(stateMachine, enemyBase, animBoolName)
     {
         this.enemy = _enemy;
     }

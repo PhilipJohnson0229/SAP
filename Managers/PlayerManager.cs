@@ -9,6 +9,7 @@ public class PlayerManager : MonoBehaviour, ISaveManager
 
     public int currency;
     public bool canMove = true;
+
     private void Awake()
     {
         if (instance != null)
@@ -24,6 +25,7 @@ public class PlayerManager : MonoBehaviour, ISaveManager
 
     private void Start()
     {
+        //for testing
         currency += 458;
     }
     public bool HaveEnoughMoney(int _price)
@@ -49,4 +51,12 @@ public class PlayerManager : MonoBehaviour, ISaveManager
     {
         _data.currency = this.currency;
     }
+
+    public void HaltPlayerMovement()
+    {
+        canMove = false;
+        player.StateMachine.ChangeState(player.IdleState);
+    }
+
+    public void ResumePlayerMovement() => canMove = true;
 }
