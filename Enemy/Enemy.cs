@@ -3,6 +3,10 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
+[RequireComponent(typeof(Rigidbody))]
+[RequireComponent(typeof(EnemyStats))]
+[RequireComponent(typeof(CapsuleCollider))]
+[RequireComponent(typeof(EntityFX))]
 public class Enemy : Entity
 {
     public EnemyStateMachine stateMachine { get; private set; }
@@ -199,7 +203,7 @@ public class Enemy : Entity
     }
 
     public virtual void AnimationTrigger() => stateMachine.currentState.AnimationFinishTrigger();
-
+    public virtual void AnimationSpecialAttackTrigger() { }
     protected override void OnDrawGizmos()
     {
         base.OnDrawGizmos();

@@ -53,7 +53,6 @@ public class Enemy_Skeleton : Enemy
     protected override void Update()
     {
         base.Update();
-        stateMachine.currentState.Update();
 
         debug.text = stateMachine.currentState.ToString();
     }

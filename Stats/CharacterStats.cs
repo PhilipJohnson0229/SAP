@@ -144,7 +144,7 @@ public class CharacterStats : MonoBehaviour
         _targetStats.GetComponent<Entity>().SetupKnockbackDir(transform);
 
         int totalDamage = damage.GetValue() + strength.GetValue();
-
+        Debug.Log("Trying to hit the player with " + strength.GetValue() + " points of damage");
         if (CanCrit())
         {
             totalDamage = CalculateCriticalDamage(totalDamage);
@@ -368,7 +368,7 @@ public class CharacterStats : MonoBehaviour
 
     public virtual void TakeDamage(int _damage)
     {
-
+        Debug.Log("Trying to take "+ _damage +" damage");
         if (isInvincible)
             return;
 
@@ -398,7 +398,6 @@ public class CharacterStats : MonoBehaviour
 
     protected virtual void DecreaseHealthBy(int _damage)
     {
-
         if (isVulnerable)
             _damage = Mathf.RoundToInt(_damage * 1.1f);
 
@@ -427,13 +426,14 @@ public class CharacterStats : MonoBehaviour
     #region Stat calculations
     protected int CheckTargetArmor(CharacterStats _targetStats, int totalDamage)
     {
+        
         if (_targetStats.isChilled)
             totalDamage -= Mathf.RoundToInt(_targetStats.armor.GetValue() * .8f);
         else
             totalDamage -= _targetStats.armor.GetValue();
 
-
         totalDamage = Mathf.Clamp(totalDamage, 0, int.MaxValue);
+        
         return totalDamage;
     }
 

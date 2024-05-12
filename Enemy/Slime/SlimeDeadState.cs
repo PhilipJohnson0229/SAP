@@ -20,6 +20,12 @@ public class SlimeDeadState : EnemyState
         enemy.cd.enabled = false;
 
         stateTimer = .15f;
+
+        //release locked camera if locked on
+        if (PlayerManager.instance.player.Cam.isZLocked())
+        {
+            PlayerManager.instance.player.Cam.enemy = null;
+        }
     }
 
     public override void Update()

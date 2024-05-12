@@ -24,8 +24,8 @@ public class Enemy_Slime : Enemy
     [SerializeField] private SlimeType slimeType;
     [SerializeField] private int slimesToCreate;
     [SerializeField] private GameObject slimePrefab;
-    [SerializeField] private Vector2 minCreationVelocity;
-    [SerializeField] private Vector2 maxCreationVelocity;
+    [SerializeField] private Vector3 minCreationVelocity;
+    [SerializeField] private Vector3 maxCreationVelocity;
 
     [Header("Navigation")]
     public NavMeshAgent navMeshAgent;
@@ -77,7 +77,7 @@ public class Enemy_Slime : Enemy
         return false;
     }
 
-  
+
 
     public override void Die()
     {
@@ -98,22 +98,27 @@ public class Enemy_Slime : Enemy
         {
             GameObject newSlime = Instantiate(_slimePrefab, transform.position, Quaternion.identity);
 
-            newSlime.GetComponent<Enemy_Slime>().SetupSlime(facingDir);
+            newSlime.GetComponent<Enemy_Slime>().SetupSlime(waypoints);
         }
     }
 
-    public void SetupSlime(int _facingDir)
+    public void SetupSlime(List<Transform> _waypoints)
     {
 
         float xVelocity = Random.Range(minCreationVelocity.x, maxCreationVelocity.x);
+        float zVelocity = Random.Range(minCreationVelocity.z, maxCreationVelocity.z);
         float yVelocity = Random.Range(minCreationVelocity.y, maxCreationVelocity.y);
 
         isKnocked = true;
 
-        GetComponent<Rigidbody>().velocity = new Vector3(xVelocity * -facingDir, yVelocity);
+        waypoints = _waypoints;
+
+        GetComponent<Rigidbody>().velocity = new Vector3(xVelocity, yVelocity, zVelocity);
 
         Invoke("CancelKnockback", 1.5f);
     }
 
-    private void CancelKnockback() => isKnocked = false;
+    private void CancelKnockback(){
+        isKnocked = false;
+    }
 }

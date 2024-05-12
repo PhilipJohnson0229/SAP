@@ -21,7 +21,7 @@ public class Enemy_AnimationTriggers : MonoBehaviour
             if ((hit.GetComponent<Player>() != null))
             {
                 PlayerStats _target = hit.GetComponent<PlayerStats>();
-
+                
                 if (_target != null)
                 {
                     enemy.Stats.DoDamage(_target);
@@ -32,7 +32,7 @@ public class Enemy_AnimationTriggers : MonoBehaviour
 
     private void SpeicalAttackTrigger()
     {
-        //enemy.AnimationSpecialAttackTrigger();
+        enemy.AnimationSpecialAttackTrigger();
     }
 
     private void OpenCounterWindow() => enemy.OpenCounterAttackWindow();
