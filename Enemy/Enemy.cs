@@ -204,6 +204,7 @@ public class Enemy : Entity
 
     public virtual void AnimationTrigger() => stateMachine.currentState.AnimationFinishTrigger();
     public virtual void AnimationSpecialAttackTrigger() { }
+
     protected override void OnDrawGizmos()
     {
         base.OnDrawGizmos();

@@ -19,8 +19,8 @@ public class ItemDrop : MonoBehaviour
 
         for (int i = 0; i < possibleDrop.Length; i++)
         {
-            if (Random.Range(0, 100) <= possibleDrop[i].dropChance)
-                dropList.Add(possibleDrop[i]);
+            /*if (Random.Range(0, 100) <= possibleDrop[i].dropChance)
+                dropList.Add(possibleDrop[i]);*/
         }
 
 
@@ -29,7 +29,7 @@ public class ItemDrop : MonoBehaviour
             ItemData randomItem = dropList[Random.Range(0,dropList.Count - 1)];
 
             dropList.Remove(randomItem);
-            DropItem(randomItem);
+            //DropItem(randomItem);
         }
     }
 

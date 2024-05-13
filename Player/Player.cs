@@ -195,6 +195,7 @@ public class Player : Entity
     public float FlyingTimer; //the time before the animation stops flying
     public ParticleSystem windEffet;
 
+
     public int hoverBool; // Animator variable related to flying.
     public bool hover = false;
 
