@@ -66,6 +66,11 @@ public class PlayerGroundedState : PlayerState
         {
             player.heavyAttackCooldown -= Time.deltaTime;
         }
+
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            stateMachine.ChangeState(player.CounterAttackState);
+        }
     }
 
     public override void FixedUpdate()

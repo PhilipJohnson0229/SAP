@@ -21,8 +21,6 @@ public class PlayerHeavyAttackState : PlayerState
 
         AudioManager.instance.PlaySFX(2, null); // attack sound effect
 
-        player.SetZeroVelocity();
-
         if (player.Cam.enemy != null)
         {
             float distance = Vector3.Distance(player.transform.position, player.Cam.enemy.position);
@@ -41,6 +39,7 @@ public class PlayerHeavyAttackState : PlayerState
         player.Anim.SetInteger("ComboCounter", comboCounter);
         player.Anim.SetInteger("HeavyComboCounter", HeavyComboCounter);
         player.Anim.SetInteger("AttackLevel", player.attackLevel);
+        player.SetZeroVelocity();
 
         player.SetAttackVelocity(
             player.defaultHeavyAttackMovement.x,
@@ -53,6 +52,8 @@ public class PlayerHeavyAttackState : PlayerState
         chargeTimer = 0f;
 
         player.heavyAttackCooldown = 0.2f;
+
+        //player.Anim.applyRootMotion = true;
     }
 
 
@@ -64,6 +65,8 @@ public class PlayerHeavyAttackState : PlayerState
         player.chargeAttackReleased = false;
         HeavyComboCounter++;
         lastTimeAttacked = Time.time;
+        //player.Anim.applyRootMotion = false;
+
     }
 
     public override void Update()
@@ -72,7 +75,7 @@ public class PlayerHeavyAttackState : PlayerState
 
         if (stateTimer < 0)
         {
-            //player.SetZeroVelocity();
+            player.SetZeroVelocity();
         }
 
         if (triggerCalled)
@@ -162,5 +165,12 @@ public class PlayerHeavyAttackState : PlayerState
         // Adjust this calculation based on your game's design and balance
         float maxAnimationSpeed = .1f; // Maximum animation speed
         return Mathf.Lerp(1f, maxAnimationSpeed, chargeTime / maxChargeTime);
+    }
+
+    void OnAnimatorMove()
+    {
+        Vector3 newPosition = player.transform.position;
+        newPosition.z += player.Anim.GetFloat("Runspeed") * Time.deltaTime;
+        player.transform.position = newPosition;
     }
 }

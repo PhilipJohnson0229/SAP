@@ -38,12 +38,14 @@ public class PlayerPrimaryAttackState : PlayerState
         player.Anim.SetInteger("AttackLevel", player.attackLevel);
 
         player.SetAttackVelocity(
-            player.primaryAttackMovements[comboCounter].x , 
-            player.primaryAttackMovements[comboCounter].y, 
-            player.primaryAttackMovements[comboCounter].z, 
+            player.primaryAttackMovements[comboCounter].x,
+            player.primaryAttackMovements[comboCounter].y,
+            player.primaryAttackMovements[comboCounter].z,
             player.primaryAttackSpeeds[comboCounter]);
 
         stateTimer = .1f;
+
+        //player.Anim.applyRootMotion = true;
     }
 
 
@@ -53,6 +55,8 @@ public class PlayerPrimaryAttackState : PlayerState
         //player.StartCoroutine("BusyFor", .15f);
         comboCounter++;
         lastTimeAttacked = Time.time;
+
+        //player.Anim.applyRootMotion = false;
     }
 
     public override void Update()
@@ -69,4 +73,6 @@ public class PlayerPrimaryAttackState : PlayerState
             stateMachine.ChangeState(player.IdleState);
         }
     }
+
+   
 }

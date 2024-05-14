@@ -7,7 +7,9 @@ public class PlayerAnimationTriggers : MonoBehaviour
     //This is shorthand to grab the component
     [SerializeField] private Player player => GetComponentInParent<Player>();
     [SerializeField] private PlayerVisual Visual => GetComponentInParent<PlayerVisual>();
-
+    
+    [SerializeField]
+    MeleeWeaponTrail trail;
     public void AnimationTrigger()
     {
         player.AnimationTrigger();
@@ -77,9 +79,25 @@ public class PlayerAnimationTriggers : MonoBehaviour
         Visual.LightStep();
     }
 
+    public void EmitWeaponTrail()
+    {
+        trail.Emit = true;
+    }
+
+    public void MuteTrail()
+    {
+        trail.Emit = false;
+    }
+
     public void ThrowSword()
     {
         SkillManager.instance.sword.CreateSword();
         //player.swordModel.SetActive(false);
     }
+
+   /* void OnAnimatorMove()
+    {
+        player.transform.position += player.Anim.deltaPosition;
+        player.transform.forward = player.Anim.deltaRotation * transform.forward;
+    }*/
 }

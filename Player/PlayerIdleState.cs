@@ -41,6 +41,7 @@ public class PlayerIdleState : PlayerGroundedState
 
         if (Input.GetKeyDown(KeyCode.O)  && player.heavyAttackCooldown < 0.1)
         {
+            //player.SetZeroVelocity();
             stateMachine.ChangeState(player.HeavyAttackState);
         }
 

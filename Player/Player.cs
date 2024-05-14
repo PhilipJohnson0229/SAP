@@ -32,6 +32,7 @@ public class Player : Entity
     public PlayerAirHeavyAttackState AirHeavyAttackState { get; private set; }
     public PlayerAirWeaponArtState AirWeaponArtState { get; private set; }
     public PlayerFreeFallingState FreeFallingState { get; private set; }
+    public PlayerCounterAttackState CounterAttackState { get; private set; }
     #endregion
 
     #region Major Components
@@ -237,7 +238,8 @@ public class Player : Entity
         PrimaryAttackState = new PlayerPrimaryAttackState(this, StateMachine, "Attack");
         AirWeaponArtState = new PlayerAirWeaponArtState(this, StateMachine, "AirAttack");
         AirHeavyAttackState = new PlayerAirHeavyAttackState(this, StateMachine, "AirAttack");
-        PrimaryAirAttackState = new PlayerAirPrimaryAttackState(this, StateMachine, "AirAttack"); 
+        PrimaryAirAttackState = new PlayerAirPrimaryAttackState(this, StateMachine, "AirAttack");
+        CounterAttackState = new PlayerCounterAttackState(this, StateMachine, "Counter");
     }
 
     // Start is called before the first frame update
