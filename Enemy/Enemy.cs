@@ -60,6 +60,7 @@ public class Enemy : Entity
     protected override void FixedUpdate()
     {
         base.FixedUpdate();
+        stateMachine.currentState.FixedUpdate();
         gravity.Tick();
     }
 
@@ -199,7 +200,8 @@ public class Enemy : Entity
     public void StopPursuit()
     {
         isPursuing = false;
-        Nav.ResetPath(); // Clear the path to stop pursuing
+        if(Nav)
+            Nav.ResetPath(); // Clear the path to stop pursuing
     }
 
     public virtual void AnimationTrigger() => stateMachine.currentState.AnimationFinishTrigger();

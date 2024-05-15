@@ -204,6 +204,7 @@ public class Player : Entity
     public float ActGravAmt; //the actual gravity that is applied to our character
     public float ActionAirTimer; //the air timer counting our current actions performed in air
     public float FlownAdjustmentLerp = 1; //if we have flown this will be reset at 0, and effect turn speed on the ground
+    public PlayerRootmotionController rmController { get; private set; }
 
     public Text debugTest;
     public bool soar = false;
@@ -255,6 +256,8 @@ public class Player : Entity
         StateMachine.Initialize(IdleState);
         playerStats.damageState = DamageState;
         Skill = FindObjectOfType<SkillManager>();
+        //rmController = GetComponentInChildren<PlayerRootmotionController>();
+        //rmController.enabled = false;
     }
 
     // Update is called once per frame

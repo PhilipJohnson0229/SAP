@@ -46,6 +46,11 @@ public class EnemyState
         stateTimer -= Time.deltaTime;
     }
 
+    public virtual void FixedUpdate()
+    {
+        
+    }
+
     public virtual void AnimationFinishTrigger()
     {
         triggerCalled = true;

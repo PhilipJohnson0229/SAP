@@ -56,7 +56,7 @@ public class InteractableNPC : NPC
         if (currentState == NPCState.Interacting)
         {
             // Set the animator's Speed parameter to 0 (Idle state)
-            anim.SetFloat("Speed", 0f);
+            //anim.SetFloat("Speed", 0f);
         }
         else
         {

@@ -45,7 +45,8 @@ public class PlayerPrimaryAttackState : PlayerState
 
         stateTimer = .1f;
 
-        //player.Anim.applyRootMotion = true;
+        /*player.Anim.applyRootMotion = true;
+        player.rmController.enabled = true;*/
     }
 
 
@@ -56,7 +57,8 @@ public class PlayerPrimaryAttackState : PlayerState
         comboCounter++;
         lastTimeAttacked = Time.time;
 
-        //player.Anim.applyRootMotion = false;
+        /*player.Anim.applyRootMotion = false;
+        player.rmController.enabled = false;*/
     }
 
     public override void Update()

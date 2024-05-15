@@ -95,9 +95,5 @@ public class PlayerAnimationTriggers : MonoBehaviour
         //player.swordModel.SetActive(false);
     }
 
-   /* void OnAnimatorMove()
-    {
-        player.transform.position += player.Anim.deltaPosition;
-        player.transform.forward = player.Anim.deltaRotation * transform.forward;
-    }*/
+ 
 }

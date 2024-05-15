@@ -42,7 +42,8 @@ public class PlayerWeaponArtState : PlayerState
         player.weaponArtCooldown = .5f;
         stateTimer = .1f;
 
-        //player.Anim.applyRootMotion = true;
+        /*player.Anim.applyRootMotion = true;
+        player.rmController.enabled = true;*/
     }
 
 
@@ -51,7 +52,8 @@ public class PlayerWeaponArtState : PlayerState
         base.Exit();
         player.attackLevel = 0;
 
-        //player.Anim.applyRootMotion = false;
+       /* player.Anim.applyRootMotion = false;
+        player.rmController.enabled = false;*/
     }
 
     public override void Update()

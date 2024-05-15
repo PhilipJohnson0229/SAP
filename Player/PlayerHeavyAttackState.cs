@@ -11,6 +11,7 @@ public class PlayerHeavyAttackState : PlayerState
     private bool chargingAttackReleased;
     private float chargeTimer;
     private float maxChargeTime = 1f; // Maximum time for charging in seconds
+
     public PlayerHeavyAttackState(Player _player, PlayerStateMachine _playerStateMachine, string _animBoolName) : base(_player, _playerStateMachine, _animBoolName)
     {
     }
@@ -39,6 +40,7 @@ public class PlayerHeavyAttackState : PlayerState
         player.Anim.SetInteger("ComboCounter", comboCounter);
         player.Anim.SetInteger("HeavyComboCounter", HeavyComboCounter);
         player.Anim.SetInteger("AttackLevel", player.attackLevel);
+        
         player.SetZeroVelocity();
 
         player.SetAttackVelocity(
@@ -53,7 +55,8 @@ public class PlayerHeavyAttackState : PlayerState
 
         player.heavyAttackCooldown = 0.2f;
 
-        //player.Anim.applyRootMotion = true;
+        /*player.Anim.applyRootMotion = true;
+        player.rmController.enabled = true;*/
     }
 
 
@@ -65,8 +68,8 @@ public class PlayerHeavyAttackState : PlayerState
         player.chargeAttackReleased = false;
         HeavyComboCounter++;
         lastTimeAttacked = Time.time;
-        //player.Anim.applyRootMotion = false;
-
+        /*player.Anim.applyRootMotion = false;
+        player.rmController.enabled = false;*/
     }
 
     public override void Update()
@@ -84,7 +87,7 @@ public class PlayerHeavyAttackState : PlayerState
         }
 
         // Check if heavy attack button is pressed
-        if (Input.GetKey(KeyCode.O))
+        if (Input.GetKey(KeyCode.O) && !chargingAttackReleased)
         {
             // Start charging if not already charging
             if (!player.isCharging)
