@@ -18,7 +18,7 @@ public class SkeletonDaamgeState : EnemyState
         triggerCalled = false;
         if(enemy.Stats.isDead)
         {
-            stateMachine.ChangeState(enemy.skeletonDeadState);
+            enemy.Die();
         }
     }
 

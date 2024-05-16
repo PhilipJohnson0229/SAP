@@ -21,11 +21,19 @@ public class ArcherDeadState : EnemyState
 
         stateTimer = .15f;
 
-       /* //release locked camera if locked on
-        if (PlayerManager.instance.player.Cam.isZLocked())
+        if (enemy.targetLock != null)
         {
-            PlayerManager.instance.player.Cam.removeEnemy()
-        }*/
+            enemy.targetLock.removeLockOnCapability();
+        }
+    }
+
+    public override void Exit()
+    {
+        base.Exit();
+        if (enemy.targetLock != null)
+        {
+            enemy.targetLock.addLockOnCapability();
+        }
     }
 
     public override void Update()

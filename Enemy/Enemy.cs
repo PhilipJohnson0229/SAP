@@ -11,6 +11,8 @@ public class Enemy : Entity
 {
     public EnemyStateMachine stateMachine { get; private set; }
 
+    public ObjectLockOn targetLock;
+
     [Header("Stunned info")]
     public float stunDuration = 1;
     public Vector3 stunDirection = new Vector3(10, 12, 0);
@@ -139,42 +141,35 @@ public class Enemy : Entity
 
     public virtual bool IsPlayerWIthinAttackRange()
     {
-        // Define the number of raycasts in each direction
-        int raycastCountX = 4; // Number of raycasts across the x-axis
-        int raycastCountY = 4; // Number of raycasts across the y-axis
+        // Define the number of rows and columns in the grid
+        int rowCount = 4; // Number of rows
+        int columnCount = 4; // Number of columns
 
         // Define the maximum distance for the raycasts
         float maxDistance = playerCheckDistance;
 
         // Calculate the step size for the raycasts in each direction
-        float stepSizeX = maxDistance / (raycastCountX - 1);
-        float stepSizeY = maxDistance / (raycastCountY - 1);
+        float stepSizeX = maxDistance / (columnCount - 1);
+        float stepSizeY = maxDistance / (rowCount - 1);
 
-        // Iterate over the raycasts in the x direction
-        for (int i = 0; i < raycastCountX; i++)
+        // Iterate over the rows and columns of the grid
+        for (int row = 0; row < rowCount; row++)
         {
-            // Calculate the starting position for the raycast
-            Vector3 startPosition = playerChecker.position + playerChecker.right * (-maxDistance / 2.0f + i * stepSizeX);
-
-            // Perform the raycast
-            if (Physics.Raycast(startPosition, playerChecker.forward, maxDistance, whatIsPlayer))
+            for (int column = 0; column < columnCount; column++)
             {
-                return true; // Player detected
+                // Calculate the starting position for the raycast
+                Vector3 startPosition = playerChecker.position +
+                                         playerChecker.right * (column * stepSizeX - maxDistance / 2.0f) +
+                                         playerChecker.up * (row * stepSizeY - maxDistance / 2.0f);
+
+                // Perform the raycast
+                if (Physics.Raycast(startPosition, playerChecker.forward, maxDistance, whatIsPlayer))
+                {
+                    return true; // Player detected
+                }
             }
         }
 
-        // Iterate over the raycasts in the y direction
-        for (int i = 0; i < raycastCountY; i++)
-        {
-            // Calculate the starting position for the raycast
-            Vector3 startPosition = playerChecker.position + playerChecker.up * (-maxDistance / 2.0f + i * stepSizeY);
-
-            // Perform the raycast
-            if (Physics.Raycast(startPosition, playerChecker.forward, maxDistance, whatIsPlayer))
-            {
-                return true; // Player detected
-            }
-        }
 
         return false; // Player not detected
     }
@@ -214,38 +209,33 @@ public class Enemy : Entity
         Gizmos.color = Color.magenta;
         Gizmos.DrawLine(attackCheck.position, Pos2 + (attackCheck.forward * attackDistance));
 
-        // Define the number of raycasts in each direction
-        int raycastCountX = 4; // Number of raycasts across the x-axis
-        int raycastCountY = 4; // Number of raycasts across the y-axis
+        // Define the number of rows and columns in the grid
+        int rowCount = 5; // Number of rows
+        int columnCount = 5; // Number of columns
 
         // Define the maximum distance for the raycasts
         float maxDistance = playerCheckDistance;
 
         // Calculate the step size for the raycasts in each direction
-        float stepSizeX = maxDistance / (raycastCountX - 1);
-        float stepSizeY = maxDistance / (raycastCountY - 1);
+        float stepSizeX = maxDistance / (columnCount - 1);
+        float stepSizeY = maxDistance / (rowCount - 1);
 
-        // Draw raycasts in the x direction
-        for (int i = 0; i < raycastCountX; i++)
+        // Draw raycasts in both rows and columns
+        for (int row = 0; row < rowCount; row++)
         {
-            // Calculate the starting position for the raycast
-            Vector3 startPositionX = playerChecker.position + playerChecker.right * (-maxDistance / 2.0f + i * stepSizeX);
+            for (int column = 0; column < columnCount; column++)
+            {
+                // Calculate the starting position for the raycast
+                Vector3 startPosition = playerChecker.position +
+                                         playerChecker.right * (column * stepSizeX - maxDistance / 2.0f) +
+                                         playerChecker.up * (row * stepSizeY - maxDistance / 2.0f);
 
-            // Draw the raycast
-            Gizmos.color = Color.green;
-            Gizmos.DrawLine(startPositionX, startPositionX + playerChecker.forward * maxDistance);
+                // Draw the raycast
+                Gizmos.color = Color.green;
+                Gizmos.DrawLine(startPosition, startPosition + playerChecker.forward * maxDistance);
+            }
         }
 
-        // Draw raycasts in the y direction
-        for (int i = 0; i < raycastCountY; i++)
-        {
-            // Calculate the starting position for the raycast
-            Vector3 startPositionY = playerChecker.position + playerChecker.up * (-maxDistance / 2.0f + i * stepSizeY);
-
-            // Draw the raycast
-            Gizmos.color = Color.green;
-            Gizmos.DrawLine(startPositionY, startPositionY + playerChecker.forward * maxDistance);
-        }
 
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, huntingRange);

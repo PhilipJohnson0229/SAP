@@ -48,6 +48,7 @@ public class Enemy_Reaper : Enemy
         stateMachine.Initialize(idleState);
         enemyStats.sm = stateMachine;
         enemyStats.damageState = damageState;
+        targetLock = GetComponentInChildren<ObjectLockOn>();
     }
 
     protected override void Update()

@@ -57,6 +57,7 @@ public class Enemy_Shady : Enemy
         enemyStats = GetComponent<EnemyStats>();
         enemyStats.sm = stateMachine;
         enemyStats.damageState = damageState;
+        targetLock = GetComponentInChildren<ObjectLockOn>();
     }
 
     protected override void Update()

@@ -17,6 +17,7 @@ public class PlayerHoverState : PlayerFlyState
         // Set up the references.
         //deal with the multiple camers
         player.soar = false;
+        player.hover = true;
         player.Cam.transform.parent = null;
         player.Cam.gameObject.SetActive(true);
         player.CamFol.transform.parent = player.transform;
@@ -32,6 +33,7 @@ public class PlayerHoverState : PlayerFlyState
     public override void Exit()
     {
         base.Exit();
+        player.hover = false;
     }
 
     public override void Update()
@@ -121,6 +123,18 @@ public class PlayerHoverState : PlayerFlyState
         }
 
         player.Rigid.velocity = direction * targetHoverSpeed;
+
+        if (Input.GetKey(KeyCode.Q))
+        {
+
+            player.Rigid.AddForce(Vector3.up * 500);
+        }
+
+        if (Input.GetKey(KeyCode.E))
+        {
+
+            player.Rigid.AddForce(Vector3.down * 500);
+        }
 
         // Rotate the player to face the direction of movement
         if (direction.magnitude >= 0.1f) // Adjust threshold for rotation

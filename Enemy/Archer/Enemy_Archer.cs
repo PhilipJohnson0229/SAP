@@ -60,6 +60,7 @@ public class Enemy_Archer : Enemy
         stateMachine.Initialize(idleState);
         enemyStats.sm = stateMachine;
         enemyStats.damageState = damageState;
+        targetLock = GetComponentInChildren<ObjectLockOn>();
     }
 
     protected override void Update()

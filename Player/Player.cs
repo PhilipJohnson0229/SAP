@@ -234,13 +234,13 @@ public class Player : Entity
         LeapForwardState = new PlayerLeapForwardState(this, StateMachine, "Jump");
         FallingDashState = new PlayerFallingDashState(this, StateMachine, "Jump");
         GrabLedgeState = new PlayerGrabLedgeState(this, StateMachine, "GrabLedge");
-        HeavyAttackState = new PlayerHeavyAttackState(this, StateMachine, "HeavyAttack");
         FreeFallingState = new PlayerFreeFallingState(this, StateMachine, "FreeFall");
         PrimaryAttackState = new PlayerPrimaryAttackState(this, StateMachine, "Attack");
+        HeavyAttackState = new PlayerHeavyAttackState(this, StateMachine, "HeavyAttack");
         AirWeaponArtState = new PlayerAirWeaponArtState(this, StateMachine, "AirAttack");
+        CounterAttackState = new PlayerCounterAttackState(this, StateMachine, "Counter");
         AirHeavyAttackState = new PlayerAirHeavyAttackState(this, StateMachine, "AirAttack");
         PrimaryAirAttackState = new PlayerAirPrimaryAttackState(this, StateMachine, "AirAttack");
-        CounterAttackState = new PlayerCounterAttackState(this, StateMachine, "Counter");
     }
 
     // Start is called before the first frame update
@@ -278,7 +278,11 @@ public class Player : Entity
     {
         base.FixedUpdate();
 
-        gravity.Tick();
+        if (!IsGroundDetected())
+        {
+            gravity.Tick();
+        }
+        //gravity.Tick();
 
         if (!PlayerManager.instance.canMove)
             return;

@@ -26,6 +26,20 @@ public class SkeletonDeadState : EnemyState
         {
             PlayerManager.instance.player.Cam.enemy = null;
         }
+
+        if (enemy.targetLock != null)
+        {
+            enemy.targetLock.removeLockOnCapability();
+        }
+    }
+
+    public override void Exit()
+    {
+        base.Exit();
+        if (enemy.targetLock != null)
+        {
+            enemy.targetLock.addLockOnCapability();
+        }
     }
 
     public override void Update()

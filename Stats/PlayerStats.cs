@@ -17,6 +17,8 @@ public class PlayerStats : CharacterStats
     {
         base.TakeDamage(_damage);
 
+        //this is ok for now but we need a separate AirDamageState for air combat
+        //we can use player.hover to check for flight
         player.StateMachine.ChangeState(damageState);
     }
 

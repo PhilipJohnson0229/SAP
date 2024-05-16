@@ -43,7 +43,7 @@ public class PlayerPrimaryAttackState : PlayerState
             player.primaryAttackMovements[comboCounter].z,
             player.primaryAttackSpeeds[comboCounter]);
 
-        stateTimer = .1f;
+        stateTimer = .3f;
 
         /*player.Anim.applyRootMotion = true;
         player.rmController.enabled = true;*/
@@ -57,6 +57,7 @@ public class PlayerPrimaryAttackState : PlayerState
         comboCounter++;
         lastTimeAttacked = Time.time;
 
+
         /*player.Anim.applyRootMotion = false;
         player.rmController.enabled = false;*/
     }
@@ -67,7 +68,7 @@ public class PlayerPrimaryAttackState : PlayerState
 
         if (stateTimer < 0)
         {
-            //player.SetZeroVelocity();
+            player.SetZeroVelocity();
         }
 
         if (triggerCalled)
@@ -75,6 +76,4 @@ public class PlayerPrimaryAttackState : PlayerState
             stateMachine.ChangeState(player.IdleState);
         }
     }
-
-   
 }

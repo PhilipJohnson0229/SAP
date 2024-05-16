@@ -16,8 +16,21 @@ public class ShadyDeadState : EnemyState
         base.Enter();
 
         enemy.SetZeroVelocity();
+
+        if (enemy.targetLock != null)
+        {
+            enemy.targetLock.removeLockOnCapability();
+        }
     }
 
+    public override void Exit()
+    {
+        base.Exit();
+        if (enemy.targetLock != null)
+        {
+            enemy.targetLock.addLockOnCapability();
+        }
+    }
     public override void Update()
     {
         base.Update();

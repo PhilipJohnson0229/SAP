@@ -4,15 +4,22 @@ using UnityEngine;
 
 public class ReaperDamageState : EnemyState
 {
-    Enemy_Reaper reaper;
+    Enemy_Reaper enemy;
     public ReaperDamageState(EnemyStateMachine stateMachine, Enemy enemyBase, string animBoolName, Enemy_Reaper _reaper) : base(stateMachine, enemyBase, animBoolName)
     {
-        reaper = _reaper;
+        enemy = _reaper;
     }
 
     public override void Enter()
     {
         base.Enter();
+        Debug.Log("Just received damage and were in the damaged state");
+        triggerCalled = false;
+
+        if (enemy.Stats.isDead)
+        {
+            enemy.Die();
+        }
     }
 
     public override void Exit()
@@ -23,10 +30,10 @@ public class ReaperDamageState : EnemyState
     public override void Update()
     {
         base.Update();
-    }
 
-    public override void FixedUpdate()
-    {
-        base.FixedUpdate();
+        if (triggerCalled)
+        {
+            stateMachine.ChangeState(enemy.battleState);
+        }
     }
 }

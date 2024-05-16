@@ -48,6 +48,7 @@ public class Enemy_Skeleton : Enemy
         stateMachine.Initialize(skeletonIdleState);
         enemyStats.sm = stateMachine;
         enemyStats.damageState = skeletonDaamgeState;
+        targetLock = GetComponentInChildren<ObjectLockOn>();
     }
 
     protected override void Update()

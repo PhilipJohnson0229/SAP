@@ -18,7 +18,7 @@ public class ArcherDamageState : EnemyState
         triggerCalled = false;
         if (enemy.Stats.isDead)
         {
-            stateMachine.ChangeState(enemy.deadState);
+            enemy.Die();
         }
     }
 

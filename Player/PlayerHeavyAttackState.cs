@@ -49,7 +49,7 @@ public class PlayerHeavyAttackState : PlayerState
             player.defaultHeavyAttackMovement.z,
             2f);
 
-        stateTimer = .1f;
+        stateTimer = .4f;
         player.isCharging = false;
         chargeTimer = 0f;
 
