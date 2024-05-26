@@ -213,4 +213,14 @@ public class EntityFX : MonoBehaviour
             }
         }
     }
+
+    public void HideHealthBar()
+    {
+        myHealthBar.SetActive(false );
+    }
+
+    public void ShowHealthBar()
+    {
+        myHealthBar.SetActive(true);
+    }
 }

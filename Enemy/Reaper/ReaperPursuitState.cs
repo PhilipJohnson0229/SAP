@@ -25,7 +25,7 @@ public class ReaperPursuitState : EnemyState
     public override void Update()
     {
         base.Update();
-        distanceToPlayer = Vector3.Distance(enemy.transform.position, PlayerManager.instance.player.transform.position);
+        distanceToPlayer = Mathf.Abs(Vector3.Distance(enemy.transform.position, PlayerManager.instance.player.transform.position));
 
         if (distanceToPlayer < enemy.attackDistance)
         {

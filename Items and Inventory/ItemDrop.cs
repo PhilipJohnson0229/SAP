@@ -14,22 +14,29 @@ public class ItemDrop : MonoBehaviour
     {
         //Debug.Log("Trying to drop items");
 
-        if (dropList.Count <= 0)
-            return;
-
-        for (int i = 0; i < possibleDrop.Length; i++)
+        if (possibleDrop.Length == 0)
         {
-            /*if (Random.Range(0, 100) <= possibleDrop[i].dropChance)
-                dropList.Add(possibleDrop[i]);*/
+            Debug.Log("Item Pool is empty. Enemy cannot drop items.");
+            return;
         }
 
 
+        foreach (ItemData item in possibleDrop)
+        {
+            if (item != null && Random.Range(0, 100) < item.dropChance)
+                dropList.Add(item);
+        }
+
         for (int i = 0; i < possibleItemDrop; i++)
         {
-            ItemData randomItem = dropList[Random.Range(0,dropList.Count - 1)];
+            if (dropList.Count > 0)
+            {
+                int randomIndex = Random.Range(0, dropList.Count);
+                ItemData itemToDrop = possibleDrop[randomIndex];
 
-            dropList.Remove(randomItem);
-            //DropItem(randomItem);
+                DropItem(itemToDrop);
+                dropList.Remove(itemToDrop);
+            }
         }
     }
 

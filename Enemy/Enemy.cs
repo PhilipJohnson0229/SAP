@@ -165,6 +165,7 @@ public class Enemy : Entity
                 // Perform the raycast
                 if (Physics.Raycast(startPosition, playerChecker.forward, maxDistance, whatIsPlayer))
                 {
+                    Debug.Log("Found the player for attack");
                     return true; // Player detected
                 }
             }

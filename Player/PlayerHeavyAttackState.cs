@@ -65,7 +65,6 @@ public class PlayerHeavyAttackState : PlayerState
         base.Exit();
         player.isCharging = false;
         //chargingAttackReleased = false;
-        player.chargeAttackReleased = false;
         HeavyComboCounter++;
         lastTimeAttacked = Time.time;
         /*player.Anim.applyRootMotion = false;
@@ -87,7 +86,7 @@ public class PlayerHeavyAttackState : PlayerState
         }
 
         // Check if heavy attack button is pressed
-        if (Input.GetKey(KeyCode.O) && !chargingAttackReleased)
+        /*if (Input.GetKey(KeyCode.O))
         {
             // Start charging if not already charging
             if (!player.isCharging)
@@ -107,10 +106,10 @@ public class PlayerHeavyAttackState : PlayerState
             player.Anim.SetFloat("AttackCharge", chargePercent);
 
             float animationSpeed = CalculateAnimationSpeed(chargePercent);
-            player.Anim.SetFloat("ChargedAttackSpeed", animationSpeed); 
+            player.Anim.SetFloat("ChargedAttackSpeed", animationSpeed);
             // Assuming you have a parameter "HeavyAttackSpeed" in your animator controller
 
-            if(chargePercent < 0.5)
+            if (chargePercent < 0.5)
             {
                 player.Anim.speed = animationSpeed;
             }
@@ -123,11 +122,11 @@ public class PlayerHeavyAttackState : PlayerState
         else
         {
             player.isCharging = false;
-            player.chargeAttackReleased = true;
+            //player.chargeAttackReleased = true;
             chargeTimer = 0f;
             player.Anim.speed = 1f;
             player.Anim.SetFloat("AttackCharge", 1);
-        }
+        }*/
     }
 
     private void PerformHeavyAttack(float chargeTime)
@@ -168,12 +167,5 @@ public class PlayerHeavyAttackState : PlayerState
         // Adjust this calculation based on your game's design and balance
         float maxAnimationSpeed = .1f; // Maximum animation speed
         return Mathf.Lerp(1f, maxAnimationSpeed, chargeTime / maxChargeTime);
-    }
-
-    void OnAnimatorMove()
-    {
-        Vector3 newPosition = player.transform.position;
-        newPosition.z += player.Anim.GetFloat("Runspeed") * Time.deltaTime;
-        player.transform.position = newPosition;
     }
 }

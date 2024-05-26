@@ -15,6 +15,9 @@ public class ObjectLockOn : MonoBehaviour
     public float xCursorChange = 0.0f;
     public float yCursorChange = 0.0f;
 
+    [SerializeField]
+    private Enemy entity;
+
     private void Start()
     {
         mainCamera = GameObject.FindWithTag("MainCamera").GetComponent<Camera>();
@@ -22,7 +25,7 @@ public class ObjectLockOn : MonoBehaviour
         cameraScript = mainCameraTransform.parent.parent.gameObject.GetComponent<CameraLockOn>();
         layers = LayerMask.GetMask(layernames);
         isInList = false;
-
+        entity = GetComponentInParent<Enemy>();
     }
 
     private void Update()
@@ -41,6 +44,7 @@ public class ObjectLockOn : MonoBehaviour
         {
             cameraScript.AddEnemyToSeenList(transform);
             isInList = true;
+            //entity.Fx.ShowHealthBar();
         }
 
         //Locked on enemy and is too far
@@ -50,12 +54,20 @@ public class ObjectLockOn : MonoBehaviour
             isInList = false;
         }
 
-
         //Not locked on enemy and something gets in the way or is too far
         else if (enemy != transform && isInList && (!amIVisible() || distancefromCamera > ZLockDistance || Physics.Linecast(mainCameraTransform.position, new Vector3(transform.position.x, transform.position.y + yCursorChange, transform.position.z), layers)))
         {
             cameraScript.removeEnemy(transform);
             isInList = false;
+        }
+
+        if (enemy == transform)
+        {
+            entity.Fx.ShowHealthBar();
+        }
+        else
+        {
+            entity.Fx.HideHealthBar();
         }
     }
 

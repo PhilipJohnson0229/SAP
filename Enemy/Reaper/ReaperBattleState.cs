@@ -40,7 +40,7 @@ public class ReaperBattleState : EnemyState
             stateMachine.ChangeState(enemy.idleState);
         }
 
-        distanceToPlayer = Vector3.Distance(enemy.transform.position, player.transform.position);
+        distanceToPlayer = Mathf.Abs(Vector3.Distance(enemy.transform.position, player.transform.position));
 
         if (enemy.IsPlayerWIthinAttackRange())
         {

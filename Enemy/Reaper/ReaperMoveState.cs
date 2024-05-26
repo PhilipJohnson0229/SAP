@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class ReaperMoveState : ReaperFlyingState
 {
+    private float maxMoveTime = 10f;
     public ReaperMoveState(EnemyStateMachine stateMachine, Enemy enemyBase, string animBoolName, Enemy_Reaper _reaper) : base(stateMachine, enemyBase, animBoolName, _reaper)
     {
         enemy = _reaper;

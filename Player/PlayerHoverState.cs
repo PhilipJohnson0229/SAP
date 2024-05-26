@@ -127,13 +127,13 @@ public class PlayerHoverState : PlayerFlyState
         if (Input.GetKey(KeyCode.Q))
         {
 
-            player.Rigid.AddForce(Vector3.up * 500);
+            player.Rigid.AddForce(player.transform.up * 500);
         }
 
         if (Input.GetKey(KeyCode.E))
         {
 
-            player.Rigid.AddForce(Vector3.down * 500);
+            player.Rigid.AddForce(-player.transform.up * 500);
         }
 
         // Rotate the player to face the direction of movement

@@ -24,7 +24,7 @@ public class ReaperIdleState : ReaperFlyingState
     public override void Update()
     {
         base.Update();
-        if (enemy.IsPlayerWIthinAttackRange())
+        if (enemy.IPlayerWIthinAttackRange())
         {
             stateMachine.ChangeState(enemy.battleState);
         }
