@@ -74,12 +74,6 @@ public class ReaperFlyingState : EnemyState
         int randomIndex = Random.Range(0, enemy.waypoints.Count);
         enemy.currentWaypointIndex = randomIndex;
 
-        /*while (randomIndex == enemy.currentWaypointIndex)
-        {
-            randomIndex = Random.Range(0, enemy.waypoints.Count);
-            enemy.currentWaypointIndex = randomIndex;
-        }*/
-
         //enemy.navMeshAgent.SetDestination(enemy.waypoints[randomIndex].position);
         //we have our destination, now we need to move to it
         //we also need to rotate towards it.

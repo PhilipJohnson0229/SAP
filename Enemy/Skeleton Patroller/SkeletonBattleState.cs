@@ -42,16 +42,17 @@ public class SkeletonBattleState : SkeletonGroundedState
             stateMachine.ChangeState(enemy.skeletonIdleState);
         }
 
-        distanceToPlayer = Vector3.Distance(enemy.transform.position, player.transform.position);
+        distanceToPlayer = Mathf.Abs(Vector3.Distance(enemy.transform.position, player.transform.position));
+        bool readyToAttack = distanceToPlayer < enemy.attackRange;
 
-        if (enemy.IsPlayerWIthinAttackRange())
+        if (readyToAttack)
         {
             stateTimer = enemy.battleTime;
 
             if (CanAttack())
                 stateMachine.ChangeState(enemy.skeletonAttackState);
         }
-        else if (enemy.CanSeePlayer() && !enemy.IsPlayerWIthinAttackRange() && distanceToPlayer < enemy.aggroRange)
+        else if (enemy.CanSeePlayer() && !readyToAttack && distanceToPlayer < enemy.aggroRange)
         {
             stateMachine.ChangeState(enemy.skeletonPursuitState);
         }

@@ -45,16 +45,17 @@ public class SlimeBattleState : EnemyState
             stateMachine.ChangeState(enemy.idleState);
         }
 
-        distanceToPlayer = Vector3.Distance(enemy.transform.position, player.transform.position);
+        distanceToPlayer = Mathf.Abs(Vector3.Distance(enemy.transform.position, player.transform.position));
+        bool readyToAttack = distanceToPlayer < enemy.attackRange;
 
-        if (enemy.IsPlayerWIthinAttackRange())
+        if (readyToAttack)
         {
             stateTimer = enemy.battleTime;
 
             if (CanAttack())
                 stateMachine.ChangeState(enemy.attackState);
         }
-        else if (enemy.CanSeePlayer() && !enemy.IsPlayerWIthinAttackRange() && distanceToPlayer < enemy.aggroRange)
+        else if (enemy.CanSeePlayer() && !readyToAttack && distanceToPlayer < enemy.aggroRange)
         {
             stateMachine.ChangeState(enemy.pursuitState);
         }

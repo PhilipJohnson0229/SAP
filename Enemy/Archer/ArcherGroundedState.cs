@@ -27,8 +27,10 @@ public class ArcherGroundedState : EnemyState
     public override void Update()
     {
         base.Update();
+        distanceToPlayer = Mathf.Abs(Vector3.Distance(enemy.transform.position, player.transform.position));
+        bool closeEnoughToAttack = distanceToPlayer < enemy.attackRange;
 
-        if (enemy.IsPlayerWIthinAttackRange() || Vector3.Distance(enemy.transform.position, player.transform.position) < enemy.aggroRange)
+        if (closeEnoughToAttack || distanceToPlayer < enemy.aggroRange)
         {
             stateMachine.ChangeState(enemy.battleState);
         }

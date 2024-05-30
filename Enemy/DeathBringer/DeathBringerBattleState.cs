@@ -29,13 +29,15 @@ public class DeathBringerBattleState : EnemyState
     {
         base.Update();
 
+        distanceToPlayer = Mathf.Abs(Vector3.Distance(enemy.transform.position, player.transform.position));
+        bool readyToAttack = distanceToPlayer < enemy.attackRange;
+
         if (enemy.CanSeePlayer())
         {
             stateTimer = enemy.battleTime;
 
-            if (enemy.IsPlayerWIthinAttackRange() && 
-                Mathf.Abs(Vector3.Distance(player.transform.position, enemy.transform.position))
-                < enemy.attackDistance)
+            
+            if (readyToAttack)
             {
                 if (CanAttack())
                     stateMachine.ChangeState(enemy.attackState);
@@ -49,8 +51,7 @@ public class DeathBringerBattleState : EnemyState
         else if (player.position.x < enemy.transform.position.x)
             moveDir = -1;
 
-        if (enemy.CanSeePlayer() && enemy.IsPlayerWIthinAttackRange() && 
-            Mathf.Abs(Vector3.Distance(player.transform.position, enemy.transform.position)) 
+        if (enemy.CanSeePlayer() && readyToAttack && distanceToPlayer 
             < enemy.attackDistance - .1f)
             return;
         enemy.SetVelocity(enemy.moveSpeed * moveDir, rb.velocity.y);

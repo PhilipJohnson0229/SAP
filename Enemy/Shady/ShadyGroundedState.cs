@@ -27,7 +27,10 @@ public class ShadyGroundedState : EnemyState
     {
         base.Update();
         enemy.Anim.SetFloat("speed", enemy.Rigid.velocity.z);
-        if (enemy.IsPlayerWIthinAttackRange() || Vector3.Distance(enemy.transform.position, player.transform.position) < enemy.aggroRange)
+        distanceToPlayer = Mathf.Abs(Vector3.Distance(enemy.transform.position, player.transform.position));
+        bool readyToAttack = distanceToPlayer < enemy.attackRange;
+
+        if (readyToAttack || distanceToPlayer < enemy.aggroRange)
         {
             stateMachine.ChangeState(enemy.battleState);
         }

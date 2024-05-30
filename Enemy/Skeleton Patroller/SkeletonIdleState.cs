@@ -26,7 +26,10 @@ public class SkeletonIdleState : SkeletonGroundedState
     {
         base.Update();
 
-        if(enemy.IsPlayerWIthinAttackRange())
+        distanceToPlayer = Mathf.Abs(Vector3.Distance(enemy.transform.position, player.transform.position));
+        bool closeEnoughToAttack = distanceToPlayer < enemy.attackRange;
+
+        if (closeEnoughToAttack)
         {
             stateMachine.ChangeState(enemy.skeletonBattleState);
         }

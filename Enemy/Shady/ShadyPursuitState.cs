@@ -36,7 +36,7 @@ public class ShadyPursuitState : EnemyState
             stateMachine.ChangeState(enemy.battleState);
         }
 
-        if (distanceToPlayer > enemy.aggroRange)
+        if (distanceToPlayer > enemy.aggroRange || enemy.isWallDetected)
         {
             stateMachine.ChangeState(enemy.idleState);
         }

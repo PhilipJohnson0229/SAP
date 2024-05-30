@@ -39,14 +39,14 @@ public class ArcherBattleState : EnemyState
         {
             stateTimer = enemy.battleTime;
 
-            if (Vector3.Distance(enemy.transform.position, player.transform.position)
+            if (Mathf.Abs(Vector3.Distance(enemy.transform.position, player.transform.position))
                 < enemy.safeDistance)
             {
                 if (CanJump())
                     stateMachine.ChangeState(enemy.jumpState);
             }
 
-            if (Vector3.Distance(enemy.transform.position, player.transform.position) 
+            if (Mathf.Abs(Vector3.Distance(enemy.transform.position, player.transform.position)) 
                 < enemy.attackDistance)
             {
                 if (CanAttack())

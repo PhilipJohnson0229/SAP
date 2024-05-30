@@ -24,7 +24,11 @@ public class ReaperIdleState : ReaperFlyingState
     public override void Update()
     {
         base.Update();
-        if (enemy.IsPlayerWIthinAttackRange())
+
+        distanceToPlayer = Mathf.Abs(Vector3.Distance(enemy.transform.position, player.transform.position));
+        bool readyToAttack = distanceToPlayer < enemy.attackRange;
+
+        if (readyToAttack)
         {
             stateMachine.ChangeState(enemy.battleState);
         }

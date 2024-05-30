@@ -37,7 +37,7 @@ public class SkeletonPursuitState : EnemyState
             stateMachine.ChangeState(enemy.skeletonBattleState);
         }
 
-        if (distanceToPlayer > enemy.aggroRange)
+        if (distanceToPlayer > enemy.aggroRange || enemy.isWallDetected)
         {
             stateMachine.ChangeState(enemy.skeletonIdleState);
         }
