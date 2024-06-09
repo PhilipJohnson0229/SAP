@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.AI;
 
 public class Enemy_DeathBringer : Enemy
 {
@@ -23,7 +24,7 @@ public class Enemy_DeathBringer : Enemy
     public float spellCooldown;
     public float lastTimeCast;
     [SerializeField] private float spellStateCooldown;
-    [SerializeField] private Vector2 spellOffset;
+    [SerializeField] private Vector3 spellOffset;
 
     [Header("Teleport details")]
     //[SerializeField] private BoxCollider arena;
@@ -32,7 +33,7 @@ public class Enemy_DeathBringer : Enemy
     public float defaultChanceToTeleport = 25;
 
     public Transform[] spawnpoints;
-
+    public NavMeshAgent navMeshAgent;
     public TMP_Text debugText;
 
     protected override void Awake()
@@ -52,7 +53,7 @@ public class Enemy_DeathBringer : Enemy
     protected override void Start()
     {
         base.Start();
-
+        navMeshAgent = GetComponent<NavMeshAgent>();
         stateMachine.Initialize(idleState);
     }
 
@@ -78,7 +79,7 @@ public class Enemy_DeathBringer : Enemy
         if (player.Rigid.velocity.x != 0)
             xOffset = player.facingDir * spellOffset.x;
 
-        Vector3 spellPosition = new Vector3(player.transform.position.x + xOffset, player.transform.position.y + spellOffset.y);
+        Vector3 spellPosition = new Vector3(player.transform.position.x + xOffset, player.transform.position.y + spellOffset.y, player.transform.position.z + spellOffset.z);
 
         GameObject newSpell = Instantiate(spellPrefab, spellPosition, Quaternion.identity);
         newSpell.GetComponent<DeathBringerSpell_Controller>().SetupSpell(Stats);

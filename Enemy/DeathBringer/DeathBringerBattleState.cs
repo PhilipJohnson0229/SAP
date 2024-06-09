@@ -21,14 +21,11 @@ public class DeathBringerBattleState : EnemyState
 
         if (player.GetComponent<PlayerStats>().isDead)
             stateMachine.ChangeState(enemy.idleState);
-
-
     }
 
     public override void Update()
     {
         base.Update();
-
         distanceToPlayer = Mathf.Abs(Vector3.Distance(enemy.transform.position, player.transform.position));
         bool readyToAttack = distanceToPlayer < enemy.attackRange;
 
@@ -46,15 +43,11 @@ public class DeathBringerBattleState : EnemyState
             }
         }
 
-        if (player.position.x > enemy.transform.position.x)
-            moveDir = 1;
-        else if (player.position.x < enemy.transform.position.x)
-            moveDir = -1;
-
         if (enemy.CanSeePlayer() && readyToAttack && distanceToPlayer 
             < enemy.attackDistance - .1f)
             return;
-        enemy.SetVelocity(enemy.moveSpeed * moveDir, rb.velocity.y);
+        //enemy.SetVelocity(enemy.moveSpeed * moveDir, rb.velocity.y);
+        enemy.navMeshAgent.SetDestination(player.transform.position);
     }
 
     public override void Exit()
@@ -72,5 +65,13 @@ public class DeathBringerBattleState : EnemyState
         }
 
         return false;
+    }
+
+    private void RotateToFacePlayer()
+    {
+        Vector3 rotation = Quaternion.LookRotation(player.transform.position - enemy.transform.position).eulerAngles;
+        rotation.x = 0f;
+
+        enemy.transform.rotation = Quaternion.Euler(rotation);
     }
 }

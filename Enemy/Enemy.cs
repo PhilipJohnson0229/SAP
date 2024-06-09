@@ -177,7 +177,6 @@ public class Enemy : Entity
 
     public bool CanSeePlayer()
     {
-        Debug.Log("Looking for the player");
         RaycastHit hit;
 
         // Calculate the direction to the player
@@ -186,7 +185,6 @@ public class Enemy : Entity
         // Check if there's line of sight to the player using a SphereCast
         if (Physics.SphereCast(transform.position, huntingRange, directionToPlayer.normalized, out hit, whatIsPlayer))
         {
-            Debug.Log("Found the player");
             return true;
         }
 
@@ -201,6 +199,7 @@ public class Enemy : Entity
     }
 
     public virtual void AnimationTrigger() => stateMachine.currentState.AnimationFinishTrigger();
+    
     public virtual void AnimationSpecialAttackTrigger() { }
 
     protected override void OnDrawGizmos()

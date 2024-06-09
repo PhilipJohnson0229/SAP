@@ -36,7 +36,6 @@ public class DeathBringerIdleState : EnemyState
         if (stateTimer < 0 && enemy.bossFightBegun)
         {
             stateMachine.ChangeState(enemy.battleState);
-            Debug.Log("were trying to move now");
         }
             
 
