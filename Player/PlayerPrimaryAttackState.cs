@@ -19,7 +19,7 @@ public class PlayerPrimaryAttackState : PlayerState
         AudioManager.instance.PlaySFX(2, null); // attack sound effect
 
         player.SetZeroVelocity();
-
+ 
         if (player.Cam.enemy != null)
         {
             float distance = Vector3.Distance(player.transform.position, player.Cam.enemy.position);
@@ -73,7 +73,7 @@ public class PlayerPrimaryAttackState : PlayerState
 
         if (triggerCalled)
         {
-            stateMachine.ChangeState(player.IdleState);
+            stateMachine.ChangeState(player.BattleState);
         }
     }
 }

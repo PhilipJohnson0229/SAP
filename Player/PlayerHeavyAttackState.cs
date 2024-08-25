@@ -82,7 +82,7 @@ public class PlayerHeavyAttackState : PlayerState
 
         if (triggerCalled)
         {
-            stateMachine.ChangeState(player.IdleState);
+            stateMachine.ChangeState(player.BattleState);
         }
 
         // Check if heavy attack button is pressed

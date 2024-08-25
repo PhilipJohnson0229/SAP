@@ -111,6 +111,16 @@ public class PlayerAirState : PlayerState
         {
             stateMachine.ChangeState(player.FallingDashState);
         }
+
+        if (Input.GetKeyUp(KeyCode.I))
+        {
+            stateMachine.ChangeState(player.PlayerFallingPrimaryAttackState);
+        }
+
+        if (Input.GetKeyUp(KeyCode.O))
+        {
+            stateMachine.ChangeState(player.PlayerFallingHeavyAttackState);
+        }
     }
 
     public override void FixedUpdate()

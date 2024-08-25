@@ -9,6 +9,7 @@ public class Player : Entity
     #region States
     public PlayerStateMachine StateMachine { get; private set; }
     public PlayerIdleState IdleState { get; private set; }
+    public PlayerBattleState BattleState { get; private set; }
     public PlayerMoveState MoveState { get; private set; }
     public PlayerAirState AirState { get; private set; }
     public PlayerGrabLedgeState GrabLedgeState { get; private set; }
@@ -33,6 +34,10 @@ public class Player : Entity
     public PlayerAirWeaponArtState AirWeaponArtState { get; private set; }
     public PlayerFreeFallingState FreeFallingState { get; private set; }
     public PlayerCounterAttackState CounterAttackState { get; private set; }
+    public PlayerRunningPrimaryAttackState PlayerRunningPrimaryAttackState { get; private set; }
+    public PlayerRunningHeavyAttackState PlayerRunningHeavyAttackState { get; private set; }
+    public PlayerFallingPrimaryAttackState PlayerFallingPrimaryAttackState { get; private set; }
+    public PlayerFallingHeavyAttackState PlayerFallingHeavyAttackState { get; private set; }
     #endregion
 
     #region Major Components
@@ -53,6 +58,7 @@ public class Player : Entity
     [Range(0, 1)] public float InAirControl; //how much control you have over your movement direction when in air
     public Transform CamY; //reference to our camera axis
     public float ActSpeed; //how much speed is applied to the rigidbody
+    public bool isSprinting;
     public float Acceleration; //how fast we build speed
     public float Decceleration; //how fast we slow down
     public float DirectionControl = 8; //how much control we have over changing direction
@@ -227,6 +233,7 @@ public class Player : Entity
         HoverState = new PlayerHoverState(this, StateMachine, "Hover");
         DamageState = new PlayerDamageState(this, StateMachine, "Damage");
         WallRunState = new PlayerWallRunState(this, StateMachine, "Move");
+        BattleState = new PlayerBattleState(this, StateMachine, "Battle");
         WallJumpState = new PlayerWallJumpState(this, StateMachine, "Jump");
         AirDashState = new PlayerAirDashState(this, StateMachine, "AirDash");
         BackflipState = new PlayerBackflipState(this, StateMachine, "Backflip");
@@ -241,6 +248,10 @@ public class Player : Entity
         CounterAttackState = new PlayerCounterAttackState(this, StateMachine, "Counter");
         AirHeavyAttackState = new PlayerAirHeavyAttackState(this, StateMachine, "AirAttack");
         PrimaryAirAttackState = new PlayerAirPrimaryAttackState(this, StateMachine, "AirAttack");
+        PlayerRunningPrimaryAttackState = new PlayerRunningPrimaryAttackState(this, StateMachine, "RunningAttack");
+        PlayerFallingPrimaryAttackState = new PlayerFallingPrimaryAttackState(this, StateMachine, "FallingAttack");
+        PlayerRunningHeavyAttackState = new PlayerRunningHeavyAttackState(this, StateMachine, "RunningHeavyAttack");
+        PlayerFallingHeavyAttackState = new PlayerFallingHeavyAttackState(this, StateMachine, "FallingHeavyAttack");
     }
 
     // Start is called before the first frame update
@@ -345,10 +356,12 @@ public class Player : Entity
                 if (Input.GetKey(KeyCode.LeftShift))
                 {
                     ActSpeed = MaxSpeed * 0.6f;
+                    isSprinting = true;
                 }
                 else
                 {
                     ActSpeed = MaxSpeed * 0.3f;
+                    isSprinting = false;
                 }
             }
             else

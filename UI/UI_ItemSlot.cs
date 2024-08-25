@@ -9,7 +9,7 @@ public class UI_ItemSlot : MonoBehaviour, IPointerDownHandler, IPointerEnterHand
     [SerializeField] protected Image itemImage;
     [SerializeField] protected TextMeshProUGUI itemText;
 
-    protected UI ui;
+    [SerializeField] protected UI ui;
     public InventoryItem item;
 
     protected virtual void Start()

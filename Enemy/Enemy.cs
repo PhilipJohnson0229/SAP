@@ -139,41 +139,41 @@ public class Enemy : Entity
         return false;
     }
 
-    /* public virtual bool IsPlayerWIthinAttackRange()
-     {
-         // Define the number of rows and columns in the grid
-         int rowCount = 4; // Number of rows
-         int columnCount = 4; // Number of columns
+    /*public virtual bool IsPlayerWIthinAttackRange()
+    {
+        // Define the number of rows and columns in the grid
+        int rowCount = 4; // Number of rows
+        int columnCount = 4; // Number of columns
 
-         // Define the maximum distance for the raycasts
-         float maxDistance = playerCheckDistance;
+        // Define the maximum distance for the raycasts
+        float maxDistance = playerCheckDistance;
 
-         // Calculate the step size for the raycasts in each direction
-         float stepSizeX = maxDistance / (columnCount - 1);
-         float stepSizeY = maxDistance / (rowCount - 1);
+        // Calculate the step size for the raycasts in each direction
+        float stepSizeX = maxDistance / (columnCount - 1);
+        float stepSizeY = maxDistance / (rowCount - 1);
 
-         // Iterate over the rows and columns of the grid
-         for (int row = 0; row < rowCount; row++)
-         {
-             for (int column = 0; column < columnCount; column++)
-             {
-                 // Calculate the starting position for the raycast
-                 Vector3 startPosition = playerChecker.position +
-                                          playerChecker.right * (column * stepSizeX - maxDistance / 2.0f) +
-                                          playerChecker.up * (row * stepSizeY - maxDistance / 2.0f);
+        // Iterate over the rows and columns of the grid
+        for (int row = 0; row < rowCount; row++)
+        {
+            for (int column = 0; column < columnCount; column++)
+            {
+                // Calculate the starting position for the raycast
+                Vector3 startPosition = playerChecker.position +
+                                         playerChecker.right * (column * stepSizeX - maxDistance / 2.0f) +
+                                         playerChecker.up * (row * stepSizeY - maxDistance / 2.0f);
 
-                 // Perform the raycast
-                 if (Physics.Raycast(startPosition, playerChecker.forward, maxDistance, whatIsPlayer))
-                 {
-                     Debug.Log("Found the player for attack");
-                     return true; // Player detected
-                 }
-             }
-         }
+                // Perform the raycast
+                if (Physics.Raycast(startPosition, playerChecker.forward, maxDistance, whatIsPlayer))
+                {
+                    Debug.Log("Found the player for attack");
+                    return true; // Player detected
+                }
+            }
+        }
 
 
-         return false; // Player not detected
-     }*/
+        return false; // Player not detected
+    }*/
 
     public bool CanSeePlayer()
     {

@@ -17,10 +17,15 @@ public class AudioManager : MonoBehaviour
     private bool canPlaySFX;
     private void Awake()
     {
+
         if (instance != null)
+        {
             Destroy(instance.gameObject);
+        }
         else
+        {
             instance = this;
+        }
 
         Invoke("AllowSFX", 1f);
     }

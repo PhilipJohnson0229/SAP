@@ -29,14 +29,24 @@ public class PlayerMoveState : PlayerGroundedState
             stateMachine.ChangeState(player.IdleState);
         }
 
-        if (Input.GetKeyUp(KeyCode.I))
+        if (Input.GetKeyUp(KeyCode.I) && !player.isSprinting)
         {
             stateMachine.ChangeState(player.PrimaryAttackState);
         }
 
-        if (Input.GetKeyUp(KeyCode.O))
+        if (Input.GetKeyUp(KeyCode.I) && player.isSprinting)
+        {
+            stateMachine.ChangeState(player.PlayerRunningPrimaryAttackState);
+        }
+
+        if (Input.GetKeyUp(KeyCode.O) && !player.isSprinting)
         {
             stateMachine.ChangeState(player.HeavyAttackState);
+        }
+
+        if (Input.GetKeyUp(KeyCode.O) && player.isSprinting)
+        {
+            stateMachine.ChangeState(player.PlayerRunningHeavyAttackState);
         }
 
         if (Input.GetKeyUp(KeyCode.P) && player.weaponArtCooldown <= 0)

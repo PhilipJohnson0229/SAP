@@ -23,6 +23,7 @@ public class PlayerState
     protected bool triggerCalled;
     protected string hoverButton = "Fly";       // Default fly button.
 
+    //Constructor
     public PlayerState(Player _player, PlayerStateMachine _playerStateMachine, string _animBoolName)
     {
         this.player = _player;
