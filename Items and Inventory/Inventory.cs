@@ -155,17 +155,17 @@ public class Inventory : MonoBehaviour, ISaveManager
     private void SwitchWeaponVisual(ItemData_Equipment newEquipment)
     {
         //turn off all gameobjects in list
-        foreach (GameObject weapon in weaponVisuals)
-        {
-            weapon.SetActive(false);
-        }
-
-        Debug.Log(weaponVisualsDictianory.Count);
+        
         //search the dictionary for gameobject by name and if match, activate
         foreach (KeyValuePair<string, GameObject> equipment in weaponVisualsDictianory)
         {
             if (newEquipment.weaponVisualName == equipment.Key)
             {
+                foreach (GameObject weapon in weaponVisuals)
+                {
+                    weapon.SetActive(false);
+                }
+
                 equipment.Value.gameObject.SetActive(true);
             }
         }
