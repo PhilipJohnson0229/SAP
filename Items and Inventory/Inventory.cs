@@ -18,6 +18,9 @@ public class Inventory : MonoBehaviour, ISaveManager
     public List<InventoryItem> stash;
     public Dictionary<ItemData, InventoryItem> stashDictianory;
 
+    public List<GameObject> weaponVisuals;
+    public Dictionary<string, GameObject> weaponVisualsDictianory;
+
 
 
     [Header("Inventory UI")]
@@ -26,6 +29,7 @@ public class Inventory : MonoBehaviour, ISaveManager
     [SerializeField] private Transform stashSlotParent;
     [SerializeField] private Transform equpmentSlotParent;
     [SerializeField] private Transform statSlotParent;
+    [SerializeField] private Transform weaponsHolder;
 
     private UI_ItemSlot[] inventoryItemSlot;
     private UI_ItemSlot[] stashItemSlot;
@@ -62,13 +66,26 @@ public class Inventory : MonoBehaviour, ISaveManager
         equipment = new List<InventoryItem>();
         equipmentDictionary = new Dictionary<ItemData_Equipment, InventoryItem>();
 
+        weaponVisuals = new List<GameObject>();
+        weaponVisualsDictianory = new Dictionary<string, GameObject>();
 
         inventoryItemSlot = inventorySlotParent.GetComponentsInChildren<UI_ItemSlot>();
         stashItemSlot = stashSlotParent.GetComponentsInChildren<UI_ItemSlot>();
         equipmentSlot = equpmentSlotParent.GetComponentsInChildren<UI_EquipmentSlot>();
         statSlot = statSlotParent.GetComponentsInChildren<UI_StatSlot>();
-
+        
+        PrepareWeaponVisuals();
         AddStartingItems();
+    }
+
+    private void PrepareWeaponVisuals()
+    {
+        Debug.Log("Building the dictionary");
+        foreach (Transform weapon in weaponsHolder)
+        {
+            weaponVisuals.Add(weapon.gameObject);
+            weaponVisualsDictianory.Add(weapon.gameObject.name, weapon.gameObject);
+        }
     }
 
     private void AddStartingItems()
@@ -101,7 +118,6 @@ public class Inventory : MonoBehaviour, ISaveManager
 
     public void EquipItem(ItemData _item)
     {
-        //TODO lets plan to handle the activating of the 3d model for the equipment here
         //this temp veriable is here to help with duplication of equipped items
         ItemData_Equipment newEquipment = _item as ItemData_Equipment;
         InventoryItem newItem = new InventoryItem(newEquipment);
@@ -129,6 +145,30 @@ public class Inventory : MonoBehaviour, ISaveManager
         RemoveItem(_item);
 
         UpdateSlotUI();
+
+        if (newEquipment.equipmentType == EquipmentType.Weapon) {
+            SwitchWeaponVisual(newEquipment);
+        }
+        
+    }
+
+    private void SwitchWeaponVisual(ItemData_Equipment newEquipment)
+    {
+        //turn off all gameobjects in list
+        foreach (GameObject weapon in weaponVisuals)
+        {
+            weapon.SetActive(false);
+        }
+
+        Debug.Log(weaponVisualsDictianory.Count);
+        //search the dictionary for gameobject by name and if match, activate
+        foreach (KeyValuePair<string, GameObject> equipment in weaponVisualsDictianory)
+        {
+            if (newEquipment.weaponVisualName == equipment.Key)
+            {
+                equipment.Value.gameObject.SetActive(true);
+            }
+        }
     }
 
     public void UnequipItem(ItemData_Equipment itemToRemove)

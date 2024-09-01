@@ -47,6 +47,8 @@ public class ItemData_Equipment : ItemData
     public Vector3 weaponArtMovement;
     public int weaponType;
 
+    [Header("Visual")]
+    public string weaponVisualName;
 
     [Header("Craft requirements")]
 

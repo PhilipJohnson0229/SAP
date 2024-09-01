@@ -13,7 +13,6 @@ public class PlayerBattleState : PlayerGroundedState
         base.Enter();
         player.soar = false;
         player.isCharging = false;
-        //player.chargeAttackReleased = false;
         player.Rigid.velocity = Vector3.zero;
         player.Coli.Col.material.dynamicFriction = 1f;
         player.fallingDashCount = 0;
