@@ -6,6 +6,7 @@ public class PlayerStats : CharacterStats
 {
     private Player player;
     public PlayerState damageState;
+    public UICtrl Controller;
     protected override void Start()
     {
         base.Start();
@@ -57,12 +58,6 @@ public class PlayerStats : CharacterStats
             currentArmor.Effect(player.transform);
     }
 
-    public override void OnEvasion()
-    {
-        //player.fx.CreatePopUpText("Miss");
-        //player.skill.dodge.CreateMirageOnDodge();
-    }
-
     public void CloneDoDamage(CharacterStats _targetStats, float _multiplier)
     {
         if (TargetCanAvoidAttack(_targetStats))
@@ -82,5 +77,11 @@ public class PlayerStats : CharacterStats
         _targetStats.TakeDamage(totalDamage);
 
         DoMagicalDamage(_targetStats); // remove if you don't want to apply magic hit on primary attack
+    }
+
+    public void TickVelocity()
+    {
+       float Acel = player.Rigid.velocity.magnitude;
+       Controller.SetAcceleration(Mathf.RoundToInt(Acel));
     }
 }

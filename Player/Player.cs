@@ -38,6 +38,7 @@ public class Player : Entity
     public PlayerRunningHeavyAttackState PlayerRunningHeavyAttackState { get; private set; }
     public PlayerFallingPrimaryAttackState PlayerFallingPrimaryAttackState { get; private set; }
     public PlayerFallingHeavyAttackState PlayerFallingHeavyAttackState { get; private set; }
+    public PlayerAirLaunchState PlayerAirLaunchState { get; private set; }
     #endregion
 
     #region Major Components
@@ -241,6 +242,7 @@ public class Player : Entity
         LeapForwardState = new PlayerLeapForwardState(this, StateMachine, "Jump");
         FallingDashState = new PlayerFallingDashState(this, StateMachine, "Jump");
         GrabLedgeState = new PlayerGrabLedgeState(this, StateMachine, "GrabLedge");
+        PlayerAirLaunchState = new PlayerAirLaunchState(this, StateMachine, "Launch");
         FreeFallingState = new PlayerFreeFallingState(this, StateMachine, "FreeFall");
         PrimaryAttackState = new PlayerPrimaryAttackState(this, StateMachine, "Attack");
         HeavyAttackState = new PlayerHeavyAttackState(this, StateMachine, "HeavyAttack");
@@ -267,8 +269,6 @@ public class Player : Entity
         StateMachine.Initialize(IdleState);
         playerStats.damageState = DamageState;
         Skill = FindObjectOfType<SkillManager>();
-        //rmController = GetComponentInChildren<PlayerRootmotionController>();
-        //rmController.enabled = false;
     }
 
     // Update is called once per frame
@@ -293,10 +293,11 @@ public class Player : Entity
         {
             gravity.Tick();
         }
-        //gravity.Tick();
 
         if (!PlayerManager.instance.canMove)
             return;
+
+        playerStats.TickVelocity();
 
         StateMachine.currentState.FixedUpdate();
     }

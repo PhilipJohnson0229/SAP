@@ -76,7 +76,7 @@ public class PlayerSoarState : PlayerFlyState
 
         if (Input.GetButtonDown("Fly"))
         {
-            stateMachine.ChangeState(player.HoverState);
+            stateMachine.ChangeState(player.PlayerAirLaunchState);
         }
     }
 
