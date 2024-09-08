@@ -17,7 +17,7 @@ public class PlayerGroundedState : PlayerState
         player.leapTowardsWall = false;
         //create landing fx 
 
-        player.soar = false;
+        player.flightDetials.soar = false;
         player.Cam.transform.parent = null;
         player.Cam.gameObject.SetActive(true);
         player.CamFol.transform.parent = player.transform;
@@ -57,14 +57,14 @@ public class PlayerGroundedState : PlayerState
             stateMachine.ChangeState(player.DashState);
         }
 
-        if (player.weaponArtCooldown > 0)
+        if (player.attackDetails.weaponArtCooldown > 0)
         {
-            player.weaponArtCooldown -= Time.deltaTime;
+            player.attackDetails.weaponArtCooldown -= Time.deltaTime;
         }
 
-        if(player.heavyAttackCooldown > 0)
+        if(player.attackDetails.heavyAttackCooldown > 0)
         {
-            player.heavyAttackCooldown -= Time.deltaTime;
+            player.attackDetails.heavyAttackCooldown -= Time.deltaTime;
         }
 
         if (Input.GetKeyDown(KeyCode.R))

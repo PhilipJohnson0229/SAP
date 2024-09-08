@@ -28,15 +28,15 @@ public class PlayerAirHeavyAttackState : PlayerFlyState
         }
 
         comboCounter = 0;
-        player.attackLevel = 2;
+        player.attackDetails.attackLevel = 2;
 
         player.Anim.SetInteger("ComboCounter", comboCounter);
-        player.Anim.SetInteger("AttackLevel", player.attackLevel);
+        player.Anim.SetInteger("AttackLevel", player.attackDetails.attackLevel);
 
         player.SetAttackVelocity(
-            player.defaultHeavyAttackMovement.x,
-            player.defaultHeavyAttackMovement.y,
-            player.defaultHeavyAttackMovement.z,
+            player.attackDetails.defaultHeavyAttackMovement.x,
+            player.attackDetails.defaultHeavyAttackMovement.y,
+            player.attackDetails.defaultHeavyAttackMovement.z,
             2f);
 
         stateTimer = .1f;
@@ -46,7 +46,7 @@ public class PlayerAirHeavyAttackState : PlayerFlyState
     public override void Exit()
     {
         base.Exit();
-        player.attackLevel = 0;
+        player.attackDetails.attackLevel = 0;
     }
 
     public override void Update()

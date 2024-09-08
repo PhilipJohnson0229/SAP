@@ -89,11 +89,17 @@ public class PlayerAnimationTriggers : MonoBehaviour
         trail.Emit = false;
     }
 
-    public void ThrowSword()
+    public void AttackMovement() 
     {
-        SkillManager.instance.sword.CreateSword();
-        //player.swordModel.SetActive(false);
+        int comboCounter = player.Anim.GetInteger("ComboCounter");
+
+        player.SetAttackVelocity(
+           player.attackDetails.primaryAttackMovements[comboCounter].x,
+           player.attackDetails.primaryAttackMovements[comboCounter].y,
+           player.attackDetails.primaryAttackMovements[comboCounter].z,
+           player.attackDetails.primaryAttackSpeeds[comboCounter]);
+
+        player.ActionMovement(player.attackDetails.primaryAttackTimes[comboCounter]);
     }
 
- 
 }

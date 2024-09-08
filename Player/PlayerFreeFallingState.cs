@@ -15,14 +15,14 @@ public class PlayerFreeFallingState : PlayerAirState
     {
         base.Enter();
         player.windEffet.Play();
-        player.isFreeFalling = true;
+        player.flightDetials.isFreeFalling = true;
     }
 
     public override void Exit()
     {
         base.Exit();
         player.windEffet.Stop();
-        player.isFreeFalling = false;
+        player.flightDetials.isFreeFalling = false;
     }
 
     public override void Update()

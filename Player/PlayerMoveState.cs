@@ -49,7 +49,7 @@ public class PlayerMoveState : PlayerGroundedState
             stateMachine.ChangeState(player.PlayerRunningHeavyAttackState);
         }
 
-        if (Input.GetKeyUp(KeyCode.P) && player.weaponArtCooldown <= 0)
+        if (Input.GetKeyUp(KeyCode.P) && player.attackDetails.weaponArtCooldown <= 0)
         {
             stateMachine.ChangeState(player.WeaponArtState);
         }

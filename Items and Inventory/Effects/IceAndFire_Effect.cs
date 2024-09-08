@@ -12,7 +12,7 @@ public class IceAndFire_Effect : ItemEffect
     {
         Player player = PlayerManager.instance.player;
 
-        bool weaponArt = player.attackLevel == 3;
+        bool weaponArt = player.attackDetails.attackLevel == 3;
 
         if (weaponArt)
         {

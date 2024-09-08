@@ -80,15 +80,15 @@ public class PlayerAirState : PlayerState
         {
             //we need to enter the idle state from here
             //player.SetOnGround();
-            if(player.isFreeFalling)
+            if(player.flightDetials.isFreeFalling)
             {
                 player.SetZeroVelocity();
                 player.playerStats.TakeDamage(2000);
                 return;
             }
-            else if(player.injuryProne && !player.isFreeFalling)
+            else if(player.flightDetials.injuryProne && !player.flightDetials.isFreeFalling)
             {
-                player.injuryProne = false;
+                player.flightDetials.injuryProne = false;
                 player.playerStats.TakeDamage(20);
                 player.SetZeroVelocity();
                 return;
@@ -176,7 +176,7 @@ public class PlayerAirState : PlayerState
                 stateMachine.ChangeState(player.FreeFallingState);
             }else if (distanceToGround > (thresholdHeight * 0.25f) && player.InAirTimer > 1f)
             {
-                player.injuryProne = true;
+                player.flightDetials.injuryProne = true;
             }
         }
     }

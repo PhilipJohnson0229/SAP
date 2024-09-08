@@ -32,16 +32,16 @@ public class PlayerRunningPrimaryAttackState : PlayerState
         if (comboCounter > 3 || Time.time >= lastTimeAttacked + comboWindow)
             comboCounter = 0;
 
-        player.attackLevel = 1;
+        player.attackDetails.attackLevel = 1;
 
         player.Anim.SetInteger("ComboCounter", comboCounter);
-        player.Anim.SetInteger("AttackLevel", player.attackLevel);
+        player.Anim.SetInteger("AttackLevel", player.attackDetails.attackLevel);
 
         player.SetAttackVelocity(
-            player.primaryAttackMovements[comboCounter].x,
-            player.primaryAttackMovements[comboCounter].y,
-            player.primaryAttackMovements[comboCounter].z,
-            player.primaryAttackSpeeds[comboCounter]);
+            player.attackDetails.primaryAttackMovements[comboCounter].x,
+            player.attackDetails.primaryAttackMovements[comboCounter].y,
+            player.attackDetails.primaryAttackMovements[comboCounter].z,
+            player.attackDetails.primaryAttackSpeeds[comboCounter]);
 
         stateTimer = .3f;
 

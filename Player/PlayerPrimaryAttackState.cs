@@ -29,24 +29,13 @@ public class PlayerPrimaryAttackState : PlayerState
             }
         }
         
-        if (comboCounter > 2 || Time.time >= lastTimeAttacked + comboWindow)
+        if (comboCounter > player.attackDetails.primaryAttackComboCeiling || Time.time >= lastTimeAttacked + comboWindow)
             comboCounter = 0;
 
-        player.attackLevel = 1;
+        player.attackDetails.attackLevel = 1;
 
         player.Anim.SetInteger("ComboCounter", comboCounter);
-        player.Anim.SetInteger("AttackLevel", player.attackLevel);
-
-        player.SetAttackVelocity(
-            player.primaryAttackMovements[comboCounter].x,
-            player.primaryAttackMovements[comboCounter].y,
-            player.primaryAttackMovements[comboCounter].z,
-            player.primaryAttackSpeeds[comboCounter]);
-
-        stateTimer = .3f;
-
-        /*player.Anim.applyRootMotion = true;
-        player.rmController.enabled = true;*/
+        player.Anim.SetInteger("AttackLevel", player.attackDetails.attackLevel);
     }
 
 
@@ -56,10 +45,6 @@ public class PlayerPrimaryAttackState : PlayerState
         //player.StartCoroutine("BusyFor", .15f);
         comboCounter++;
         lastTimeAttacked = Time.time;
-
-
-        /*player.Anim.applyRootMotion = false;
-        player.rmController.enabled = false;*/
     }
 
     public override void Update()

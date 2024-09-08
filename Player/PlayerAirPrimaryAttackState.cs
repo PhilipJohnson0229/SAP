@@ -31,16 +31,16 @@ public class PlayerAirPrimaryAttackState : PlayerFlyState
 
         if (comboCounter > 2 || Time.time >= lastTimeAttacked + comboWindow)
             comboCounter = 0;
-        player.attackLevel = 1;
+        player.attackDetails.attackLevel = 1;
 
         player.Anim.SetInteger("ComboCounter", comboCounter);
-        player.Anim.SetInteger("AttackLevel", player.attackLevel);
+        player.Anim.SetInteger("AttackLevel", player.attackDetails.attackLevel);
 
         player.SetAttackVelocity(
-            player.primaryAirAttackMovement[comboCounter].x,
-            player.primaryAirAttackMovement[comboCounter].y,
-            player.primaryAirAttackMovement[comboCounter].z,
-            player.primaryAirAttackSpeeds[comboCounter]);
+            player.attackDetails.primaryAirAttackMovement[comboCounter].x,
+            player.attackDetails.primaryAirAttackMovement[comboCounter].y,
+            player.attackDetails.primaryAirAttackMovement[comboCounter].z,
+            player.attackDetails.primaryAirAttackSpeeds[comboCounter]);
 
         stateTimer = .1f;
     }
@@ -59,7 +59,7 @@ public class PlayerAirPrimaryAttackState : PlayerFlyState
 
         if (stateTimer < 0)
         {
-            //player.SetZeroVelocity();
+            player.SetZeroVelocity();
         }
 
         if (triggerCalled)

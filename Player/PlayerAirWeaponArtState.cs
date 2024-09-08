@@ -28,18 +28,18 @@ public class PlayerAirWeaponArtState : PlayerHoverState
         }
 
         comboCounter = 0;
-        player.attackLevel = 3;
+        player.attackDetails.attackLevel = 3;
 
         player.Anim.SetInteger("ComboCounter", comboCounter);
-        player.Anim.SetInteger("AttackLevel", player.attackLevel);
+        player.Anim.SetInteger("AttackLevel", player.attackDetails.attackLevel);
 
         player.SetAttackVelocity(
-            player.defaultWeaponArtMovement.x,
-            player.defaultWeaponArtMovement.y,
-            player.defaultWeaponArtMovement.z,
+            player.attackDetails.defaultWeaponArtMovement.x,
+            player.attackDetails.defaultWeaponArtMovement.y,
+            player.attackDetails.defaultWeaponArtMovement.z,
             2f);
 
-        player.weaponArtCooldown = .5f;
+        player.attackDetails.weaponArtCooldown = .5f;
         stateTimer = .1f;
     }
 
@@ -47,7 +47,7 @@ public class PlayerAirWeaponArtState : PlayerHoverState
     public override void Exit()
     {
         base.Exit();
-        player.attackLevel = 0;
+        player.attackDetails.attackLevel = 0;
     }
 
     public override void Update()
@@ -56,7 +56,7 @@ public class PlayerAirWeaponArtState : PlayerHoverState
 
         if (stateTimer < 0)
         {
-            //player.SetZeroVelocity();
+            player.SetZeroVelocity();
         }
 
         if (triggerCalled)

@@ -12,15 +12,15 @@ public class PlayerFlyState : PlayerState
     {
         base.Enter();
         player.InAirTimer = 0;
-        player.isFreeFalling = false;
-        player.injuryProne = false;
-        player.hover = true;
+        player.flightDetials.isFreeFalling = false;
+        player.flightDetials.injuryProne = false;
+        player.flightDetials.hover = true;
     }
 
     public override void Exit()
     {
         base.Exit();
-        player.hover = false;
+        player.flightDetials.hover = false;
     }
 
     public override void Update()

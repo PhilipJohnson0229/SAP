@@ -16,8 +16,8 @@ public class PlayerHoverState : PlayerFlyState
         base.Enter();
         // Set up the references.
         //deal with the multiple camers
-        player.soar = false;
-        player.hover = true;
+        player.flightDetials.soar = false;
+        player.flightDetials.hover = true;
         player.Cam.transform.parent = null;
         player.Cam.gameObject.SetActive(true);
         player.CamFol.transform.parent = player.transform;
@@ -33,7 +33,7 @@ public class PlayerHoverState : PlayerFlyState
     public override void Exit()
     {
         base.Exit();
-        player.hover = false;
+        player.flightDetials.hover = false;
     }
 
     public override void Update()
@@ -66,7 +66,7 @@ public class PlayerHoverState : PlayerFlyState
                 stateMachine.ChangeState(player.AirHeavyAttackState);
             }
 
-            if (Input.GetKeyUp(KeyCode.P) && player.weaponArtCooldown <= 0 &&
+            if (Input.GetKeyUp(KeyCode.P) && player.attackDetails.weaponArtCooldown <= 0 &&
                 player.StateMachine.currentState != player.AirWeaponArtState)
             {
                 stateMachine.ChangeState(player.AirWeaponArtState);
@@ -82,14 +82,14 @@ public class PlayerHoverState : PlayerFlyState
         // Set fly related variables on the Animator Controller.
         //player.Anim.SetBool(player.hoverBool, player.hover);
 
-        if (player.weaponArtCooldown > 0)
+        if (player.attackDetails.weaponArtCooldown > 0)
         {
-            player.weaponArtCooldown -= Time.deltaTime;
+            player.attackDetails.weaponArtCooldown -= Time.deltaTime;
         }
 
-        if (player.heavyAttackCooldown > 0)
+        if (player.attackDetails.heavyAttackCooldown > 0)
         {
-            player.weaponArtCooldown -= Time.deltaTime;
+            player.attackDetails.weaponArtCooldown -= Time.deltaTime;
         }
     }
 
@@ -115,11 +115,11 @@ public class PlayerHoverState : PlayerFlyState
         // Apply movement directly to velocity for smoother control
         if (Input.GetKey(KeyCode.LeftShift))
         {
-           targetHoverSpeed = player.hoverSpeed * player.sprintFactor;
+           targetHoverSpeed = player.flightDetials.hoverSpeed * player.flightDetials.sprintFactor;
         }
         else
         {
-            targetHoverSpeed = player.hoverSpeed;
+            targetHoverSpeed = player.flightDetials.hoverSpeed;
         }
 
         player.Rigid.velocity = direction * targetHoverSpeed;

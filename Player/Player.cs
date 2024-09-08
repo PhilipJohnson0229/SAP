@@ -82,20 +82,6 @@ public class Player : Entity
     public Vector3 LastPosition; //the last position we were at
     public float DistanceNeeded; //the distance needed for are player to move
 
-    [Header("Attack details")]
-    public Vector3[] primaryAttackMovements;
-    public Vector3[] primaryAirAttackMovement;
-    public Vector3 defaultHeavyAttackMovement;
-    public Vector3 defaultWeaponArtMovement;
-    public int attackLevel;
-    public float[] primaryAttackSpeeds;
-    public float[] primaryAirAttackSpeeds;
-    public float counterAttackDuration = .2f;
-    public float weaponArtCooldown = 2f;
-    public float heavyAttackCooldown = 0.5f;
-    public bool isCharging;
-    public bool chargeAttackReleased;
-
     [Header("Turning")]
     public float TurnSpeed; //how fast we turn when on the ground
     public float TurnSpeedInAir; //how fast we turn when in air
@@ -159,42 +145,6 @@ public class Player : Entity
     public float RespawnTimer;
     public RespawnPoint LastRespawn;
 
-    [Header("Wall Impact")]
-    public float SpeedLimitBeforeCrash; //how fast we have to be going to crash
-    public float StunPushBack;  //how much we are pushed back
-    public float StunnedTime; //how long we are stunned for
-    public float StunTimer; //the in use stun timer
-
-    [Header("Hovering")]
-    public float hoverSpeed = 4.0f; // Default flying speed.
-    public float sprintFactor = 2.0f; // How much sprinting affects fly speed.
-    public float hoverMaxVerticalAngle = 60f; // Angle to clamp camera vertical movement when flying.
-
-    [Header("Flying")]
-    public float FlyingDirectionSpeed = 2f; //how much influence our direction relative to the camera will influence our flying
-    public float FlyingRotationSpeed = 6f; //how fast we turn in air overall
-    public float FlyingUpDownSpeed = 0.1f; //how fast we rotate up and down
-    public float FlyingLeftRightSpeed = 0.1f;  //how fast we rotate left and right
-    public float FlyingRollSpeed = 0.1f; //how fast we roll
-    public float FlyingAcceleration = 4f; //how much we accelerate to max speed
-    public float FlyingDecelleration = 1f; //how quickly we slow down when flying
-    public float FlyingSpeed; //our max flying speed
-    public float FlyingMinSpeed; //our flying slow down speed
-    public float FlyingAdjustmentSpeed; //how quickly our velocity adjusts to the flying speed
-    public float FlyingAdjustmentLerp = 0; //the lerp for our adjustment amount
-
-    [Header("Flying Physics")]
-    public float FlyingGravityAmt = 2f; //how much gravity will pull us down when flying
-    public float GlideGravityAmt = 4f; //how much gravity affects us when just gliding
-    public float FlyingGravBuildSpeed = 3f; //how much our gravity is lerped when stopping flying
-    public float FlyingVelocityGain = 2f; //how much velocity we gain for flying downwards
-    public float FlyingVelocityLoss = 1f; //how much velocity we lose for flying upwards
-    public float FlyingLowerLimit = -6f; //how much we fly down before a boost
-    public float FlyingUpperLimit = 4f; //how much we fly up before a boost;
-    public float GlideTime = 10f; //how long we glide for when not flying before we start to fall
-    public bool isFreeFalling;
-    public bool injuryProne;
-
     [Header("Visuals")]
     public Transform HipsPos; //where our characters hips are
     public bool MirrorAnim; //if anims should be mirroed
@@ -203,19 +153,15 @@ public class Player : Entity
     public float FlyingTimer; //the time before the animation stops flying
     public ParticleSystem windEffet;
 
-
-    public int hoverBool; // Animator variable related to flying.
-    public bool hover = false;
-
-    public Vector3 movepos, targetDir, DownwardDirection; //where to move to
-    public float ActGravAmt; //the actual gravity that is applied to our character
-    public float ActionAirTimer; //the air timer counting our current actions performed in air
-    public float FlownAdjustmentLerp = 1; //if we have flown this will be reset at 0, and effect turn speed on the ground
-    public PlayerRootmotionController rmController { get; private set; }
-
     public Text debugTest;
-    public bool soar = false;
+    
     public Vector3 lastDirection;
+
+    [Header("Attack Details")]
+    public PlayerAttackDetails attackDetails;
+
+    [Header("Flight Details")]
+    public PlayerFlightDetails flightDetials;
     #endregion
 
     protected override void Awake()
@@ -265,7 +211,7 @@ public class Player : Entity
         fX = GetComponent<PlayerFX>();
         Visual = GetComponent<PlayerVisual>();
         playerStats = GetComponent<PlayerStats>();
-        hoverBool = Animator.StringToHash("Fly");
+        flightDetials.hoverBool = Animator.StringToHash("Fly");
         StateMachine.Initialize(IdleState);
         playerStats.damageState = DamageState;
         Skill = FindObjectOfType<SkillManager>();
@@ -486,6 +432,8 @@ public class Player : Entity
     }
 
     public void AnimationTrigger() => StateMachine.currentState.AnimationFinishTrigger();
+
+    public void ActionMovement(float speed) => StateMachine.currentState.ActionMovement(speed);
 
     // Set the last player direction of facing.
     public void SetLastDirection(Vector3 direction)

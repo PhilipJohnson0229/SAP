@@ -24,14 +24,13 @@ public class PlayerFallingHeavyAttackState : PlayerState
         }
 
         stateTimer = .4f;
-        player.heavyAttackCooldown = 0.2f;
+        player.attackDetails.heavyAttackCooldown = 0.2f;
     }
 
 
     public override void Exit()
     {
         base.Exit();
-        player.isCharging = false;
     }
 
     public override void Update()

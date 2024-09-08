@@ -32,24 +32,24 @@ public class PlayerRunningHeavyAttackState : PlayerState
 
         if (HeavyComboCounter > 1 || Time.time >= lastTimeAttacked + comboWindow)
             HeavyComboCounter = 0;
-        player.attackLevel = 2;
+        player.attackDetails.attackLevel = 2;
 
         player.Anim.SetInteger("ComboCounter", comboCounter);
         player.Anim.SetInteger("HeavyComboCounter", HeavyComboCounter);
-        player.Anim.SetInteger("AttackLevel", player.attackLevel);
+        player.Anim.SetInteger("AttackLevel", player.attackDetails.attackLevel);
 
         player.SetZeroVelocity();
 
         player.SetAttackVelocity(
-            player.defaultHeavyAttackMovement.x,
-            player.defaultHeavyAttackMovement.y,
-            player.defaultHeavyAttackMovement.z,
+            player.attackDetails.defaultHeavyAttackMovement.x,
+            player.attackDetails.defaultHeavyAttackMovement.y,
+            player.attackDetails.defaultHeavyAttackMovement.z,
             2f);
 
         stateTimer = .4f;
 
 
-        player.heavyAttackCooldown = 0.2f;
+        player.attackDetails.heavyAttackCooldown = 0.2f;
     }
 
 

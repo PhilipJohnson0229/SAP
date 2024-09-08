@@ -82,6 +82,10 @@ public class PlayerState
         triggerCalled = true;
     }
 
+    public virtual void ActionMovement(float time) {
+        stateTimer = time;
+    }
+
     public float GetStateTimer()
     {
         return stateTimer;
@@ -141,7 +145,7 @@ public class PlayerState
         Vector3 directionToEnemy = (player.Cam.enemy.position - player.transform.position).normalized;
 
         // Ignore the Y component to avoid tilting the player up or down
-        if(!player.hover)
+        if(!player.flightDetials.hover)
         {
             directionToEnemy.y = 0f;
         }        

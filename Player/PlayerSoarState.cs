@@ -11,16 +11,16 @@ public class PlayerSoarState : PlayerFlyState
     public override void Enter()
     {
         base.Enter();
-        player.soar = true;
+        player.flightDetials.soar = true;
         //deal with the multiple camers
         player.Cam.SetZLock(false);
         player.Cam.transform.parent = player.transform;
         player.Cam.gameObject.SetActive(false);
         player.CamFol.gameObject.SetActive(true);
         //set animation 
-        player.FlyingTimer = player.GlideTime;
-        player.ActGravAmt = 0f; //our gravity is returned to the flying amount
-        player.FlownAdjustmentLerp = -1;
+        player.FlyingTimer = player.flightDetials.GlideTime;
+        player.flightDetials.ActGravAmt = 0f; //our gravity is returned to the flying amount
+        player.flightDetials.FlownAdjustmentLerp = -1;
 
         //camera set flying state
         player.CamFol.SetFlyingState(1);
@@ -47,7 +47,7 @@ public class PlayerSoarState : PlayerFlyState
     {
         base.Update();
 
-        if (player.ActionAirTimer > 0) //reduce air timer 
+        if (player.flightDetials.ActionAirTimer > 0) //reduce air timer 
             return;
 
         //check wall collision for a crash, if this unit can crash
@@ -57,7 +57,7 @@ public class PlayerSoarState : PlayerFlyState
         if (WallHit)
         {
             //if we are going fast enough to crash into a wall
-            if (player.ActSpeed > player.SpeedLimitBeforeCrash)
+            if (player.ActSpeed > player.flightDetials.SpeedLimitBeforeCrash)
             {
                 Debug.Log("Attempting to stun");
                 //stun character
@@ -113,18 +113,18 @@ public class PlayerSoarState : PlayerFlyState
             if (player.FlyingTimer > 0) //reduce flying timer 
                 player.FlyingTimer -= Del;
         }
-        else if (player.FlyingTimer < player.GlideTime)
+        else if (player.FlyingTimer < player.flightDetials.GlideTime)
         {
             //flapping animation
-            if (player.FlyingTimer < player.GlideTime * 0.8f)
+            if (player.FlyingTimer < player.flightDetials.GlideTime * 0.8f)
                 //player.Anim.SetTrigger("Flap");
 
-                player.FlyingTimer = player.GlideTime;
+                player.FlyingTimer = player.flightDetials.GlideTime;
         }
 
         //reduce air timer 
-        if (player.ActionAirTimer > 0)
-            player.ActionAirTimer -= Del;
+        if (player.flightDetials.ActionAirTimer > 0)
+            player.flightDetials.ActionAirTimer -= Del;
 
         //falling effect
         //player.Visual.FallEffectCheck(Del);
@@ -133,18 +133,18 @@ public class PlayerSoarState : PlayerFlyState
         player.Visual.WindAudioSetting(Del, player.Rigid.velocity.magnitude);
 
         //lerp controls
-        if (player.FlyingAdjustmentLerp < 1.1)
-            player.FlyingAdjustmentLerp += Del * player.FlyingAdjustmentSpeed;
+        if (player.flightDetials.FlyingAdjustmentLerp < 1.1)
+            player.flightDetials.FlyingAdjustmentLerp += Del * player.flightDetials.FlyingAdjustmentSpeed;
 
         //lerp speed
         float YAmt = player.Rigid.velocity.y;
-        float FlyAccel = player.FlyingAcceleration * player.FlyingAdjustmentLerp;
-        float Spd = player.FlyingSpeed;
-        if (!player.soar)  //we are not holding fly, slow down
+        float FlyAccel = player.flightDetials.FlyingAcceleration * player.flightDetials.FlyingAdjustmentLerp;
+        float Spd = player.flightDetials.FlyingSpeed;
+        if (!player.flightDetials.soar)  //we are not holding fly, slow down
         {
-            Spd = player.FlyingMinSpeed;
-            if (player.ActSpeed > player.FlyingMinSpeed)
-                FlyAccel = player.FlyingDecelleration * player.FlyingAdjustmentLerp;
+            Spd = player.flightDetials.FlyingMinSpeed;
+            if (player.ActSpeed > player.flightDetials.FlyingMinSpeed)
+                FlyAccel = player.flightDetials.FlyingDecelleration * player.flightDetials.FlyingAdjustmentLerp;
         }
         else
         {
@@ -161,17 +161,17 @@ public class PlayerSoarState : PlayerFlyState
     //handle how our speed is increased or decreased when flying
     void HandleVelocity(float d, float TargetSpeed, float Accel, float YAmt)
     {
-        if (player.ActSpeed > player.FlyingSpeed) //we are over out max speed, slow down slower
+        if (player.ActSpeed > player.flightDetials.FlyingSpeed) //we are over out max speed, slow down slower
             Accel = Accel * 0.8f;
 
-        if (YAmt < player.FlyingLowerLimit) //we are flying down! boost speed
+        if (YAmt < player.flightDetials.FlyingLowerLimit) //we are flying down! boost speed
         {
-            TargetSpeed = TargetSpeed + (player.FlyingVelocityGain * (YAmt * -0.5f));
+            TargetSpeed = TargetSpeed + (player.flightDetials.FlyingVelocityGain * (YAmt * -0.5f));
         }
-        else if (YAmt > player.FlyingUpperLimit) //we are flying up! reduce speed
+        else if (YAmt > player.flightDetials.FlyingUpperLimit) //we are flying up! reduce speed
         {
-            TargetSpeed = TargetSpeed - (player.FlyingVelocityLoss * YAmt);
-            player.ActSpeed -= (player.FlyingVelocityLoss * YAmt) * d;
+            TargetSpeed = TargetSpeed - (player.flightDetials.FlyingVelocityLoss * YAmt);
+            player.ActSpeed -= (player.flightDetials.FlyingVelocityLoss * YAmt) * d;
         }
         //clamp speed
         TargetSpeed = Mathf.Clamp(TargetSpeed, -player.SpeedClamp, player.SpeedClamp);
@@ -189,27 +189,27 @@ public class PlayerSoarState : PlayerFlyState
         ZMove = ZMove * InvertY; //vertical inputs
 
         //get direction to move character
-        player.DownwardDirection = VehicleFlyingDownwardDirection(d, ZMove);
+        player.flightDetials.DownwardDirection = VehicleFlyingDownwardDirection(d, ZMove);
         Vector3 SideDir = VehicleFlyingSideDirection(d, XMove);
         //get our rotation and adjustment speeds
-        float rotSpd = player.FlyingRotationSpeed;
-        float FlyLerpSpd = player.FlyingAdjustmentSpeed * player.FlyingAdjustmentLerp;
+        float rotSpd = player.flightDetials.FlyingRotationSpeed;
+        float FlyLerpSpd = player.flightDetials.FlyingAdjustmentSpeed * player.flightDetials.FlyingAdjustmentLerp;
 
         //lerp mesh slower when not on ground
-        RotateSelf(player.DownwardDirection, d, rotSpd);
+        RotateSelf(player.flightDetials.DownwardDirection, d, rotSpd);
         RotateMesh(d, SideDir, rotSpd);
 
-        if (player.FlyingTimer < player.GlideTime * 0.7f) //lerp to velocity if not flying
+        if (player.FlyingTimer < player.flightDetials.GlideTime * 0.7f) //lerp to velocity if not flying
             RotateToVelocity(d, rotSpd * 0.05f);
 
         Vector3 targetVelocity = player.transform.forward * Speed;
         //push down more when not pressing fly
         if (Input.GetKey(KeyCode.Space))
-            player.ActGravAmt = Mathf.Lerp(player.ActGravAmt, player.FlyingGravityAmt, player.FlyingGravBuildSpeed * 4f * d);
+            player.flightDetials.ActGravAmt = Mathf.Lerp(player.flightDetials.ActGravAmt, player.flightDetials.FlyingGravityAmt, player.flightDetials.FlyingGravBuildSpeed * 4f * d);
         else
-            player.ActGravAmt = Mathf.Lerp(player.ActGravAmt, player.GlideGravityAmt, player.FlyingGravBuildSpeed * 0.5f * d);
+            player.flightDetials.ActGravAmt = Mathf.Lerp(player.flightDetials.ActGravAmt, player.flightDetials.GlideGravityAmt, player.flightDetials.FlyingGravBuildSpeed * 0.5f * d);
 
-        targetVelocity -= Vector3.up * player.ActGravAmt;
+        targetVelocity -= Vector3.up * player.flightDetials.ActGravAmt;
         //lerp velocity
         Vector3 dir = Vector3.Lerp(player.Rigid.velocity, targetVelocity, d * FlyLerpSpd);
         player.Rigid.velocity = dir;
@@ -222,21 +222,21 @@ public class PlayerSoarState : PlayerFlyState
         //up and down input = moving up and down (this effects our downward direction
         if (ZMove > 0.1) //upward tilt
         {
-            VD = Vector3.Lerp(VD, -player.transform.forward, d * (player.FlyingUpDownSpeed * ZMove));
+            VD = Vector3.Lerp(VD, -player.transform.forward, d * (player.flightDetials.FlyingUpDownSpeed * ZMove));
         }
         else if (ZMove < -.1) //downward tilt
         {
-            VD = Vector3.Lerp(VD, player.transform.forward, d * (player.FlyingUpDownSpeed * (ZMove * -1)));
+            VD = Vector3.Lerp(VD, player.transform.forward, d * (player.flightDetials.FlyingUpDownSpeed * (ZMove * -1)));
         }
 
         //LB and RB input = roll (this effects our downward direction
         if (Input.GetKey(KeyCode.Q)) //left roll
         {
-            VD = Vector3.Lerp(VD, -player.transform.right, d * player.FlyingRollSpeed);
+            VD = Vector3.Lerp(VD, -player.transform.right, d * player.flightDetials.FlyingRollSpeed);
         }
         else if (Input.GetKey(KeyCode.E)) //right roll
         {
-            VD = Vector3.Lerp(VD, player.transform.right, d * player.FlyingRollSpeed);
+            VD = Vector3.Lerp(VD, player.transform.right, d * player.flightDetials.FlyingRollSpeed);
         }
 
         return VD;
@@ -250,20 +250,20 @@ public class PlayerSoarState : PlayerFlyState
         //left right input
         if (XMove > 0.1)
         {
-            RollDir = Vector3.Lerp(RollDir, -player.transform.right, d * (player.FlyingLeftRightSpeed * XMove));
+            RollDir = Vector3.Lerp(RollDir, -player.transform.right, d * (player.flightDetials.FlyingLeftRightSpeed * XMove));
         }
         else if (XMove < -.1)
         {
-            RollDir = Vector3.Lerp(RollDir, player.transform.right, d * (player.FlyingLeftRightSpeed * (XMove * -1)));
+            RollDir = Vector3.Lerp(RollDir, player.transform.right, d * (player.flightDetials.FlyingLeftRightSpeed * (XMove * -1)));
         }
         //bumper input
         if (Input.GetKey(KeyCode.Q))
         {
-            RollDir = Vector3.Lerp(RollDir, -player.transform.right, d * player.FlyingLeftRightSpeed * 0.2f);
+            RollDir = Vector3.Lerp(RollDir, -player.transform.right, d * player.flightDetials.FlyingLeftRightSpeed * 0.2f);
         }
         else if (Input.GetKey(KeyCode.E))
         {
-            RollDir = Vector3.Lerp(RollDir, player.transform.right, d * player.FlyingLeftRightSpeed * 0.2f);
+            RollDir = Vector3.Lerp(RollDir, player.transform.right, d * player.flightDetials.FlyingLeftRightSpeed * 0.2f);
         }
 
         return RollDir;
@@ -297,13 +297,13 @@ public class PlayerSoarState : PlayerFlyState
         /*if (Anim)
             Anim.SetBool("Stunned", true);*/
 
-        player.StunTimer = player.StunnedTime;
+        player.flightDetials.StunTimer = player.flightDetials.StunnedTime;
 
         //set physics
         player.ActSpeed = 0f;
         player.Rigid.velocity = Vector3.zero;
-        player.Rigid.AddForce(PushDirection * player.StunPushBack, ForceMode.Impulse);
-        player.DownwardDirection = Vector3.up;
+        player.Rigid.AddForce(PushDirection * player.flightDetials.StunPushBack, ForceMode.Impulse);
+        player.flightDetials.DownwardDirection = Vector3.up;
         //we will create a stunned state for this
         player.StateMachine.ChangeState(player.AirState);
     }

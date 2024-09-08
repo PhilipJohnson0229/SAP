@@ -11,9 +11,7 @@ public class PlayerIdleState : PlayerGroundedState
     public override void Enter()
     {
         base.Enter();
-        player.soar = false;
-        player.isCharging = false;
-        //player.chargeAttackReleased = false;
+        player.flightDetials.soar = false;
         player.Rigid.velocity = Vector3.zero;
         player.Coli.Col.material.dynamicFriction = 1f;
         player.fallingDashCount = 0;
@@ -45,7 +43,7 @@ public class PlayerIdleState : PlayerGroundedState
             stateMachine.ChangeState(player.HeavyAttackState);
         }
 
-        if (Input.GetKeyUp(KeyCode.P) && player.weaponArtCooldown <= 0)
+        if (Input.GetKeyUp(KeyCode.P) && player.attackDetails.weaponArtCooldown <= 0)
         {
             stateMachine.ChangeState(player.WeaponArtState);
         }

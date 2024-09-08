@@ -12,6 +12,7 @@ public class PlayerAirLaunchState : PlayerFlyState
     {
         base.Enter();
         stateTimer = player.dashDuration;
+        player.gravity.useGravity = true;
     }
 
     public override void Exit()
@@ -37,6 +38,16 @@ public class PlayerAirLaunchState : PlayerFlyState
         base.FixedUpdate();
 
         // Apply velocity using AddForce
-        player.Rigid.AddForce(player.transform.forward * player.Rigid.velocity.magnitude, ForceMode.Acceleration);
+        //Launch(player.Rigid.velocity.magnitude * .5f);
+    }
+
+    private void Launch(float speed)
+    {
+        speed -= Time.deltaTime * .5f;
+
+        if (speed >= 0)
+        {
+            player.Rigid.AddForce(player.transform.forward * speed, ForceMode.Acceleration);
+        }
     }
 }

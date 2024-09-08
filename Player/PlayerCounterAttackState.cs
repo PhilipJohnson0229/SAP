@@ -15,7 +15,7 @@ public class PlayerCounterAttackState : PlayerState
         base.Enter();
 
         //canCreateClone = true;
-        stateTimer = player.counterAttackDuration;
+        stateTimer = player.attackDetails.counterAttackDuration;
         player.Anim.SetBool("SuccessfulCounterAttack", false);
     }
 
