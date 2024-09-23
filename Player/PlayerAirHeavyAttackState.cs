@@ -33,12 +33,6 @@ public class PlayerAirHeavyAttackState : PlayerFlyState
         player.Anim.SetInteger("ComboCounter", comboCounter);
         player.Anim.SetInteger("AttackLevel", player.attackDetails.attackLevel);
 
-        player.SetAttackVelocity(
-            player.attackDetails.defaultHeavyAttackMovement.x,
-            player.attackDetails.defaultHeavyAttackMovement.y,
-            player.attackDetails.defaultHeavyAttackMovement.z,
-            2f);
-
         stateTimer = .1f;
     }
 

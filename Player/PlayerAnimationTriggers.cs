@@ -87,19 +87,120 @@ public class PlayerAnimationTriggers : MonoBehaviour
     public void MuteTrail()
     {
         trail.Emit = false;
+        //trail.EmitTime = 1;
     }
 
+    public void PlayLightSound() 
+    {
+        AudioManager.instance.PlaySFX(2, null); // attack sound effect
+    }
+
+    #region Set Attack Movements
     public void AttackMovement() 
     {
         int comboCounter = player.Anim.GetInteger("ComboCounter");
 
+        //sets speed and direction
         player.SetAttackVelocity(
            player.attackDetails.primaryAttackMovements[comboCounter].x,
            player.attackDetails.primaryAttackMovements[comboCounter].y,
            player.attackDetails.primaryAttackMovements[comboCounter].z,
            player.attackDetails.primaryAttackSpeeds[comboCounter]);
 
+        //sets how long the movement lasts
         player.ActionMovement(player.attackDetails.primaryAttackTimes[comboCounter]);
     }
 
+    public void FallingHeavyAttackMovement()
+    {
+       
+        //sets speed and direction
+        player.SetAttackVelocity(
+           player.attackDetails.heavyFallingAttackMovement.x,
+           player.attackDetails.heavyFallingAttackMovement.y,
+           player.attackDetails.heavyFallingAttackMovement.z,
+           player.attackDetails.heavyFallingAttackSpeed);
+
+        //sets how long the movement lasts
+        player.ActionMovement(player.attackDetails.heavyFallingAttackTime);
+    }
+
+    public void FallingLightAttackMovement()
+    {
+
+        //sets speed and direction
+        player.SetAttackVelocity(
+           player.attackDetails.lightFallingAttackMovement.x,
+           player.attackDetails.lightFallingAttackMovement.y,
+           player.attackDetails.lightFallingAttackMovement.z,
+           player.attackDetails.lightFallingAirAttackSpeed);
+
+        //sets how long the movement lasts
+        player.ActionMovement(player.attackDetails.lightAirAttackTime);
+    }
+
+    public void HeavyAttackMovement()
+    {
+        int comboCounter = player.Anim.GetInteger("ComboCounter");
+
+        //sets speed and direction
+        player.SetAttackVelocity(
+           player.attackDetails.heavyAttackMovements[comboCounter].x,
+           player.attackDetails.heavyAttackMovements[comboCounter].y,
+           player.attackDetails.heavyAttackMovements[comboCounter].z,
+           player.attackDetails.heavyAttackSpeeds[comboCounter]);
+
+        //sets how long the movement lasts
+        player.ActionMovement(player.attackDetails.primaryAttackTimes[comboCounter]);
+    }
+
+    public void AshAttackMovement()
+    {
+        int comboCounter = player.Anim.GetInteger("ComboCounter");
+
+        //sets speed and direction
+        player.SetAttackVelocity(
+           player.attackDetails.primaryAttackMovements[comboCounter].x,
+           player.attackDetails.primaryAttackMovements[comboCounter].y,
+           player.attackDetails.primaryAttackMovements[comboCounter].z,
+           player.attackDetails.primaryAttackSpeeds[comboCounter]);
+
+        //sets how long the movement lasts
+        player.ActionMovement(player.attackDetails.primaryAttackTimes[comboCounter]);
+    }
+
+    public void AirAttackMovement()
+    {
+        int comboCounter = player.Anim.GetInteger("ComboCounter");
+
+        //sets speed and direction
+        player.SetAttackVelocity(
+           player.attackDetails.primaryAttackMovements[comboCounter].x,
+           player.attackDetails.primaryAttackMovements[comboCounter].y,
+           player.attackDetails.primaryAttackMovements[comboCounter].z,
+           player.attackDetails.primaryAttackSpeeds[comboCounter]);
+
+        //sets how long the movement lasts
+        player.ActionMovement(player.attackDetails.primaryAttackTimes[comboCounter]);
+    }
+
+    public void HeavyAirAttackMovement()
+    {
+        int comboCounter = player.Anim.GetInteger("ComboCounter");
+
+        //sets speed and direction
+        player.SetAttackVelocity(
+           player.attackDetails.primaryAttackMovements[comboCounter].x,
+           player.attackDetails.primaryAttackMovements[comboCounter].y,
+           player.attackDetails.primaryAttackMovements[comboCounter].z,
+           player.attackDetails.primaryAttackSpeeds[comboCounter]);
+
+        //sets how long the movement lasts
+        player.ActionMovement(player.attackDetails.primaryAttackTimes[comboCounter]);
+    }
+
+    public void StopMovement() {
+        player.SetZeroVelocity();
+    }
+    #endregion
 }

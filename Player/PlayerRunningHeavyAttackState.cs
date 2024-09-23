@@ -38,16 +38,6 @@ public class PlayerRunningHeavyAttackState : PlayerState
         player.Anim.SetInteger("HeavyComboCounter", HeavyComboCounter);
         player.Anim.SetInteger("AttackLevel", player.attackDetails.attackLevel);
 
-        player.SetZeroVelocity();
-
-        player.SetAttackVelocity(
-            player.attackDetails.defaultHeavyAttackMovement.x,
-            player.attackDetails.defaultHeavyAttackMovement.y,
-            player.attackDetails.defaultHeavyAttackMovement.z,
-            2f);
-
-        stateTimer = .4f;
-
 
         player.attackDetails.heavyAttackCooldown = 0.2f;
     }
@@ -64,15 +54,16 @@ public class PlayerRunningHeavyAttackState : PlayerState
     {
         base.Update();
 
-        if (stateTimer < 0)
-        {
-            player.SetZeroVelocity();
-        }
-
         if (triggerCalled)
         {
             stateMachine.ChangeState(player.BattleState);
         }
     }
-  
+
+    public override void FixedUpdate()
+    {
+        base.FixedUpdate();
+
+        RampDownSpeed(player.Rigid.velocity.magnitude * .5f);
+    }
 }

@@ -1,4 +1,5 @@
 using Newtonsoft.Json.Converters;
+using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
@@ -18,9 +19,6 @@ public class Inventory : MonoBehaviour, ISaveManager
     public List<InventoryItem> stash;
     public Dictionary<ItemData, InventoryItem> stashDictianory;
 
-    public List<GameObject> weaponVisuals;
-    public Dictionary<string, GameObject> weaponVisualsDictianory;
-
 
 
     [Header("Inventory UI")]
@@ -29,7 +27,6 @@ public class Inventory : MonoBehaviour, ISaveManager
     [SerializeField] private Transform stashSlotParent;
     [SerializeField] private Transform equpmentSlotParent;
     [SerializeField] private Transform statSlotParent;
-    [SerializeField] private Transform weaponsHolder;
 
     private UI_ItemSlot[] inventoryItemSlot;
     private UI_ItemSlot[] stashItemSlot;
@@ -47,6 +44,8 @@ public class Inventory : MonoBehaviour, ISaveManager
     public List<ItemData> itemDataBase;
     public List<InventoryItem> loadedItems;
     public List<ItemData_Equipment> loadedEquipment;
+
+    public static Action<ItemData_Equipment> onWeaponChanged;
     private void Awake()
     {
         if (instance == null)
@@ -66,26 +65,13 @@ public class Inventory : MonoBehaviour, ISaveManager
         equipment = new List<InventoryItem>();
         equipmentDictionary = new Dictionary<ItemData_Equipment, InventoryItem>();
 
-        weaponVisuals = new List<GameObject>();
-        weaponVisualsDictianory = new Dictionary<string, GameObject>();
 
         inventoryItemSlot = inventorySlotParent.GetComponentsInChildren<UI_ItemSlot>();
         stashItemSlot = stashSlotParent.GetComponentsInChildren<UI_ItemSlot>();
         equipmentSlot = equpmentSlotParent.GetComponentsInChildren<UI_EquipmentSlot>();
         statSlot = statSlotParent.GetComponentsInChildren<UI_StatSlot>();
         
-        PrepareWeaponVisuals();
         AddStartingItems();
-    }
-
-    private void PrepareWeaponVisuals()
-    {
-        Debug.Log("Building the dictionary");
-        foreach (Transform weapon in weaponsHolder)
-        {
-            weaponVisuals.Add(weapon.gameObject);
-            weaponVisualsDictianory.Add(weapon.gameObject.name, weapon.gameObject);
-        }
     }
 
     private void AddStartingItems()
@@ -146,13 +132,16 @@ public class Inventory : MonoBehaviour, ISaveManager
 
         UpdateSlotUI();
 
+        //this is where we need to trigger this event
+
+        
         if (newEquipment.equipmentType == EquipmentType.Weapon) {
-            SwitchWeaponVisual(newEquipment);
+            onWeaponChanged?.Invoke(newEquipment);
         }
         
     }
 
-    private void SwitchWeaponVisual(ItemData_Equipment newEquipment)
+   /* private void SwitchWeaponVisual(ItemData_Equipment newEquipment)
     {        
         //search the dictionary for gameobject by name and if match, activate
         foreach (KeyValuePair<string, GameObject> equipment in weaponVisualsDictianory)
@@ -169,7 +158,7 @@ public class Inventory : MonoBehaviour, ISaveManager
             }
         }
     }
-
+*/
     public void UnequipItem(ItemData_Equipment itemToRemove)
     {
         //TODO here we can turn off the 3d model of the item were unequipping

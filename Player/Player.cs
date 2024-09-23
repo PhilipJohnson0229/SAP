@@ -39,6 +39,9 @@ public class Player : Entity
     public PlayerFallingPrimaryAttackState PlayerFallingPrimaryAttackState { get; private set; }
     public PlayerFallingHeavyAttackState PlayerFallingHeavyAttackState { get; private set; }
     public PlayerAirLaunchState PlayerAirLaunchState { get; private set; }
+    public PlayerAttackComboState PlayerAttackComboState { get; private set; }
+    public PlayerStandFromLightAttackState PlayerStandFromLightAttackState { get; private set; }
+    public PlayerStandFromHeavyAttackState PlayerStandFromHeavyAttackState { get; private set; }
     #endregion
 
     #region Major Components
@@ -167,6 +170,7 @@ public class Player : Entity
     protected override void Awake()
     {
         base.Awake();
+        Debug.Log("Trying to initialize the states");
         //initialize states
         StateMachine = new PlayerStateMachine();
         AirState = new PlayerAirState(this, StateMachine, "Jump");
@@ -194,8 +198,11 @@ public class Player : Entity
         HeavyAttackState = new PlayerHeavyAttackState(this, StateMachine, "HeavyAttack");
         AirWeaponArtState = new PlayerAirWeaponArtState(this, StateMachine, "AirAttack");
         CounterAttackState = new PlayerCounterAttackState(this, StateMachine, "Counter");
+        PlayerAttackComboState = new PlayerAttackComboState(this, StateMachine, "Combo");
         AirHeavyAttackState = new PlayerAirHeavyAttackState(this, StateMachine, "AirAttack");
         PrimaryAirAttackState = new PlayerAirPrimaryAttackState(this, StateMachine, "AirAttack");
+        PlayerStandFromHeavyAttackState = new PlayerStandFromHeavyAttackState(this, StateMachine, "HeavyStand");
+        PlayerStandFromLightAttackState = new PlayerStandFromLightAttackState(this, StateMachine, "LightStand");
         PlayerRunningPrimaryAttackState = new PlayerRunningPrimaryAttackState(this, StateMachine, "RunningAttack");
         PlayerFallingPrimaryAttackState = new PlayerFallingPrimaryAttackState(this, StateMachine, "FallingAttack");
         PlayerRunningHeavyAttackState = new PlayerRunningHeavyAttackState(this, StateMachine, "RunningHeavyAttack");

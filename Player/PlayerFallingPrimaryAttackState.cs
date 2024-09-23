@@ -42,8 +42,8 @@ public class PlayerFallingPrimaryAttackState : PlayerState
         
         if(Grounded != Vector3.zero)
         {
-            stateMachine.ChangeState(player.BattleState);
-            Debug.Log("We were falling and attakicking but now we've landed");
+            stateMachine.ChangeState(player.PlayerStandFromLightAttackState);
+        
         }
     }
 }

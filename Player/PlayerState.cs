@@ -21,7 +21,9 @@ public class PlayerState
     private string animBoolName;
     protected float stateTimer;
     protected bool triggerCalled;
-    protected string hoverButton = "Fly";       // Default fly button.
+    protected string hoverButton = "Fly";
+    protected AnimatorStateInfo stateInfo;
+    protected AnimatorClipInfo[] clipInfo;// Default fly button.
 
     //Constructor
     public PlayerState(Player _player, PlayerStateMachine _playerStateMachine, string _animBoolName)
@@ -59,6 +61,8 @@ public class PlayerState
         }
         InputMagnitude = new Vector3(xInput, yInput, 0).normalized.magnitude;
         //player.debugTest.text = "Input Magnitude: " + InputMagnitude;
+        clipInfo = player.Anim.GetCurrentAnimatorClipInfo(0); // Layer 0 by default
+        stateInfo = player.Anim.GetCurrentAnimatorStateInfo(0);
     }
 
     public virtual void FixedUpdate()
@@ -78,7 +82,6 @@ public class PlayerState
 
     public virtual void AnimationFinishTrigger()
     {
-        Debug.Log("Trying to turn off the triggers");
         triggerCalled = true;
     }
 
@@ -154,4 +157,14 @@ public class PlayerState
         Quaternion targetRotation = Quaternion.LookRotation(directionToEnemy);
         player.transform.rotation = Quaternion.Slerp(player.transform.rotation, targetRotation, 100);
     }
+    public void RampDownSpeed(float speed)
+    {
+        speed -= Time.deltaTime * .5f;
+
+        if (speed >= 0)
+        {
+            player.Rigid.AddForce(player.transform.forward * speed, ForceMode.Acceleration);
+        }
+    }
+
 }

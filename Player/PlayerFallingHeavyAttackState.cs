@@ -12,7 +12,7 @@ public class PlayerFallingHeavyAttackState : PlayerState
     {
         base.Enter();
 
-        AudioManager.instance.PlaySFX(2, null); // attack sound effect
+        //AudioManager.instance.PlaySFX(2, null); // attack sound effect
 
         if (player.Cam.enemy != null)
         {
@@ -41,8 +41,7 @@ public class PlayerFallingHeavyAttackState : PlayerState
 
         if (Grounded != Vector3.zero)
         {
-            stateMachine.ChangeState(player.BattleState);
-            Debug.Log("We were falling and attakicking but now we've landed");
+            stateMachine.ChangeState(player.PlayerStandFromHeavyAttackState);
         }
     }
 }

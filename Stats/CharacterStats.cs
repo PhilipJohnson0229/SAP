@@ -65,6 +65,7 @@ public class CharacterStats : MonoBehaviour
     private int shockDamage;
     public int currentHealth;
 
+    //we need to use this to design an observer pattern in our code
     public System.Action onHealthChanged;
     public bool isDead { get; private set; }
     public bool isInvincible { get; private set; }
@@ -405,7 +406,7 @@ public class CharacterStats : MonoBehaviour
 
         if (_damage > 0)
             fx.CreatePopUpText(_damage.ToString());
-
+        //its good to check that the delegate is not null before using it to avoid memory leaks
         if (onHealthChanged != null)
             onHealthChanged();
     }
