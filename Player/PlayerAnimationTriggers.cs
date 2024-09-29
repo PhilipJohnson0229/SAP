@@ -102,27 +102,27 @@ public class PlayerAnimationTriggers : MonoBehaviour
 
         //sets speed and direction
         player.SetAttackVelocity(
-           player.attackDetails.primaryAttackMovements[comboCounter].x,
-           player.attackDetails.primaryAttackMovements[comboCounter].y,
-           player.attackDetails.primaryAttackMovements[comboCounter].z,
-           player.attackDetails.primaryAttackSpeeds[comboCounter]);
+           player.attackDetails.swordLightGroundAttacks[comboCounter].attackDirection.x,
+           player.attackDetails.swordLightGroundAttacks[comboCounter].attackDirection.y,
+           player.attackDetails.swordLightGroundAttacks[comboCounter].attackDirection.z,
+           player.attackDetails.swordLightGroundAttacks[comboCounter].attackSpeed);
 
         //sets how long the movement lasts
-        player.ActionMovement(player.attackDetails.primaryAttackTimes[comboCounter]);
+        player.ActionMovement(player.attackDetails.swordLightGroundAttacks[comboCounter].attackSpeed);
     }
 
     public void FallingHeavyAttackMovement()
     {
-       
+
         //sets speed and direction
         player.SetAttackVelocity(
-           player.attackDetails.heavyFallingAttackMovement.x,
-           player.attackDetails.heavyFallingAttackMovement.y,
-           player.attackDetails.heavyFallingAttackMovement.z,
-           player.attackDetails.heavyFallingAttackSpeed);
+           player.attackDetails.swordFallingHeavy.attackDirection.x,
+           player.attackDetails.swordFallingHeavy.attackDirection.y,
+           player.attackDetails.swordFallingHeavy.attackDirection.z,
+           player.attackDetails.swordFallingHeavy.attackSpeed);
 
         //sets how long the movement lasts
-        player.ActionMovement(player.attackDetails.heavyFallingAttackTime);
+        player.ActionMovement(player.attackDetails.swordFallingLight.attackTime);
     }
 
     public void FallingLightAttackMovement()
@@ -130,28 +130,28 @@ public class PlayerAnimationTriggers : MonoBehaviour
 
         //sets speed and direction
         player.SetAttackVelocity(
-           player.attackDetails.lightFallingAttackMovement.x,
-           player.attackDetails.lightFallingAttackMovement.y,
-           player.attackDetails.lightFallingAttackMovement.z,
-           player.attackDetails.lightFallingAirAttackSpeed);
+           player.attackDetails.swordFallingLight.attackDirection.x,
+           player.attackDetails.swordFallingLight.attackDirection.y,
+           player.attackDetails.swordFallingLight.attackDirection.z,
+           player.attackDetails.swordFallingLight.attackSpeed);
 
         //sets how long the movement lasts
-        player.ActionMovement(player.attackDetails.lightAirAttackTime);
+        player.ActionMovement(player.attackDetails.swordFallingLight.attackTime);
     }
 
     public void HeavyAttackMovement()
     {
-        int comboCounter = player.Anim.GetInteger("ComboCounter");
+        int comboCounter = player.Anim.GetInteger("HeavyComboCounter");
 
         //sets speed and direction
         player.SetAttackVelocity(
-           player.attackDetails.heavyAttackMovements[comboCounter].x,
-           player.attackDetails.heavyAttackMovements[comboCounter].y,
-           player.attackDetails.heavyAttackMovements[comboCounter].z,
-           player.attackDetails.heavyAttackSpeeds[comboCounter]);
+           player.attackDetails.swordHeavyGroundAttacks[comboCounter].attackDirection.x,
+           player.attackDetails.swordHeavyGroundAttacks[comboCounter].attackDirection.y,
+           player.attackDetails.swordHeavyGroundAttacks[comboCounter].attackDirection.z,
+           player.attackDetails.swordHeavyGroundAttacks[comboCounter].attackSpeed);
 
         //sets how long the movement lasts
-        player.ActionMovement(player.attackDetails.primaryAttackTimes[comboCounter]);
+        player.ActionMovement(player.attackDetails.swordHeavyGroundAttacks[comboCounter].attackTime);
     }
 
     public void AshAttackMovement()
@@ -160,13 +160,13 @@ public class PlayerAnimationTriggers : MonoBehaviour
 
         //sets speed and direction
         player.SetAttackVelocity(
-           player.attackDetails.primaryAttackMovements[comboCounter].x,
-           player.attackDetails.primaryAttackMovements[comboCounter].y,
-           player.attackDetails.primaryAttackMovements[comboCounter].z,
-           player.attackDetails.primaryAttackSpeeds[comboCounter]);
+           player.attackDetails.swordWeaponArtGrounded.attackDirection.x,
+           player.attackDetails.swordWeaponArtGrounded.attackDirection.y,
+           player.attackDetails.swordWeaponArtGrounded.attackDirection.z,
+           player.attackDetails.swordWeaponArtGrounded.attackSpeed);
 
         //sets how long the movement lasts
-        player.ActionMovement(player.attackDetails.primaryAttackTimes[comboCounter]);
+        player.ActionMovement(player.attackDetails.swordWeaponArtGrounded.attackTime);
     }
 
     public void AirAttackMovement()
@@ -175,13 +175,13 @@ public class PlayerAnimationTriggers : MonoBehaviour
 
         //sets speed and direction
         player.SetAttackVelocity(
-           player.attackDetails.primaryAttackMovements[comboCounter].x,
-           player.attackDetails.primaryAttackMovements[comboCounter].y,
-           player.attackDetails.primaryAttackMovements[comboCounter].z,
-           player.attackDetails.primaryAttackSpeeds[comboCounter]);
+           player.attackDetails.swordLightAirAttacks[comboCounter].attackDirection.x,
+           player.attackDetails.swordLightAirAttacks[comboCounter].attackDirection.y,
+           player.attackDetails.swordLightAirAttacks[comboCounter].attackDirection.z,
+           player.attackDetails.swordLightAirAttacks[comboCounter].attackSpeed);
 
         //sets how long the movement lasts
-        player.ActionMovement(player.attackDetails.primaryAttackTimes[comboCounter]);
+        player.ActionMovement(player.attackDetails.swordLightAirAttacks[comboCounter].attackSpeed);
     }
 
     public void HeavyAirAttackMovement()
@@ -190,13 +190,13 @@ public class PlayerAnimationTriggers : MonoBehaviour
 
         //sets speed and direction
         player.SetAttackVelocity(
-           player.attackDetails.primaryAttackMovements[comboCounter].x,
-           player.attackDetails.primaryAttackMovements[comboCounter].y,
-           player.attackDetails.primaryAttackMovements[comboCounter].z,
-           player.attackDetails.primaryAttackSpeeds[comboCounter]);
+           player.attackDetails.swordHeavyGroundAttacks[comboCounter].attackDirection.x,
+           player.attackDetails.swordHeavyGroundAttacks[comboCounter].attackDirection.y,
+           player.attackDetails.swordHeavyGroundAttacks[comboCounter].attackDirection.z,
+           player.attackDetails.swordHeavyGroundAttacks[comboCounter].attackSpeed);
 
         //sets how long the movement lasts
-        player.ActionMovement(player.attackDetails.primaryAttackTimes[comboCounter]);
+        player.ActionMovement(player.attackDetails.swordHeavyGroundAttacks[comboCounter].attackSpeed);
     }
 
     public void StopMovement() {

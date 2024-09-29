@@ -2,13 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerRunningPrimaryAttackState : PlayerState
+public class PlayerRunningLightAttackState : PlayerState
 {
     public int comboCounter { get; private set; }
     private float comboWindow = .5f;
     private float lastTimeAttacked;
 
-    public PlayerRunningPrimaryAttackState(Player _player, PlayerStateMachine _playerStateMachine, string _animBoolName) : base(_player, _playerStateMachine, _animBoolName)
+    public PlayerRunningLightAttackState(Player _player, PlayerStateMachine _playerStateMachine, string _animBoolName) : base(_player, _playerStateMachine, _animBoolName)
     {
     }
 

@@ -82,6 +82,6 @@ public class PlayerStats : CharacterStats
     public void TickVelocity()
     {
        float Acel = player.Rigid.velocity.magnitude;
-       Controller.SetAcceleration(Mathf.RoundToInt(Acel));
+       //Controller.SetAcceleration(Mathf.RoundToInt(Acel));
     }
 }

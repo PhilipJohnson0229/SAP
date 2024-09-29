@@ -15,6 +15,7 @@ public class PlayerAttackComboState : PlayerGroundedState
     private float chargeTimer;
     private float maxChargeTime = 1f; // Maximum time for charging in seconds
     private int attackLevelCopy, debugComboInt;
+    private bool hoverBool;
     public PlayerAttackComboState(Player _player, PlayerStateMachine _playerStateMachine, string _animBoolName) : base(_player, _playerStateMachine, _animBoolName)
     {
     }
@@ -30,6 +31,7 @@ public class PlayerAttackComboState : PlayerGroundedState
         HeavyComboCounter = player.Anim.GetInteger("HeavyComboCounter");
 
         player.Anim.SetBool("Attack", false);
+        player.Anim.SetBool("HeavyAttack", false);
 
         stateTimer = .8f;
 
@@ -64,7 +66,7 @@ public class PlayerAttackComboState : PlayerGroundedState
         }
 
         player.Anim.SetInteger("ComboCounter", ComboCounter);
-        player.Anim.SetInteger("HeavyComboCounter", 0);
+        player.Anim.SetInteger("HeavyComboCounter", HeavyComboCounter);
     }
 
     public override void Exit()
@@ -99,6 +101,11 @@ public class PlayerAttackComboState : PlayerGroundedState
         {
             stateMachine.ChangeState(player.WeaponArtState);
         }
+
+/*        if (Input.GetKeyUp(KeyCode.I) && hoverBool)
+        {
+            stateMachine.ChangeState(player.PrimaryAirAttackState);
+        }*/
 
         if (triggerCalled)
         {

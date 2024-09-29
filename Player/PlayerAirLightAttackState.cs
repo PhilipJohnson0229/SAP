@@ -2,21 +2,19 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerAirPrimaryAttackState : PlayerFlyState
+public class PlayerAirLightAttackState : PlayerFlyState
 {
     public int comboCounter { get; private set; }
     private float comboWindow = .4f;
     private float lastTimeAttacked;
 
-    public PlayerAirPrimaryAttackState(Player _player, PlayerStateMachine _playerStateMachine, string _animBoolName) : base(_player, _playerStateMachine, _animBoolName)
+    public PlayerAirLightAttackState(Player _player, PlayerStateMachine _playerStateMachine, string _animBoolName) : base(_player, _playerStateMachine, _animBoolName)
     {
     }
 
     public override void Enter()
     {
         base.Enter();
-
-        AudioManager.instance.PlaySFX(2, null); // attack sound effect
 
         player.SetZeroVelocity();
 
@@ -29,28 +27,14 @@ public class PlayerAirPrimaryAttackState : PlayerFlyState
             }
         }
 
-        if (comboCounter > 2 || Time.time >= lastTimeAttacked + comboWindow)
-            comboCounter = 0;
         player.attackDetails.attackLevel = 1;
 
-        player.Anim.SetInteger("ComboCounter", comboCounter);
         player.Anim.SetInteger("AttackLevel", player.attackDetails.attackLevel);
-
-        player.SetAttackVelocity(
-            player.attackDetails.primaryAirAttackMovement[comboCounter].x,
-            player.attackDetails.primaryAirAttackMovement[comboCounter].y,
-            player.attackDetails.primaryAirAttackMovement[comboCounter].z,
-            player.attackDetails.primaryAirAttackSpeeds[comboCounter]);
-
-        stateTimer = .1f;
     }
 
     public override void Exit()
     {
         base.Exit();
-        //player.StartCoroutine("BusyFor", .15f);
-        comboCounter++;
-        lastTimeAttacked = Time.time;
     }
 
     public override void Update()
@@ -59,12 +43,37 @@ public class PlayerAirPrimaryAttackState : PlayerFlyState
 
         if (stateTimer < 0)
         {
-            player.SetZeroVelocity();
+            //player.SetZeroVelocity();
         }
 
         if (triggerCalled)
         {
             stateMachine.ChangeState(player.HoverState);
         }
+
+        //if the current animation is at its full length and we havent transition
+        //then go to the next state
+
+        if ((CheckAnimName() && stateInfo.normalizedTime > 1))
+        {
+            stateMachine.ChangeState(player.PlayerAirAttackComboState);
+        }
+    }
+
+    public bool CheckAnimName()
+    {
+        if (stateInfo.IsName("Air Primary Attack 1"))
+        {
+            return true;
+        }
+        else if (stateInfo.IsName("Air Primary Attack 2"))
+        {
+            return true;
+        }
+        else if (stateInfo.IsName("Air Primary Attack 3"))
+        {
+            return true;
+        }
+        return false;
     }
 }

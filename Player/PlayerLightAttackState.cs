@@ -5,13 +5,13 @@ using System.Linq.Expressions;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class PlayerPrimaryAttackState : PlayerState
+public class PlayerLightAttackState : PlayerState
 {
    /* public int comboCounter { get; private set; }
     private float comboWindow = .5f;
     private float lastTimeAttacked;*/
 
-    public PlayerPrimaryAttackState(Player _player, PlayerStateMachine _playerStateMachine, string _animBoolName) : base(_player, _playerStateMachine, _animBoolName)
+    public PlayerLightAttackState(Player _player, PlayerStateMachine _playerStateMachine, string _animBoolName) : base(_player, _playerStateMachine, _animBoolName)
     {
     }
 
@@ -40,9 +40,6 @@ public class PlayerPrimaryAttackState : PlayerState
     public override void Exit()
     {
         base.Exit();
-        //player.StartCoroutine("BusyFor", .15f);
-        /*comboCounter++;
-        lastTimeAttacked = Time.time;*/
     }
 
     public override void Update()

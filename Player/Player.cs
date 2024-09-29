@@ -22,8 +22,8 @@ public class Player : Entity
     public PlayerLeapForwardState LeapForwardState { get; private set; }
     public PlayerHoverState HoverState { get; private set; }
     public PlayerSoarState SoarState { get; private set; }
-    public PlayerPrimaryAttackState PrimaryAttackState { get; private set; }
-    public PlayerAirPrimaryAttackState PrimaryAirAttackState { get; private set; }
+    public PlayerLightAttackState PrimaryAttackState { get; private set; }
+    public PlayerAirLightAttackState PrimaryAirAttackState { get; private set; }
     public PlayerAirDashState AirDashState { get; private set; }
     public PlayerDashState DashState { get; private set; }
     public PlayerFallingDashState FallingDashState { get; private set; }
@@ -34,7 +34,7 @@ public class Player : Entity
     public PlayerAirWeaponArtState AirWeaponArtState { get; private set; }
     public PlayerFreeFallingState FreeFallingState { get; private set; }
     public PlayerCounterAttackState CounterAttackState { get; private set; }
-    public PlayerRunningPrimaryAttackState PlayerRunningPrimaryAttackState { get; private set; }
+    public PlayerRunningLightAttackState PlayerRunningPrimaryAttackState { get; private set; }
     public PlayerRunningHeavyAttackState PlayerRunningHeavyAttackState { get; private set; }
     public PlayerFallingPrimaryAttackState PlayerFallingPrimaryAttackState { get; private set; }
     public PlayerFallingHeavyAttackState PlayerFallingHeavyAttackState { get; private set; }
@@ -42,6 +42,7 @@ public class Player : Entity
     public PlayerAttackComboState PlayerAttackComboState { get; private set; }
     public PlayerStandFromLightAttackState PlayerStandFromLightAttackState { get; private set; }
     public PlayerStandFromHeavyAttackState PlayerStandFromHeavyAttackState { get; private set; }
+    public PlayerAirAttackComboState PlayerAirAttackComboState { get; private set; }
     #endregion
 
     #region Major Components
@@ -170,6 +171,7 @@ public class Player : Entity
     protected override void Awake()
     {
         base.Awake();
+        #region Initialize State Modules
         Debug.Log("Trying to initialize the states");
         //initialize states
         StateMachine = new PlayerStateMachine();
@@ -194,19 +196,21 @@ public class Player : Entity
         GrabLedgeState = new PlayerGrabLedgeState(this, StateMachine, "GrabLedge");
         PlayerAirLaunchState = new PlayerAirLaunchState(this, StateMachine, "Launch");
         FreeFallingState = new PlayerFreeFallingState(this, StateMachine, "FreeFall");
-        PrimaryAttackState = new PlayerPrimaryAttackState(this, StateMachine, "Attack");
+        PrimaryAttackState = new PlayerLightAttackState(this, StateMachine, "Attack");
         HeavyAttackState = new PlayerHeavyAttackState(this, StateMachine, "HeavyAttack");
         AirWeaponArtState = new PlayerAirWeaponArtState(this, StateMachine, "AirAttack");
         CounterAttackState = new PlayerCounterAttackState(this, StateMachine, "Counter");
         PlayerAttackComboState = new PlayerAttackComboState(this, StateMachine, "Combo");
         AirHeavyAttackState = new PlayerAirHeavyAttackState(this, StateMachine, "AirAttack");
-        PrimaryAirAttackState = new PlayerAirPrimaryAttackState(this, StateMachine, "AirAttack");
+        PlayerAirAttackComboState = new PlayerAirAttackComboState(this, StateMachine, "Combo");
+        PrimaryAirAttackState = new PlayerAirLightAttackState(this, StateMachine, "AirAttack");
         PlayerStandFromHeavyAttackState = new PlayerStandFromHeavyAttackState(this, StateMachine, "HeavyStand");
         PlayerStandFromLightAttackState = new PlayerStandFromLightAttackState(this, StateMachine, "LightStand");
-        PlayerRunningPrimaryAttackState = new PlayerRunningPrimaryAttackState(this, StateMachine, "RunningAttack");
+        PlayerRunningPrimaryAttackState = new PlayerRunningLightAttackState(this, StateMachine, "RunningAttack");
         PlayerFallingPrimaryAttackState = new PlayerFallingPrimaryAttackState(this, StateMachine, "FallingAttack");
         PlayerRunningHeavyAttackState = new PlayerRunningHeavyAttackState(this, StateMachine, "RunningHeavyAttack");
         PlayerFallingHeavyAttackState = new PlayerFallingHeavyAttackState(this, StateMachine, "FallingHeavyAttack");
+        #endregion
     }
 
     // Start is called before the first frame update
@@ -222,6 +226,8 @@ public class Player : Entity
         StateMachine.Initialize(IdleState);
         playerStats.damageState = DamageState;
         Skill = FindObjectOfType<SkillManager>();
+
+        flightDetials.hover = false;
     }
 
     // Update is called once per frame

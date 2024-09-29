@@ -23,8 +23,7 @@ public class WeaponHolder : MonoBehaviour
 
     private void OnDisable()
     {
-        if (Inventory.onWeaponChanged != null)
-            Inventory.onWeaponChanged -= SwitchWeaponVisual;
+        Inventory.onWeaponChanged -= SwitchWeaponVisual;
     }
 
     private void PrepareWeaponVisuals()

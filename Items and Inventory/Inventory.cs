@@ -45,7 +45,8 @@ public class Inventory : MonoBehaviour, ISaveManager
     public List<InventoryItem> loadedItems;
     public List<ItemData_Equipment> loadedEquipment;
 
-    public static Action<ItemData_Equipment> onWeaponChanged;
+    //observer pattern
+    public static event Action<ItemData_Equipment> onWeaponChanged;
     private void Awake()
     {
         if (instance == null)

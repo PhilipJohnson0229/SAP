@@ -52,27 +52,22 @@ public class PlayerHoverState : PlayerFlyState
             stateMachine.ChangeState(player.SoarState);
         }
 
-        bool canAttack = player.Anim.GetCurrentAnimatorStateInfo(0).IsName("Hover");
-
-        if (canAttack)
+        if (Input.GetKeyUp(KeyCode.I))
         {
-            if (Input.GetKeyUp(KeyCode.I))
-            {
-                stateMachine.ChangeState(player.PrimaryAirAttackState);
-            }
-
-            if (Input.GetKeyUp(KeyCode.O))
-            {
-                stateMachine.ChangeState(player.AirHeavyAttackState);
-            }
-
-            if (Input.GetKeyUp(KeyCode.P) && player.attackDetails.weaponArtCooldown <= 0 &&
-                player.StateMachine.currentState != player.AirWeaponArtState)
-            {
-                stateMachine.ChangeState(player.AirWeaponArtState);
-            }
+            stateMachine.ChangeState(player.PrimaryAirAttackState);
         }
-        
+
+        if (Input.GetKeyUp(KeyCode.O))
+        {
+            stateMachine.ChangeState(player.AirHeavyAttackState);
+        }
+
+        if (Input.GetKeyUp(KeyCode.P) && player.attackDetails.weaponArtCooldown <= 0 &&
+            player.StateMachine.currentState != player.AirWeaponArtState)
+        {
+            stateMachine.ChangeState(player.AirWeaponArtState);
+        }
+
 
         if (Input.GetKeyUp(KeyCode.H) && !player.dashed/*&& SkillManager.instance.dash.CanUseSkill()*/)
         {

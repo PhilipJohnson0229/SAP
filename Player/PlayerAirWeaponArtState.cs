@@ -33,12 +33,6 @@ public class PlayerAirWeaponArtState : PlayerHoverState
         player.Anim.SetInteger("ComboCounter", comboCounter);
         player.Anim.SetInteger("AttackLevel", player.attackDetails.attackLevel);
 
-        player.SetAttackVelocity(
-            player.attackDetails.defaultWeaponArtMovement.x,
-            player.attackDetails.defaultWeaponArtMovement.y,
-            player.attackDetails.defaultWeaponArtMovement.z,
-            2f);
-
         player.attackDetails.weaponArtCooldown = .5f;
         stateTimer = .1f;
     }
